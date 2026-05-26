@@ -128,6 +128,28 @@ export class PortfolioService {
       gradient: 'from-sky-950 to-blue-900',
       accentColor: '#0EA5E9',
     },
+      {
+      id: 'Sun',
+      title: 'Skyline University Nigeria',
+      category: 'Education',
+      tag: 'Web App',
+      url: 'https://www.sun.edu.ng/',
+      desc: 'One of Nigeria\'s leading private universities website with modern design and comprehensive information.',
+      screenshotUrl: this.SS('https://www.sun.edu.ng/'),
+      gradient: 'from-blue-950 to-red-900',
+      accentColor: '#e90e2b',
+    },
+     {
+      id: 'Tasal',
+      title: 'Tasal Cleaning Service',
+      category: 'Web Booking Platform',
+      tag: 'Web Service',
+      url: 'https://www.tasalcleaning.com/',
+      desc: 'Professional cleaning services for residential and commercial clients.',
+      screenshotUrl: this.SS('https://www.tasalcleaning.com/'),
+      gradient: 'from-blue-950 to-red-900',
+      accentColor: '#e90e2b',
+    }
   ]);
 
   // Easily add future projects here — both the proof section and portfolio page update automatically

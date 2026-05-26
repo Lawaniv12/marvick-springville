@@ -21,7 +21,7 @@ import { WhatsappButtonComponent } from './components/whatsapp-button/whatsapp-b
     <app-pain-section />
     <app-solution />
     <app-proof />
-    <app-offer />
+    <!-- <app-offer /> -->
     <app-process />
     <app-final-cta />
     <app-whatsapp-button />
