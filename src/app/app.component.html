@@ -9,23 +9,17 @@
               <div class="ms-sq ms-sq--4"></div>
             </div>
             <div class="ms-loader__wordmark">
-              <strong>Marvick</strong>
+              <strong>Marvic</strong>
               <em>Springville</em>
             </div>
           </div>
-          <p class="ms-loader__tagline">Building something great for you...</p>
+          <p class="ms-loader__tagline">Ideas, knowledge, and creativity in one place...</p>
         </div>
       </div>
     }
  
-    <!-- App Shell -->
-    <!-- Navbar + Footer hidden on /music — music shell has its own layout -->
     <div class="ms-app" [class.ms-app--ready]="!loading()">
-      @if (!isMusicRoute()) {
-        <app-navbar />
-      }
+      <app-navbar />
       <main><router-outlet /></main>
-      @if (!isMusicRoute()) {
-        <app-footer />
-      }
+      <app-footer />
     </div>

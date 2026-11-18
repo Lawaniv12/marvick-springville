@@ -1,27 +1,31 @@
-# MarvickSpringvilleLtd
+# MarvicSpringville
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+Angular 18 standalone application for the MarvicSpringville parent platform and the Dr. Maryann Lawani and Victor Lawani personal brands.
 
-## Development server
+See [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md) for the visual language, responsive behavior, content hierarchy, image direction, motion, and component standards.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Phase 1 routes
 
-## Code scaffolding
+- `/` — parent gateway and brand selector
+- `/dr-maryann` — health, wellness, medical education, books, articles, resources, and consultation landing page
+- `/victor` — personal growth, books, articles, music, and resources landing page
+- `/account` — account placeholder
+- `/library` — library placeholder
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Legacy agency routes redirect to the gateway or a matching brand section. Their old feature source remains temporarily for reference and can be removed after the migration is accepted.
 
-## Build
+## Supabase
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+The Phase 1 schema, initial brands/authors, RLS policies, and Victor's featured book seed are in `supabase/migrations/202611160001_multi_brand_phase1.sql`. Review the target project and apply the migration before using Supabase-backed content. It intentionally creates only `brands`, `authors`, `content_items`, and `content_brands`.
 
-## Running unit tests
+The frontend brand copy and the initial featured-book presentation are configured in `src/app/core/data/brand-data.ts`. Newsletter UI is present but does not collect email addresses; newsletter persistence is outside the Phase 1 schema.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Development
 
-## Running end-to-end tests
+```powershell
+npm.cmd start
+npm.cmd run build
+npm.cmd test -- --watch=false
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The project uses Angular CLI 18.2.21. Production build artifacts are written to `dist/`.

@@ -1,0 +1,86 @@
+@if (article(); as story) {
+  @if (brand(); as author) {
+    <main class="article-page" [class]="'article-page article-page--' + author.theme">
+      <div class="article-page__frame">
+        <nav class="article-breadcrumb" aria-label="Breadcrumb">
+          <a routerLink="/">MarvicSpringville</a>
+          <span aria-hidden="true">/</span>
+          <a [routerLink]="author.path" fragment="articles">{{ author.name }}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Journal</span>
+        </nav>
+
+        <header class="article-heading" appReveal>
+          <p class="article-heading__eyebrow">{{ story.category }} <span aria-hidden="true">·</span> Editorial preview</p>
+          <h1>{{ story.title }}</h1>
+          <p class="article-heading__dek">{{ story.summary }}</p>
+          <div class="article-byline">
+            <span class="article-byline__mark" aria-hidden="true">{{ author.key === 'maryann' ? 'M' : 'V' }}</span>
+            <span class="article-byline__author">A perspective from <strong>{{ author.name }}</strong></span>
+            <span class="article-byline__separator" aria-hidden="true"></span>
+            <span>{{ story.readingTime }}</span>
+          </div>
+        </header>
+
+        <figure class="article-cover" appReveal>
+          <img [src]="story.heroImage" [alt]="story.heroAlt" fetchpriority="high">
+          <figcaption>
+            <span>{{ story.heroCaption }}</span>
+            <span>Editorial photograph · Unsplash</span>
+          </figcaption>
+        </figure>
+
+        <div class="article-layout">
+          <aside class="article-aside">
+            <p class="article-aside__label">In this story</p>
+            <ol>
+              @for (section of story.sections; track section.heading; let index = $index) {
+                <li><a [href]="'#section-' + index">{{ section.heading }}</a></li>
+              }
+            </ol>
+            <div class="article-aside__note">
+              <span class="article-aside__spark" aria-hidden="true">✳</span>
+              <p>Take what is useful. Leave room for your own pace.</p>
+            </div>
+          </aside>
+
+          <article class="article-body">
+            @for (section of story.sections; track section.heading; let index = $index) {
+              <section class="article-body__section" [id]="'section-' + index">
+                <h2>{{ section.heading }}</h2>
+                @for (paragraph of section.paragraphs; track $index) {
+                  <p>{{ paragraph }}</p>
+                }
+                @if (section.pullQuote) {
+                  <blockquote>{{ section.pullQuote }}</blockquote>
+                }
+                @if (section.image; as image) {
+                  <figure class="article-inline-image">
+                    <img [src]="image.src" [alt]="image.alt" loading="lazy">
+                    <figcaption>{{ image.caption }} <span>· Unsplash</span></figcaption>
+                  </figure>
+                }
+              </section>
+            }
+
+            @if (story.note) {
+              <aside class="article-disclaimer" aria-label="Editorial note">
+                <strong>A note on this preview</strong>
+                <p>{{ story.note }}</p>
+              </aside>
+            }
+          </article>
+        </div>
+
+        <footer class="article-footer" appReveal>
+          <div>
+            <p class="article-heading__eyebrow">Keep exploring</p>
+            <h2>More from {{ author.name }}</h2>
+          </div>
+          <a class="article-footer__link" [routerLink]="author.path" fragment="articles">Back to the journal <span aria-hidden="true">→</span></a>
+        </footer>
+        <p class="article-photo-note">Photography is illustrative and does not depict the author.</p>
+      </div>
+    </main>
+  }
+}

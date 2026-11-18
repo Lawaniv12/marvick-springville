@@ -1,0 +1,12 @@
+<section class="cta-section" [class]="'cta-section cta-section--' + theme">
+  <div>
+    <p class="cta-section__eyebrow">Continue your journey</p>
+    <h2>{{ title }}</h2>
+    <p>{{ description }}</p>
+  </div>
+  @if (href) {
+    <a [href]="href">{{ actionLabel }} <span aria-hidden="true">→</span></a>
+  } @else {
+    <a [routerLink]="route" [fragment]="fragment || undefined">{{ actionLabel }} <span aria-hidden="true">→</span></a>
+  }
+</section>

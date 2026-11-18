@@ -1,0 +1,18 @@
+<a [class]="'brand-card brand-card--' + brand.theme" [routerLink]="brand.href">
+  <div class="brand-card__image-wrap">
+    <img class="brand-card__image" [src]="brand.imageUrl" [alt]="brand.imageAlt" loading="lazy">
+    <span class="brand-card__image-index" aria-hidden="true">{{ brand.initial }} / 0{{ brand.theme === 'sage' ? '1' : '2' }}</span>
+    <span class="brand-card__arrow" aria-hidden="true">↗</span>
+  </div>
+  <div class="brand-card__body">
+    <p class="brand-card__focus">{{ brand.focus }}</p>
+    <h3>{{ brand.name }}</h3>
+    <p class="brand-card__description">{{ brand.description }}</p>
+    <ul class="brand-card__topics" aria-label="Explore topics">
+      @for (topic of brand.topics; track topic) {
+        <li>{{ topic }}</li>
+      }
+    </ul>
+    <span class="brand-card__link">Enter this journey <span aria-hidden="true">→</span></span>
+  </div>
+</a>

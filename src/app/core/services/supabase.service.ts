@@ -1,7 +1,8 @@
 
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { catchError, map, of } from 'rxjs';
+import { catchError, map, of, switchMap, throwError } from 'rxjs';
+import { BrandKey, ContentItem } from '../models/brand-content.model';
 
 // ── CONFIGURATION ─────────────────────────────────────────────────────────────
 // After creating your Supabase project:
@@ -33,6 +34,22 @@ export interface LeadRow {
   updated_at?:       string;
 }
 
+interface BrandIdRow {
+  id: string;
+}
+
+interface BrandContentRow {
+  content_items: {
+    id: string;
+    content_type: ContentItem['type'];
+    title: string;
+    summary: string | null;
+    cover_path: string | null;
+    published_at: string | null;
+    is_featured: boolean;
+  } | null;
+}
+
 
 @Injectable({ providedIn: 'root' })
 export class SupabaseService {
@@ -46,7 +63,50 @@ export class SupabaseService {
   });
  
   private get configured(): boolean {
-    return !SUPABASE_URL.includes('YOUR_') && !SUPABASE_KEY.includes('YOUR_');
+    return SUPABASE_URL.startsWith('https://')
+      && !SUPABASE_URL.includes('YOUR_')
+      && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(SUPABASE_KEY);
+  }
+
+  fetchPublishedContent(brandSlug: 'dr-maryann' | 'victor', brand: BrandKey) {
+    if (!this.configured) {
+      return throwError(() => new Error('Supabase public API is not configured.'));
+    }
+
+    const brandsUrl = `${SUPABASE_URL}/rest/v1/brands?select=id&slug=eq.${encodeURIComponent(brandSlug)}&is_active=eq.true`;
+    return this.http.get<BrandIdRow[]>(brandsUrl, { headers: this.headers }).pipe(
+      switchMap(([brandRow]) => {
+        if (!brandRow) return of([] as ContentItem[]);
+
+        const now = encodeURIComponent(new Date().toISOString());
+        const contentUrl =
+          `${SUPABASE_URL}/rest/v1/content_brands` +
+          `?select=content_items!inner(id,content_type,title,summary,cover_path,published_at,is_featured)` +
+          `&brand_id=eq.${encodeURIComponent(brandRow.id)}` +
+          '&content_items.status=eq.published' +
+          `&content_items.published_at=lte.${now}`;
+
+        return this.http.get<BrandContentRow[]>(contentUrl, { headers: this.headers }).pipe(
+          map(rows => rows
+            .flatMap(row => row.content_items ? [row.content_items] : [])
+            .map(item => ({
+              id: item.id,
+              brand,
+              type: item.content_type,
+              title: item.title,
+              summary: item.summary ?? '',
+              publishedAt: item.published_at ?? undefined,
+              isFeatured: item.is_featured,
+              coverUrl: item.cover_path ?? undefined,
+            }))
+            .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))),
+        );
+      }),
+      catchError(error => {
+        console.error('Unable to load published brand content:', error);
+        return throwError(() => error);
+      }),
+    );
   }
 
 

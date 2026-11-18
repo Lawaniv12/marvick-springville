@@ -1,0 +1,24 @@
+<article class="featured-content" [class]="'featured-content featured-content--' + item.brand">
+  <div class="featured-content__cover">
+    @if (item.coverUrl) {
+      <img
+        class="featured-content__cover-image"
+        [src]="item.coverUrl"
+        [alt]="item.isPreview ? 'Editorial photograph accompanying ' + item.title + ', not the final book cover' : 'Cover of ' + item.title"
+        loading="lazy"
+      >
+    } @else {
+      <span class="featured-content__mark" aria-hidden="true">{{ item.brand === 'victor' ? 'V' : 'M' }}</span>
+      <span class="featured-content__cover-caption">A featured book</span>
+    }
+  </div>
+  <div class="featured-content__copy">
+    <p class="featured-content__eyebrow">Featured book</p>
+    @if (item.isPreview) {
+      <p class="featured-content__status">Illustrative preview · Details to follow</p>
+    }
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.summary }}</p>
+    <a [routerLink]="brandPath" fragment="books">Explore books <span aria-hidden="true">→</span></a>
+  </div>
+</article>

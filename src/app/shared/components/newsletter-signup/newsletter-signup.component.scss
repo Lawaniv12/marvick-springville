@@ -1,0 +1,6 @@
+.newsletter-signup { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(1.5rem, 4vw, 3rem); border: 0; border-radius: 22px; background: linear-gradient(115deg, #edf1e9, #f0eaf0); }
+.newsletter-signup__eyebrow { margin: 0 0 .6rem; color: var(--brand-accent, #35685a); font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.newsletter-signup h2 { margin: 0; color: #23332b; font: 400 clamp(1.8rem, 4vw, 2.8rem)/1.15 var(--font-display); }
+.newsletter-signup__copy > p:last-child { margin: .7rem 0 0; color: #64716c; line-height: 1.7; }
+.newsletter-signup__notice { max-width: 300px; margin: 0; padding: 1rem 1.1rem; border-radius: 12px; background: var(--brand-soft, #edf3ee); color: var(--brand-accent, #35685a); font-size: .85rem; line-height: 1.6; }
+@media (max-width: 680px) { .newsletter-signup { align-items: flex-start; flex-direction: column; } .newsletter-signup__notice { max-width: none; } }

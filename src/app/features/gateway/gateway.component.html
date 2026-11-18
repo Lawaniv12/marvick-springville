@@ -1,0 +1,123 @@
+<div class="gateway-page">
+  <section class="gateway-hero gateway-hero--cinematic" appParallax>
+    <div class="gateway-hero__decoration" aria-hidden="true"></div>
+    <div class="gateway-aurora gateway-aurora--one" aria-hidden="true"></div>
+    <div class="gateway-aurora gateway-aurora--two" aria-hidden="true"></div>
+    <div class="gateway-hero__content" appReveal>
+      <p class="gateway-eyebrow">MarvicSpringville <span>— a living platform</span></p>
+      <h1>Choose Your Journey</h1>
+      <p class="gateway-hero__lead">A life is never just one thing.</p>
+      <p class="gateway-hero__description">A home for health, knowledge, purpose, and creativity—held in two distinct voices.</p>
+      <a class="gateway-hero__link" href="#journeys">Meet the two journeys <span aria-hidden="true">↓</span></a>
+      <div class="gateway-hero__note" aria-label="Platform themes"><span>Knowledge</span><span>Creativity</span><span>Growth</span></div>
+    </div>
+    <div class="gateway-hero__art" role="group" aria-label="Editorial photographs representing the two MarvicSpringville journeys">
+      <div class="gateway-hero__art-halo" aria-hidden="true"></div>
+      <img class="gateway-hero__portrait gateway-hero__portrait--maryann" src="/images/health-article.jpg" alt="Editorial photograph of a thoughtful conversation" fetchpriority="high">
+      <img class="gateway-hero__portrait gateway-hero__portrait--victor" src="/images/victor-editorial-photo.jpg" alt="Editorial photograph of a handwritten page and pen" fetchpriority="high">
+      <span class="gateway-hero__image-label gateway-hero__image-label--maryann">Health <span>·</span> Perspective</span>
+      <span class="gateway-hero__image-label gateway-hero__image-label--victor">Purpose <span>·</span> Practice</span>
+      <p class="gateway-hero__image-caption">Two voices. Many ways to grow.</p>
+    </div>
+  </section>
+
+  <section class="gateway-platform" aria-labelledby="platform-title" appReveal>
+    <div class="gateway-container gateway-platform__inner">
+      <div class="gateway-platform__heading">
+        <p class="gateway-eyebrow">One parent platform</p>
+        <h2 id="platform-title">Different voices. A shared place to explore.</h2>
+      </div>
+      <p>Here, thoughtful health education meets personal growth. Books, music, and ideas find room to live side by side—without losing the voice that makes each one distinct.</p>
+    </div>
+  </section>
+
+  <section class="gateway-journeys" id="journeys" aria-labelledby="journeys-title">
+    <div class="gateway-container">
+      <div class="gateway-section-heading" appReveal>
+        <p class="gateway-eyebrow">Two distinct perspectives</p>
+        <h2 id="journeys-title">Begin where you are.</h2>
+        <p>Each journey has its own rhythm, focus, and point of view. Follow the one that feels right today.</p>
+      </div>
+      <div class="gateway-brand-grid">
+        @for (brand of brands; track brand.href; let i = $index) {
+          <app-brand-card [brand]="brand" appReveal [revealDelay]="i * 100" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="gateway-featured" aria-labelledby="featured-title">
+    <div class="gateway-container">
+      <div class="gateway-section-heading" appReveal>
+        <p class="gateway-eyebrow">Ideas to spend time with</p>
+        <h2 id="featured-title">A first look at what’s unfolding.</h2>
+        <p>Books and work-in-progress from across the platform.</p>
+      </div>
+      <div class="gateway-featured__grid">
+        @for (item of featured; track item.id) {
+          <app-featured-content [item]="item" [brandPath]="item.brand === 'maryann' ? '/dr-maryann' : '/victor'" />
+        }
+      </div>
+      <p class="gateway-preview-note">Illustrative previews. Final titles, covers, and publication details are still being prepared.</p>
+    </div>
+  </section>
+
+  <section class="gateway-journal" aria-labelledby="journal-title">
+    <div class="gateway-container">
+      <div class="gateway-section-heading gateway-section-heading--row" appReveal>
+        <div>
+          <p class="gateway-eyebrow">From the journal</p>
+          <h2 id="journal-title">Small ideas. Lasting perspective.</h2>
+        </div>
+        <p>Sample story directions from two different lives and practices.</p>
+      </div>
+      <div class="gateway-editorial-grid">
+        @for (item of journal; track item.id; let i = $index) {
+          <app-content-card
+            appReveal
+            [revealDelay]="i * 80"
+            [eyebrow]="item.brand === 'maryann' ? 'Health & perspective' : 'Personal growth'"
+            [title]="item.title"
+            [description]="item.summary"
+            [imageUrl]="item.imageUrl ?? ''"
+            [imageAlt]="item.brand === 'maryann' ? 'Illustrated health education journal scene' : 'Illustrated creative writing scene'"
+            [meta]="(item.readingTime ?? 'Journal') + ' · Sample preview'"
+            status="Preview"
+            [route]="articlePath(item)"
+            linkFragment=""
+            linkLabel="Read the full article"
+          />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="gateway-resources" aria-labelledby="resources-title">
+    <div class="gateway-container gateway-resources__layout" appReveal>
+      <div class="gateway-resources__intro">
+        <p class="gateway-eyebrow">Keep close</p>
+        <h2 id="resources-title">A little space to make sense of things.</h2>
+        <p>Practical prompts and thoughtful resources designed to meet you in the middle of real life.</p>
+        <a routerLink="/dr-maryann" fragment="resources">Explore the resource shelf <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="gateway-resource-list">
+        @for (item of resources; track item.id; let i = $index) {
+          <a class="gateway-resource" [routerLink]="item.brand === 'maryann' ? '/dr-maryann' : '/victor'" fragment="resources">
+            <span class="gateway-resource__index">0{{ i + 1 }}</span>
+            <span class="gateway-resource__copy">
+              <span>{{ item.brand === 'maryann' ? 'Dr. Maryann Lawani' : 'Victor Lawani' }} <span aria-hidden="true">·</span> Sample resource</span>
+              <strong>{{ item.title }}</strong>
+            </span>
+            <span class="gateway-resource__arrow" aria-hidden="true">↗</span>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="gateway-newsletter" appReveal>
+    <div class="gateway-container">
+      <app-newsletter-signup />
+    </div>
+  </section>
+</div>

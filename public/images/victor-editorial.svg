@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 940" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="44" y1="24" x2="710" y2="930" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E4D9E4"/>
+      <stop offset=".5" stop-color="#A98FA4"/>
+      <stop offset="1" stop-color="#534654"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="338" y1="213" x2="515" y2="529" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8C5946"/>
+      <stop offset="1" stop-color="#55382F"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="246" y1="518" x2="597" y2="929" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#303938"/>
+      <stop offset="1" stop-color="#171F20"/>
+    </linearGradient>
+    <filter id="blur" x="-80" y="-80" width="920" height="1100" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h760v940H0z"/>
+  <circle cx="589" cy="204" r="174" fill="#F0E4D2" fill-opacity=".76"/>
+  <path d="M0 565c139-91 249-46 357 19 110 67 229 39 403-65v421H0V565Z" fill="#67596A" fill-opacity=".76"/>
+  <ellipse cx="585" cy="654" rx="210" ry="169" fill="#D9C5D6" fill-opacity=".5" filter="url(#blur)"/>
+  <path d="M170 940c29-212 99-363 251-404 123-33 233 61 282 404H170Z" fill="url(#jacket)"/>
+  <path d="M294 398c-14-86 3-218 87-264 69-37 156 3 170 86 15 89-28 230-92 274-67 46-150-10-165-96Z" fill="url(#skin)"/>
+  <path d="M283 372c-31-83-34-198 16-265 41-55 119-76 190-53 75 24 113 86 102 162-28-39-66-61-123-56-34 38-96 61-184 61 15 44 14 95-1 151Z" fill="#171A1B"/>
+  <path d="M306 399c-36-38-70-18-53 25 16 41 47 62 76 48l-23-73Zm231-18c38-40 73-16 51 27-21 39-51 56-79 39l28-66Z" fill="url(#skin)"/>
+  <path d="M351 381c18 8 35 6 50-7m49-3c18 8 35 7 52-5" stroke="#302420" stroke-width="8" stroke-linecap="round"/>
+  <path d="M429 414c-7 36-9 56 10 62" stroke="#452C27" stroke-width="7" stroke-linecap="round"/>
+  <path d="M393 510c29 18 65 15 89-8" stroke="#67362F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M396 551c-12 40-36 70-68 94 56 71 153 85 223 9-39-23-67-61-77-100-21 29-51 31-78-3Z" fill="#624337"/>
+  <path d="M331 624c-45 19-90 55-116 98l104 77 103-149-91-26Zm195-2c54 18 96 49 121 91l-107 86-93-139 79-38Z" fill="#20292A"/>
+  <path d="m431 666-53 60 56 214h128l-58-244-73-30Z" fill="#34403D"/>
+  <path d="M60 695c87 37 140 86 184 154m-128-213c85 37 138 88 182 157" stroke="#E6DCE5" stroke-opacity=".36" stroke-width="2"/>
+  <path d="M31 80h167M31 96h101" stroke="#F8F5EC" stroke-opacity=".7" stroke-width="2"/>
+  <text x="34" y="61" fill="#F8F5EC" font-family="Georgia,serif" font-size="13" letter-spacing="3">PURPOSE / PRACTICE / CREATIVITY</text>
+</svg>

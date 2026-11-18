@@ -1,0 +1,31 @@
+.brand-card {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease;
+}
+.brand-card:hover { transform: translateY(-7px); box-shadow: 0 30px 70px rgba(20,35,29,.14); }
+.brand-card--sage { --brand-accent: #344d40; --brand-soft: #dce8df; }
+.brand-card--plum { --brand-accent: #513e4d; --brand-soft: #eadfea; }
+.brand-card__image-wrap { position: relative; overflow: hidden; aspect-ratio: 1.7; background: var(--brand-soft); }
+.brand-card__image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.brand-card:hover .brand-card__image { transform: scale(1.035); }
+.brand-card__image-wrap::after { position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(20,27,24,.24)); content: ''; pointer-events: none; }
+.brand-card__image-index, .brand-card__arrow { position: absolute; z-index: 1; color: white; }
+.brand-card__image-index { left: 1.3rem; bottom: 1.1rem; font-size: .64rem; letter-spacing: .14em; }
+.brand-card__arrow { top: 1rem; right: 1rem; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(255,255,255,.16); backdrop-filter: blur(14px); font-size: 1.15rem; transition: transform .25s, background .25s; }
+.brand-card:hover .brand-card__arrow { transform: rotate(45deg); background: rgba(255,255,255,.3); }
+.brand-card__body { display: flex; flex: 1; flex-direction: column; padding: clamp(1.25rem, 3vw, 2rem); }
+.brand-card__focus { margin: 0 0 .6rem; color: var(--brand-accent); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.brand-card h3 { margin: 0; font: 400 clamp(1.7rem, 2.5vw, 2.3rem)/1.12 var(--font-display); }
+.brand-card__description { max-width: 46ch; margin: .75rem 0 1.2rem; color: var(--text-muted); line-height: 1.7; }
+.brand-card__topics { display: flex; flex-wrap: wrap; gap: .45rem; margin: auto 0 1.4rem; padding: 0; list-style: none; }
+.brand-card__topics li { padding: .38rem .65rem; border-radius: 99px; background: var(--brand-soft); color: var(--brand-accent); font-size: .7rem; }
+.brand-card__link { display: inline-flex; gap: .55rem; align-items: center; color: var(--brand-accent); font-size: .83rem; font-weight: 700; }
+.brand-card__link span { transition: transform .2s ease; }
+.brand-card:hover .brand-card__link span { transform: translateX(4px); }

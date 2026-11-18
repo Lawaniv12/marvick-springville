@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 860" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="25" y1="20" x2="610" y2="840" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6F5A70"/>
+      <stop offset=".52" stop-color="#44384B"/>
+      <stop offset="1" stop-color="#242B30"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(1 0 0 1 320 403)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1CDA0" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#D9A878" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h640v860H0z"/>
+  <circle cx="352" cy="404" r="249" fill="url(#glow)"/>
+  <circle cx="351" cy="404" r="163" stroke="#EBD9C5" stroke-opacity=".28"/>
+  <circle cx="351" cy="404" r="125" stroke="#EBD9C5" stroke-opacity=".23"/>
+  <circle cx="351" cy="404" r="84" stroke="#EBD9C5" stroke-opacity=".19"/>
+  <path d="M79 683c129-78 251-84 481-11" stroke="#E8D6C1" stroke-opacity=".3"/>
+  <path d="M110 712c131-58 242-62 419-14" stroke="#E8D6C1" stroke-opacity=".2"/>
+  <path d="M350 274c-47 67-70 113-13 166-15-52 36-67 13-166Z" fill="#F2C895"/>
+  <path d="M350 318c-20 45-19 73 4 100 8-32 19-60-4-100Z" fill="#FFF2D7"/>
+  <text x="54" y="95" fill="#F0E7DB" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">VICTOR LAWANI</text>
+  <text x="54" y="158" fill="#FFF9F0" font-family="Georgia,serif" font-size="48">Igniting</text>
+  <text x="54" y="211" fill="#FFF9F0" font-family="Georgia,serif" font-size="48">Your Edge</text>
+  <text x="56" y="773" fill="#E7D7C6" font-family="Arial,sans-serif" font-size="11" letter-spacing="3">PURPOSE / PRACTICE / POSSIBILITY</text>
+</svg>

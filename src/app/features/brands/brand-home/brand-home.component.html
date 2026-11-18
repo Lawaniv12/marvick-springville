@@ -1,0 +1,198 @@
+<div class="brand-page" [class]="'brand-page brand-page--' + brand.theme">
+  <app-brand-hero
+    [brand]="brand"
+    [actionLabel]="isMaryann ? 'Explore health & wellness' : 'Explore Finding Your Edge'"
+    [actionFragment]="isMaryann ? 'about' : 'about'"
+  />
+
+  <section class="brand-section brand-section--about" id="about" appReveal>
+    <div class="brand-container brand-about">
+      <img class="brand-about__portrait" [src]="brand.aboutImageUrl ?? brand.portraitUrl" [alt]="brand.aboutImageAlt ?? brand.portraitAlt ?? brand.name" loading="lazy">
+      <div appReveal>
+        <p class="brand-eyebrow">About {{ brand.name }}</p>
+        <h2>{{ brand.aboutTitle }}</h2>
+        <p class="brand-section__intro">{{ brand.about }}</p>
+        <div class="brand-topic-list">
+          @for (topic of brand.topics; track topic) {
+            <span>{{ topic }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-section brand-section--soft" id="books" appReveal>
+    <div class="brand-container">
+      <div class="brand-section__heading">
+        <p class="brand-eyebrow">Read and reflect</p>
+        <h2>Featured book</h2>
+        <p>Explore writing and ideas from {{ brand.name }}.</p>
+      </div>
+      @if (featuredBookItem(); as book) {
+        <app-featured-content [item]="book" [brandPath]="brand.path" />
+      }
+    </div>
+  </section>
+
+  <section class="brand-section" id="articles" appReveal>
+    <div class="brand-container">
+      <div class="brand-section__heading">
+        <p class="brand-eyebrow">Ideas and perspectives</p>
+        <h2>Latest articles</h2>
+        <p>New writing and reflections from {{ brand.name }}.</p>
+      </div>
+      <div class="brand-content-grid">
+        @for (article of articles(); track article.id; let i = $index) {
+          <app-content-card
+            appReveal
+            [revealDelay]="i * 80"
+            [eyebrow]="article.isPreview ? 'Article preview' : 'Article'"
+            [title]="article.title"
+            [description]="article.summary"
+            [imageUrl]="article.imageUrl ?? ''"
+            [imageAlt]="isMaryann ? 'Editorial photograph illustrating a health and wellness article' : 'Editorial photograph illustrating a personal growth article'"
+            [meta]="article.isPreview ? 'Sample preview · ' + (article.readingTime ?? 'Reading soon') : (article.readingTime ?? '')"
+            [status]="article.isPreview ? 'Preview' : 'Published'"
+            [route]="articlePath(article)"
+            [linkFragment]="article.slug ? '' : 'articles'"
+            [linkLabel]="article.slug ? 'Read the full article' : 'Explore articles'"
+          />
+        } @empty {
+          <app-content-card
+            eyebrow="Articles"
+            [title]="contentState() === 'error' ? 'Articles are unavailable' : (contentState() === 'loading' ? 'Loading articles' : 'New articles are on the way')"
+            [description]="contentState() === 'error' ? 'Published content could not be loaded. Please try again later.' : 'This space will feature writing and ideas from ' + brand.name + '.'"
+            [status]="contentState() === 'error' ? 'Unavailable' : (contentState() === 'loading' ? 'Loading' : 'Coming soon')"
+          />
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (isMaryann) {
+    <section class="brand-section brand-section--soft" id="resources" appReveal>
+      <div class="brand-container">
+        <div class="brand-section__heading">
+          <p class="brand-eyebrow">Learn and explore</p>
+          <h2>Resources</h2>
+          <p>Helpful health and wellness resources from Dr. Maryann.</p>
+        </div>
+        <div class="brand-content-grid">
+          @for (resource of resources(); track resource.id; let i = $index) {
+            <app-content-card
+              appReveal
+              [revealDelay]="i * 80"
+              eyebrow="Health & wellness"
+              [title]="resource.title"
+              [description]="resource.summary"
+              [imageUrl]="resource.imageUrl ?? ''"
+              imageAlt="Editorial photograph illustrating a health education resource"
+              [meta]="resource.isPreview ? 'Sample resource preview' : ''"
+              [status]="resource.isPreview ? 'Preview' : 'Published'"
+              [route]="brand.path"
+              linkFragment="resources"
+            />
+          } @empty {
+            <app-content-card
+              eyebrow="Health & wellness"
+              [title]="contentState() === 'error' ? 'Resources are unavailable' : (contentState() === 'loading' ? 'Loading resources' : 'Resources are being prepared')"
+              [description]="contentState() === 'error' ? 'Published content could not be loaded. Please try again later.' : 'Health education and practical resources will be gathered here.'"
+              [status]="contentState() === 'error' ? 'Unavailable' : (contentState() === 'loading' ? 'Loading' : 'Coming soon')"
+            />
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-section" id="consultations" appReveal>
+      <div class="brand-container">
+        <app-cta-section
+          theme="sage"
+          title="Interested in a consultation?"
+          description="Consultation information is being prepared. Contact the MarvicSpringville team to ask about availability."
+          actionLabel="Ask about consultations"
+          href="mailto:hello@marvickspringville.com?subject=Consultation%20inquiry"
+        />
+      </div>
+    </section>
+  } @else {
+    <section class="brand-section brand-section--soft" id="music" appReveal>
+      <div class="brand-container">
+        <div class="brand-section__heading">
+          <p class="brand-eyebrow">Listen and explore</p>
+          <h2>Music preview</h2>
+          <p>A glimpse of Victor’s creative world. Audio previews are not available yet.</p>
+        </div>
+        <div class="brand-content-grid">
+          @for (track of music(); track track.id; let i = $index) {
+            <app-content-card
+              appReveal
+              [revealDelay]="i * 80"
+              eyebrow="Music preview"
+              [title]="track.title"
+              [description]="track.summary"
+              [imageUrl]="track.imageUrl ?? ''"
+              imageAlt="Editorial photograph illustrating Victor's creative work"
+              [meta]="track.isPreview ? 'Artwork preview · Audio not available' : ''"
+              [status]="track.isPreview ? 'Preview' : 'Published'"
+              [route]="brand.path"
+              linkFragment="music"
+            />
+          } @empty {
+            <app-content-card
+              eyebrow="Music"
+              [title]="contentState() === 'error' ? 'Music is unavailable' : (contentState() === 'loading' ? 'Loading music' : 'Music previews are coming soon')"
+              [description]="contentState() === 'error' ? 'Published content could not be loaded. Please try again later.' : 'A selection of Victor’s music will be available to preview here.'"
+              [status]="contentState() === 'error' ? 'Unavailable' : (contentState() === 'loading' ? 'Loading' : 'Coming soon')"
+            />
+          }
+        </div>
+      </div>
+    </section>
+    <section class="brand-section" id="resources" appReveal>
+      <div class="brand-container">
+        <div class="brand-section__heading">
+          <p class="brand-eyebrow">Explore further</p>
+          <h2>Resources</h2>
+          <p>Ideas and materials to support personal growth.</p>
+        </div>
+        <div class="brand-content-grid">
+          @for (resource of resources(); track resource.id; let i = $index) {
+            <app-content-card
+              appReveal
+              [revealDelay]="i * 80"
+              eyebrow="Personal growth"
+              [title]="resource.title"
+              [description]="resource.summary"
+              [imageUrl]="resource.imageUrl ?? ''"
+              imageAlt="Editorial photograph illustrating a personal growth resource"
+              [meta]="resource.isPreview ? 'Sample resource preview' : ''"
+              [status]="resource.isPreview ? 'Preview' : 'Published'"
+              [route]="brand.path"
+              linkFragment="resources"
+            />
+          } @empty {
+            <app-content-card
+              eyebrow="Personal growth"
+              [title]="contentState() === 'error' ? 'Resources are unavailable' : (contentState() === 'loading' ? 'Loading resources' : 'Resources are on the way')"
+              [description]="contentState() === 'error' ? 'Published content could not be loaded. Please try again later.' : 'Resources related to personal growth and Finding Your Edge will be gathered here.'"
+              [status]="contentState() === 'error' ? 'Unavailable' : (contentState() === 'loading' ? 'Loading' : 'Coming soon')"
+            />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <section class="brand-section brand-section--closing" appReveal>
+    <div class="brand-container">
+      <app-cta-section
+        [theme]="brand.theme"
+        [title]="isMaryann ? 'Explore Victor’s journey too' : 'Explore Dr. Maryann’s journey too'"
+        description="MarvicSpringville brings both personal brands together. Move between them whenever you like."
+        [actionLabel]="isMaryann ? 'Visit Victor’s page' : 'Visit Dr. Maryann’s page'"
+        [route]="isMaryann ? '/victor' : '/dr-maryann'"
+      />
+    </div>
+  </section>
+</div>

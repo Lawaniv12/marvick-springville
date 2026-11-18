@@ -1,0 +1,27 @@
+<section class="brand-hero" [class]="'brand-hero brand-hero--' + brand.theme" [attr.aria-labelledby]="'hero-title-' + brand.key" appParallax>
+  <div class="brand-hero__orb brand-hero__orb--one"></div>
+  <div class="brand-hero__orb brand-hero__orb--two"></div>
+  <div class="brand-hero__inner" appReveal>
+    <p class="brand-hero__eyebrow">{{ brand.name }} <span aria-hidden="true">·</span> {{ brand.role }}</p>
+    <h1 [id]="'hero-title-' + brand.key">{{ brand.tagline }}</h1>
+    <p class="brand-hero__intro">{{ brand.introduction }}</p>
+    <div class="brand-hero__actions">
+      <a class="brand-hero__primary" [routerLink]="brand.path" [fragment]="actionFragment">{{ actionLabel }} <span aria-hidden="true">→</span></a>
+      <a class="brand-hero__secondary" routerLink="/">Meet the platform</a>
+    </div>
+  </div>
+  <div class="brand-hero__art">
+    <div class="brand-hero__art-orbit" aria-hidden="true"></div>
+    @if (brand.portraitUrl) {
+      <img class="brand-hero__portrait" [src]="brand.portraitUrl" [alt]="brand.portraitAlt ?? 'Editorial image for ' + brand.name" fetchpriority="high">
+      <span class="brand-hero__photo-note">Editorial image <span aria-hidden="true">·</span> not a portrait</span>
+    } @else {
+      <div class="brand-hero__art-panel">
+        <span class="brand-hero__art-caption">{{ brand.key === 'maryann' ? 'Care · Clarity · Knowledge' : 'Purpose · Practice · Creativity' }}</span>
+        <span class="brand-hero__art-mark" aria-hidden="true">{{ brand.key === 'maryann' ? 'M' : 'V' }}</span>
+        <span class="brand-hero__art-name">{{ brand.name }}</span>
+      </div>
+    }
+    <span class="brand-hero__art-note">{{ brand.key === 'maryann' ? 'A thoughtful approach to wellbeing' : 'Make room for what moves you' }}</span>
+  </div>
+</section>

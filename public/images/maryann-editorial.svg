@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 940" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="84" y1="76" x2="680" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7E4D9"/>
+      <stop offset=".48" stop-color="#849C89"/>
+      <stop offset="1" stop-color="#425B4D"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="235" y1="481" x2="592" y2="891" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2EEE3"/>
+      <stop offset="1" stop-color="#D4D5C9"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="344" y1="220" x2="496" y2="526" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9C604A"/>
+      <stop offset="1" stop-color="#603D34"/>
+    </linearGradient>
+    <filter id="blur" x="-80" y="-80" width="920" height="1100" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h760v940H0z"/>
+  <circle cx="602" cy="176" r="152" fill="#F0E7D5" fill-opacity=".72"/>
+  <path d="M0 580c125-117 221-103 340-26 119 76 225 78 420-42v428H0V580Z" fill="#748C78" fill-opacity=".62"/>
+  <ellipse cx="187" cy="322" rx="161" ry="206" fill="#E4E9D9" fill-opacity=".42" filter="url(#blur)"/>
+  <path d="M174 940c18-205 75-361 217-404 124-38 250 65 303 404H174Z" fill="url(#coat)"/>
+  <path d="M291 397c-19-83-7-220 76-269 65-38 153-3 171 76 22 96-20 247-91 292-61 38-137-17-156-99Z" fill="url(#skin)"/>
+  <path d="M286 378c-44-78-47-206 9-278 37-48 109-75 181-58 96 23 141 114 121 213-18-64-52-102-97-112-28 44-103 74-205 63 13 51 9 111-9 172Z" fill="#171C19"/>
+  <path d="M295 432c-31-48-76-41-71 15 5 51 45 95 83 87l-12-102Zm240-16c35-45 75-23 56 26-18 46-54 74-82 57l26-83Z" fill="url(#skin)"/>
+  <path d="M346 386c18 11 36 11 53 0m47 0c18 11 36 11 53 0" stroke="#382923" stroke-width="8" stroke-linecap="round"/>
+  <path d="M422 422c-8 39-12 57 8 63" stroke="#4F3028" stroke-width="7" stroke-linecap="round"/>
+  <path d="M385 517c29 19 63 18 89-3" stroke="#6B342F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M393 555c-14 40-31 63-60 84 47 64 148 79 208 13-38-27-61-65-70-100-20 25-53 34-78 3Z" fill="#75483B"/>
+  <path d="M342 601c-53 4-104 34-136 74l111 93 86-124-61-43Z" fill="#F6F1E8"/>
+  <path d="M469 601c56 10 102 36 132 79l-112 88-83-124 63-43Z" fill="#E4E2D6"/>
+  <path d="M430 658 377 720l48 220h121l-63-255-53-27Z" fill="#E1DDCE"/>
+  <path d="M0 778c99-50 183-52 272-3v165H0V778Z" fill="#344D40" fill-opacity=".56"/>
+  <path d="M31 80h167M31 96h101" stroke="#F8F5EC" stroke-opacity=".7" stroke-width="2"/>
+  <text x="34" y="61" fill="#F8F5EC" font-family="Georgia,serif" font-size="13" letter-spacing="3">CARE / CLARITY / KNOWLEDGE</text>
+</svg>
