@@ -4,32 +4,7 @@
     <h2 id="newsletter-title">A clearer next step, when you need it.</h2>
     <p>Occasional health guidance, practical resources, and new articles.</p>
   </div>
-  @if (submitted()) {
-    <p class="newsletter-signup__notice newsletter-signup__notice--success" role="status">
-      Your preference has been saved on this device. Email delivery will begin when the newsletter service is connected.
-    </p>
-  } @else {
-    <form class="newsletter-form" (submit)="submit(); $event.preventDefault()">
-      <label for="newsletter-email">Email address</label>
-      <div class="newsletter-form__row">
-        <input
-          id="newsletter-email"
-          name="newsletterEmail"
-          type="email"
-          autocomplete="email"
-          [(ngModel)]="emailAddress"
-          placeholder="you@example.com"
-          required
-        >
-        <button type="submit">Join updates</button>
-      </div>
-      <label class="newsletter-form__consent">
-        <input type="checkbox" name="newsletterConsent" [(ngModel)]="consentGiven" required>
-        <span>I agree to receive health guidance and other MarvicSpringville updates.</span>
-      </label>
-      @if (error()) {
-        <p class="newsletter-form__error" role="alert">{{ error() }}</p>
-      }
-    </form>
-  }
+  <p class="newsletter-signup__notice" role="status">
+    Newsletter sign-up is temporarily unavailable while we connect a secure subscription service. We do not save email addresses on this device.
+  </p>
 </section>

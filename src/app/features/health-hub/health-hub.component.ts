@@ -330,7 +330,7 @@ const PAGES: Record<string, HubPage> = {
         icon: '↗',
         route: '/book/beyond-the-diagnosis',
         variant: 'resource',
-        actionLabel: 'Preview the book',
+        actionLabel: 'Book information',
       },
     ],
   },
