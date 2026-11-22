@@ -1,24 +1,25 @@
 # MarvicSpringville
 
-Angular 18 standalone application for the MarvicSpringville parent platform and the Dr. Maryann Lawani and Victor Lawani personal brands.
+Angular 18 standalone application for MarvicSpringville, a Health Navigation Platform.
 
-See [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md) for the visual language, responsive behavior, content hierarchy, image direction, motion, and component standards.
+The implemented experience is organized around health situations and moves users from confusion to understanding and action.
 
-## Phase 1 routes
+## Routes
 
-- `/` — parent gateway and brand selector
-- `/dr-maryann` — health, wellness, medical education, books, articles, resources, and consultation landing page
-- `/victor` — personal growth, books, articles, music, and resources landing page
-- `/account` — account placeholder
-- `/library` — library placeholder
+- `/` — situation-led health navigation homepage
+- `/guidance` — health situation chooser
+- `/action-plans` — Action Plan catalog
+- `/action-plans/:slug` — individual Action Plan preview
+- `/learn` — discovery articles and health insights
+- `/learn/:slug` — article or insight detail preview
+- `/stories` — discovery stories
+- `/stories/:slug` — story detail preview
+- `/resources` — practical resources
+- `/book/beyond-the-diagnosis` — supporting book page
+- `/about` — platform trust and positioning
+- `/contact`, `/privacy`, `/medical-disclaimer` — essential information pages
 
-Legacy agency routes redirect to the gateway or a matching brand section. Their old feature source remains temporarily for reference and can be removed after the migration is accepted.
-
-## Supabase
-
-The Phase 1 schema, initial brands/authors, RLS policies, and Victor's featured book seed are in `supabase/migrations/202611160001_multi_brand_phase1.sql`. Review the target project and apply the migration before using Supabase-backed content. It intentionally creates only `brands`, `authors`, `content_items`, and `content_brands`.
-
-The frontend brand copy and the initial featured-book presentation are configured in `src/app/core/data/brand-data.ts`. Newsletter UI is present but does not collect email addresses; newsletter persistence is outside the Phase 1 schema.
+Legacy `/dr-maryann` and `/victor` URLs redirect into unified guidance. The founder-specific pages remain in the source for migration compatibility but are not part of the primary experience.
 
 ## Development
 

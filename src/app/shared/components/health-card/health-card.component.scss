@@ -1,0 +1,65 @@
+:host { display: block; min-width: 0; }
+
+.health-card {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(37, 76, 62, .12);
+  border-radius: 20px;
+  background: #fff;
+  color: #23332b;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: rgba(57, 110, 88, .3);
+    box-shadow: 0 16px 38px rgba(32, 57, 46, .09);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #416e59;
+    outline-offset: 3px;
+  }
+}
+
+.health-card__image {
+  height: 190px;
+  overflow: hidden;
+  background: #e8eee8;
+
+  img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+  .health-card:hover & img { transform: scale(1.035); }
+}
+
+.health-card__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1.35rem; }
+.health-card__topline { display: flex; width: 100%; min-height: 34px; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.health-card__eyebrow { color: #547363; font-size: .68rem; font-weight: 700; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+.health-card__icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf3ee;
+  color: #416e59;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.health-card h3 { margin: .55rem 0 .45rem; color: #263a30; font: 400 1.42rem/1.2 var(--font-display, Georgia, serif); }
+.health-card p { margin: 0; color: #607068; font-size: .9rem; line-height: 1.7; }
+.health-card__action { display: inline-flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.15rem; color: #365e4b; font-size: .82rem; font-weight: 700; }
+.health-card__action span { transition: transform .2s ease; }
+.health-card:hover .health-card__action span { transform: translateX(3px); }
+.health-card--situation .health-card__body { padding: 1.5rem; }
+.health-card--situation h3 { max-width: 15ch; font-size: 1.55rem; }
+.health-card--plan { background: #fffefa; }
+.health-card--content .health-card__body { min-height: 235px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .health-card, .health-card__image img, .health-card__action span { transition: none; }
+  .health-card:hover { transform: none; }
+  .health-card:hover .health-card__image img { transform: none; }
+}

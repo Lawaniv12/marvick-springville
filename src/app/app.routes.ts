@@ -1,28 +1,27 @@
 import { Routes } from '@angular/router';
 
+const healthHub = () => import('./features/health-hub/health-hub.component').then(m => m.HealthHubComponent);
+
 export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./features/gateway/gateway.component').then(m => m.GatewayComponent),
-    title: 'MarvicSpringville | Choose Your Journey',
+    title: 'MarvicSpringville | Health Guidance for Your Next Step',
   },
-  {
-    path: 'dr-maryann',
-    loadComponent: () => import('./features/brands/brand-home/brand-home.component').then(m => m.BrandHomeComponent),
-    data: { brand: 'maryann' },
-    title: 'Dr. Maryann Lawani | Health & Wellness',
-  },
-  {
-    path: 'victor',
-    loadComponent: () => import('./features/brands/brand-home/brand-home.component').then(m => m.BrandHomeComponent),
-    data: { brand: 'victor' },
-    title: 'Victor Lawani | Personal Growth & Music',
-  },
-  {
-    path: ':brand/articles/:slug',
-    loadComponent: () => import('./features/articles/article-detail.component').then(m => m.ArticleDetailComponent),
-    title: 'Article | MarvicSpringville',
-  },
+  { path: 'guidance', loadComponent: healthHub, data: { hub: 'guidance' }, title: 'Health Guidance | MarvicSpringville' },
+  { path: 'action-plans/:slug', loadComponent: healthHub, data: { hub: 'plan-detail' }, title: 'Action Plan | MarvicSpringville' },
+  { path: 'action-plans', loadComponent: healthHub, data: { hub: 'action-plans' }, title: 'Action Plans | MarvicSpringville' },
+  { path: 'learn', loadComponent: healthHub, data: { hub: 'learn' }, title: 'Learn | MarvicSpringville' },
+  { path: 'learn/:slug', loadComponent: healthHub, data: { hub: 'learn' }, title: 'Health Article | MarvicSpringville' },
+  { path: 'stories', loadComponent: healthHub, data: { hub: 'stories' }, title: 'Health Stories | MarvicSpringville' },
+  { path: 'stories/:slug', loadComponent: healthHub, data: { hub: 'stories' }, title: 'Health Story | MarvicSpringville' },
+  { path: 'resources', loadComponent: healthHub, data: { hub: 'resources' }, title: 'Health Resources | MarvicSpringville' },
+  { path: 'book/beyond-the-diagnosis', loadComponent: healthHub, data: { hub: 'book' }, title: 'Beyond The Diagnosis | MarvicSpringville' },
+  { path: 'about/editorial-standards', redirectTo: 'about', pathMatch: 'full' },
+  { path: 'about', loadComponent: healthHub, data: { hub: 'about' }, title: 'About | MarvicSpringville' },
+  { path: 'contact', loadComponent: healthHub, data: { hub: 'contact' }, title: 'Contact | MarvicSpringville' },
+  { path: 'privacy', loadComponent: healthHub, data: { hub: 'privacy' }, title: 'Privacy | MarvicSpringville' },
+  { path: 'medical-disclaimer', loadComponent: healthHub, data: { hub: 'disclaimer' }, title: 'Medical Disclaimer | MarvicSpringville' },
   {
     path: 'account',
     loadComponent: () => import('./features/auth/auth.component').then(m => m.AuthComponent),
@@ -33,15 +32,18 @@ export const routes: Routes = [
     loadComponent: () => import('./features/client-dashboard/client-dashboard.component').then(m => m.ClientDashboardComponent),
     title: 'Library | MarvicSpringville',
   },
-
+  { path: 'dr-maryann/articles/:slug', redirectTo: 'learn/:slug', pathMatch: 'full' },
+  { path: 'victor/articles/:slug', redirectTo: 'learn/:slug', pathMatch: 'full' },
+  { path: 'dr-maryann', redirectTo: 'guidance', pathMatch: 'full' },
+  { path: 'victor', redirectTo: 'guidance', pathMatch: 'full' },
   { path: 'login', redirectTo: 'account', pathMatch: 'full' },
   { path: 'dashboard', redirectTo: 'library', pathMatch: 'full' },
   { path: 'portfolio', redirectTo: '', pathMatch: 'full' },
-  { path: 'get-started', redirectTo: '', pathMatch: 'full' },
-  { path: 'get-started/:package', redirectTo: '', pathMatch: 'full' },
-  { path: 'music', redirectTo: 'victor#music', pathMatch: 'full' },
-  { path: 'music/store', redirectTo: 'victor#music', pathMatch: 'full' },
-  { path: 'music/gifts', redirectTo: 'victor#resources', pathMatch: 'full' },
-  { path: 'crm', redirectTo: '', pathMatch: 'full' },
-  { path: '**', redirectTo: '' },
+  { path: 'get-started', redirectTo: 'guidance', pathMatch: 'full' },
+  { path: 'get-started/:package', redirectTo: 'guidance', pathMatch: 'full' },
+  { path: 'music', redirectTo: 'stories', pathMatch: 'full' },
+  { path: 'music/store', redirectTo: 'stories', pathMatch: 'full' },
+  { path: 'music/gifts', redirectTo: 'resources', pathMatch: 'full' },
+  { path: 'crm', redirectTo: 'about', pathMatch: 'full' },
+  { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

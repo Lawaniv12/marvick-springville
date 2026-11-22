@@ -1,122 +1,175 @@
-<div class="gateway-page">
-  <section class="gateway-hero gateway-hero--cinematic" appParallax>
-    <div class="gateway-hero__decoration" aria-hidden="true"></div>
-    <div class="gateway-aurora gateway-aurora--one" aria-hidden="true"></div>
-    <div class="gateway-aurora gateway-aurora--two" aria-hidden="true"></div>
-    <div class="gateway-hero__content" appReveal>
-      <p class="gateway-eyebrow">MarvicSpringville <span>— a living platform</span></p>
-      <h1>Choose Your Journey</h1>
-      <p class="gateway-hero__lead">A life is never just one thing.</p>
-      <p class="gateway-hero__description">A home for health, knowledge, purpose, and creativity—held in two distinct voices.</p>
-      <a class="gateway-hero__link" href="#journeys">Meet the two journeys <span aria-hidden="true">↓</span></a>
-      <div class="gateway-hero__note" aria-label="Platform themes"><span>Knowledge</span><span>Creativity</span><span>Growth</span></div>
-    </div>
-    <div class="gateway-hero__art" role="group" aria-label="Editorial photographs representing the two MarvicSpringville journeys">
-      <div class="gateway-hero__art-halo" aria-hidden="true"></div>
-      <img class="gateway-hero__portrait gateway-hero__portrait--maryann" src="/images/health-article.jpg" alt="Editorial photograph of a thoughtful conversation" fetchpriority="high">
-      <img class="gateway-hero__portrait gateway-hero__portrait--victor" src="/images/victor-editorial-photo.jpg" alt="Editorial photograph of a handwritten page and pen" fetchpriority="high">
-      <span class="gateway-hero__image-label gateway-hero__image-label--maryann">Health <span>·</span> Perspective</span>
-      <span class="gateway-hero__image-label gateway-hero__image-label--victor">Purpose <span>·</span> Practice</span>
-      <p class="gateway-hero__image-caption">Two voices. Many ways to grow.</p>
-    </div>
-  </section>
-
-  <section class="gateway-platform" aria-labelledby="platform-title" appReveal>
-    <div class="gateway-container gateway-platform__inner">
-      <div class="gateway-platform__heading">
-        <p class="gateway-eyebrow">One parent platform</p>
-        <h2 id="platform-title">Different voices. A shared place to explore.</h2>
+<div class="health-home">
+  <section class="health-hero" aria-labelledby="health-hero-title">
+    <div class="health-hero__copy">
+      <p class="health-eyebrow">Trusted health guidance</p>
+      <h1 id="health-hero-title">What are you dealing with today?</h1>
+      <p class="health-hero__lead">
+        Find clear, trusted guidance to understand your health and take the next right step.
+      </p>
+      <div class="health-hero__actions">
+        <a class="health-button health-button--primary" routerLink="/guidance">
+          Find My Next Step <span aria-hidden="true">→</span>
+        </a>
+        <a class="health-button health-button--secondary" routerLink="/learn">
+          Explore Health Articles
+        </a>
       </div>
-      <p>Here, thoughtful health education meets personal growth. Books, music, and ideas find room to live side by side—without losing the voice that makes each one distinct.</p>
-    </div>
-  </section>
-
-  <section class="gateway-journeys" id="journeys" aria-labelledby="journeys-title">
-    <div class="gateway-container">
-      <div class="gateway-section-heading" appReveal>
-        <p class="gateway-eyebrow">Two distinct perspectives</p>
-        <h2 id="journeys-title">Begin where you are.</h2>
-        <p>Each journey has its own rhythm, focus, and point of view. Follow the one that feels right today.</p>
+      <div class="health-hero__assurance">
+        <span aria-hidden="true" class="health-hero__assurance-icon">✓</span>
+        Clear guidance <span aria-hidden="true">·</span> Practical tools <span aria-hidden="true">·</span> Reviewed information
       </div>
-      <div class="gateway-brand-grid">
-        @for (brand of brands; track brand.href; let i = $index) {
-          <app-brand-card [brand]="brand" appReveal [revealDelay]="i * 100" />
-        }
+    </div>
+    <div class="health-hero__visual">
+      <img
+        src="/images/351.jpg"
+        alt="A patient having a supportive conversation with healthcare professionals"
+        fetchpriority="high"
+      >
+      <div class="health-hero__image-note">
+        <span class="health-hero__image-note-icon" aria-hidden="true">✦</span>
+        <span><strong>From confusion to clarity</strong><small>Guidance for your next step</small></span>
       </div>
     </div>
   </section>
 
-  <section class="gateway-featured" aria-labelledby="featured-title">
-    <div class="gateway-container">
-      <div class="gateway-section-heading" appReveal>
-        <p class="gateway-eyebrow">Ideas to spend time with</p>
-        <h2 id="featured-title">A first look at what’s unfolding.</h2>
-        <p>Books and work-in-progress from across the platform.</p>
+  <section class="health-section health-situations" aria-labelledby="situations-title">
+    <div class="health-container">
+      <div class="health-section-heading">
+        <p class="health-eyebrow">Start where you are</p>
+        <h2 id="situations-title">What brings you here?</h2>
+        <p>Choose the situation that feels closest. You can explore privately and at your own pace.</p>
       </div>
-      <div class="gateway-featured__grid">
-        @for (item of featured; track item.id) {
-          <app-featured-content [item]="item" [brandPath]="item.brand === 'maryann' ? '/dr-maryann' : '/victor'" />
-        }
-      </div>
-      <p class="gateway-preview-note">Illustrative previews. Final titles, covers, and publication details are still being prepared.</p>
-    </div>
-  </section>
-
-  <section class="gateway-journal" aria-labelledby="journal-title">
-    <div class="gateway-container">
-      <div class="gateway-section-heading gateway-section-heading--row" appReveal>
-        <div>
-          <p class="gateway-eyebrow">From the journal</p>
-          <h2 id="journal-title">Small ideas. Lasting perspective.</h2>
-        </div>
-        <p>Sample story directions from two different lives and practices.</p>
-      </div>
-      <div class="gateway-editorial-grid">
-        @for (item of journal; track item.id; let i = $index) {
-          <app-content-card
-            appReveal
-            [revealDelay]="i * 80"
-            [eyebrow]="item.brand === 'maryann' ? 'Health & perspective' : 'Personal growth'"
-            [title]="item.title"
-            [description]="item.summary"
-            [imageUrl]="item.imageUrl ?? ''"
-            [imageAlt]="item.brand === 'maryann' ? 'Illustrated health education journal scene' : 'Illustrated creative writing scene'"
-            [meta]="(item.readingTime ?? 'Journal') + ' · Sample preview'"
-            status="Preview"
-            [route]="articlePath(item)"
-            linkFragment=""
-            linkLabel="Read the full article"
+      <div class="health-card-grid health-card-grid--situations">
+        @for (situation of situations; track situation.title) {
+          <app-health-card
+            variant="situation"
+            [eyebrow]="situation.eyebrow"
+            [title]="situation.title"
+            [description]="situation.description"
+            [icon]="situation.icon"
+            [route]="situation.route"
           />
         }
       </div>
     </div>
   </section>
 
-  <section class="gateway-resources" aria-labelledby="resources-title">
-    <div class="gateway-container gateway-resources__layout" appReveal>
-      <div class="gateway-resources__intro">
-        <p class="gateway-eyebrow">Keep close</p>
-        <h2 id="resources-title">A little space to make sense of things.</h2>
-        <p>Practical prompts and thoughtful resources designed to meet you in the middle of real life.</p>
-        <a routerLink="/dr-maryann" fragment="resources">Explore the resource shelf <span aria-hidden="true">→</span></a>
+  <section class="health-section health-plans" aria-labelledby="plans-title">
+    <div class="health-container">
+      <div class="health-section-heading health-section-heading--split">
+        <div>
+          <p class="health-eyebrow">Guidance that leads to action</p>
+          <h2 id="plans-title">A clearer next step starts here.</h2>
+          <p>Practical plans help you get oriented, prepare questions, and decide what to do next.</p>
+        </div>
+        <a class="health-text-link" routerLink="/action-plans">Explore all Action Plans <span aria-hidden="true">→</span></a>
       </div>
-      <div class="gateway-resource-list">
-        @for (item of resources; track item.id; let i = $index) {
-          <a class="gateway-resource" [routerLink]="item.brand === 'maryann' ? '/dr-maryann' : '/victor'" fragment="resources">
-            <span class="gateway-resource__index">0{{ i + 1 }}</span>
-            <span class="gateway-resource__copy">
-              <span>{{ item.brand === 'maryann' ? 'Dr. Maryann Lawani' : 'Victor Lawani' }} <span aria-hidden="true">·</span> Sample resource</span>
-              <strong>{{ item.title }}</strong>
-            </span>
-            <span class="gateway-resource__arrow" aria-hidden="true">↗</span>
-          </a>
+      <div class="health-card-grid health-card-grid--plans">
+        @for (plan of actionPlans; track plan.title) {
+          <app-health-card
+            variant="plan"
+            [eyebrow]="plan.eyebrow"
+            [title]="plan.title"
+            [description]="plan.description"
+            [icon]="plan.icon"
+            [route]="plan.route"
+            actionLabel="View plan"
+          />
         }
+      </div>
+      <p class="health-note">Educational guidance only. Action Plans do not replace advice from your healthcare professional.</p>
+    </div>
+  </section>
+
+  <section class="health-section health-discovery" aria-labelledby="discovery-title">
+    <div class="health-container">
+      <div class="health-section-heading health-section-heading--split">
+        <div>
+          <p class="health-eyebrow">Learn and understand</p>
+          <h2 id="discovery-title">Helpful ideas, connected to what comes next.</h2>
+          <p>Explore health articles, personal stories, and practical insights—then find a next step that fits.</p>
+        </div>
+        <a class="health-text-link" routerLink="/learn">Explore Learn <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="health-card-grid health-card-grid--discovery">
+        @for (item of discovery; track item.title) {
+          <app-health-card
+            variant="content"
+            [eyebrow]="item.eyebrow"
+            [title]="item.title"
+            [description]="item.description"
+            [icon]="item.icon"
+            [imageUrl]="item.imageUrl"
+            [imageAlt]="item.imageAlt"
+            [route]="item.route"
+            actionLabel="Explore"
+          />
+        }
+      </div>
+      <p class="health-note">Some titles are editorial previews. Medical content is published after appropriate review.</p>
+    </div>
+  </section>
+
+  <section class="health-steps" aria-labelledby="steps-title">
+    <div class="health-container health-steps__inner">
+      <div>
+        <p class="health-eyebrow">A helpful way forward</p>
+        <h2 id="steps-title">Confusion <span aria-hidden="true">→</span> Understanding <span aria-hidden="true">→</span> Action</h2>
+      </div>
+      <p>Start with a question. Get clear, trustworthy guidance. Leave with a practical next step you can take at your own pace.</p>
+      <a class="health-button health-button--light" routerLink="/guidance">Find My Next Step <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="health-section health-trust" aria-labelledby="trust-title">
+    <div class="health-container health-trust__layout">
+      <div class="health-trust__image">
+        <img src="/images/350.jpg" alt="Medical professional reviewing health information" loading="lazy">
+        <span>Health expertise, made approachable</span>
+      </div>
+      <div class="health-trust__copy">
+        <p class="health-eyebrow">Guidance you can trust</p>
+        <h2 id="trust-title">Clear information. Thoughtful medical review.</h2>
+        <p>
+          Health decisions deserve care. Medical expertise from Dr. Maryann Lawani informs how guidance is developed,
+          with evidence and clear explanations at its foundation.
+        </p>
+        <ul class="health-trust__points">
+          <li><span aria-hidden="true">✓</span><span><strong>Medical expertise</strong><small>Clinical perspective informs how guidance is developed.</small></span></li>
+          <li><span aria-hidden="true">✓</span><span><strong>Reviewed guidance</strong><small>Medical review and update details are shown on applicable content.</small></span></li>
+          <li><span aria-hidden="true">✓</span><span><strong>Evidence-based information</strong><small>Sources and limitations help you understand what the guidance can—and cannot—do.</small></span></li>
+        </ul>
+        <a class="health-text-link" routerLink="/about">How we build trusted guidance <span aria-hidden="true">→</span></a>
+        <p class="health-trust__reviewer">Medical review is identified on specific content only after review is confirmed.</p>
       </div>
     </div>
   </section>
 
-  <section class="gateway-newsletter" appReveal>
-    <div class="gateway-container">
+  <section class="health-book" aria-labelledby="book-title">
+    <div class="health-container health-book__layout">
+      <div class="health-book__cover">
+        <img src="/images/book-cover-mockup.png" alt="Cover mockup of Beyond The Diagnosis by Dr. Maryann Lawani" loading="lazy">
+      </div>
+      <div class="health-book__copy">
+        <p class="health-eyebrow">A supporting resource</p>
+        <h2 id="book-title">Beyond The Diagnosis</h2>
+        <p class="health-book__author">By Dr. Maryann Lawani</p>
+        <p>
+          A companion resource for people looking for perspective and support beyond a diagnosis.
+          Explore the book alongside practical, freely accessible health guidance.
+        </p>
+        <div class="health-book__actions">
+          <a class="health-button health-button--primary" href="/images/beyond-the-diagnosis-v1.pdf" target="_blank" rel="noopener">
+            Preview the book <span aria-hidden="true">↗</span>
+          </a>
+          <a class="health-text-link" routerLink="/resources">Explore resources <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="health-newsletter">
+    <div class="health-container">
       <app-newsletter-signup />
     </div>
   </section>

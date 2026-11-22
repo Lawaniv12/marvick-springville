@@ -1,0 +1,83 @@
+:host { display: block; }
+.health-hub { min-height: 65vh; padding-bottom: 5rem; background: #fffefa; color: #263a30; }
+.health-hub__container { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; }
+.health-hub__hero { padding: 9.5rem 0 4.5rem; background: linear-gradient(120deg, #f7f8f3, #edf4ed); }
+.health-hub__hero h1 { max-width: 17ch; margin: 0; color: #263a30; font: 400 clamp(2.9rem, 6vw, 5rem)/1.02 var(--font-display, Georgia, serif); letter-spacing: -.03em; }
+.hub-eyebrow { margin: 0 0 .85rem; color: #416e59; font-size: .7rem; font-weight: 700; letter-spacing: .14em; line-height: 1.5; text-transform: uppercase; }
+.health-hub__intro { max-width: 700px; margin: 1.15rem 0 1.6rem; color: #5e6f66; font-size: 1rem; line-height: 1.8; }
+.hub-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .8rem 1.15rem;
+  border-radius: 999px;
+  background: #365e4b;
+  color: #fff;
+  font-size: .84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.hub-button:hover { background: #284936; }
+.hub-button:focus-visible, .hub-text-link:focus-visible { outline: 3px solid #416e59; outline-offset: 4px; }
+.health-hub__content { padding-top: 3.5rem; }
+.health-hub__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1.1rem; }
+.health-hub__grid app-health-card { scroll-margin-top: 100px; }
+.health-hub__content#diagnosis-plans .health-hub__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hub-small-note, .hub-bottom-note { margin: 0 0 1.2rem; color: #718078; font-size: .78rem; line-height: 1.65; }
+.hub-bottom-note { margin-top: 1.6rem; }
+
+.plan-detail { padding-top: 4rem; }
+.plan-detail__summary { max-width: 720px; margin-bottom: 2.8rem; }
+.plan-detail__summary h2, .plan-detail__steps h2, .hub-trust__copy h2, .hub-book h2 { margin: 0; color: #263a30; font: 400 clamp(2rem, 4vw, 3rem)/1.12 var(--font-display, Georgia, serif); }
+.plan-detail__summary > p:last-child, .hub-book > div:last-child > p:not(.hub-eyebrow):not(.hub-small-note) { margin: .8rem 0 0; color: #5e6f66; font-size: .95rem; line-height: 1.8; }
+.plan-detail__steps { max-width: 800px; }
+.plan-detail__steps ol { display: grid; gap: .85rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+.plan-detail__steps li { display: flex; align-items: flex-start; gap: 1rem; padding: 1.05rem 1.2rem; border: 1px solid rgba(37,76,62,.12); border-radius: 14px; background: #fff; }
+.plan-detail__steps li p { margin: .15rem 0 0; color: #52655a; font-size: .9rem; line-height: 1.7; }
+.plan-detail__number { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border-radius: 50%; background: #eaf1e9; color: #416e59; font-size: .72rem; font-weight: 700; }
+.plan-detail__notice { max-width: 800px; margin-top: 1.5rem; padding: 1.1rem 1.2rem; border-left: 3px solid #77937e; background: #f3f6f1; }
+.plan-detail__notice strong { color: #365744; font-size: .84rem; }
+.plan-detail__notice p { margin: .35rem 0 0; color: #64736a; font-size: .8rem; line-height: 1.7; }
+.plan-detail__links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; margin-top: 1.5rem; }
+.hub-text-link { color: #365e4b; font-size: .86rem; font-weight: 700; text-decoration: none; }
+
+.hub-book { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(0, 1.3fr); align-items: center; gap: clamp(3rem, 8vw, 6rem); padding-top: 4rem; }
+.hub-book__preview { width: min(100%, 360px); aspect-ratio: 1; overflow: hidden; border-radius: 14px; background: #f7f5ee; box-shadow: 12px 18px 35px rgba(32,42,38,.14); }
+.hub-book__preview img { width: 100%; height: 100%; object-fit: cover; }
+.hub-book h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+.hub-book__preview + div > .hub-button { margin-top: 1.4rem; }
+.hub-book .hub-small-note { margin-top: 1rem; }
+
+.hub-trust { display: grid; grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(3rem, 8vw, 6rem); padding-top: 3.5rem; }
+.hub-trust__image { max-width: 360px; }
+.hub-trust__image img { width: 100%; height: 410px; border-radius: 48% 48% 18px 18px; object-fit: cover; object-position: center top; }
+.hub-trust__copy h2 { max-width: 17ch; }
+.hub-trust__copy ul { display: grid; gap: .65rem; margin: 1.2rem 0; padding-left: 1.2rem; color: #596c60; font-size: .88rem; line-height: 1.75; }
+.hub-trust__copy > p:last-child { color: #65756c; font-size: .87rem; line-height: 1.75; }
+.hub-article { max-width: 860px; padding-top: 3.5rem; }
+.hub-article article { padding: clamp(1.5rem, 5vw, 3.5rem); border: 1px solid rgba(37,76,62,.12); border-radius: 20px; background: #fff; }
+.hub-article h2 { margin: 0; color: #263a30; font: 400 clamp(2.2rem, 4vw, 3.4rem)/1.1 var(--font-display, Georgia, serif); }
+.hub-article__intro { margin: .9rem 0 2rem; color: #5e6f66; font-size: 1rem; line-height: 1.8; }
+.hub-article article section { margin-top: 1.7rem; }
+.hub-article article section h3 { margin: 0 0 .45rem; color: #33493c; font-size: 1rem; }
+.hub-article article section p { margin: 0; color: #5e6f66; font-size: .92rem; line-height: 1.8; }
+.hub-article__note { margin: 1.8rem 0; padding: 1rem 1.1rem; border-left: 3px solid #77937e; background: #f3f6f1; color: #64736a; font-size: .8rem; line-height: 1.7; }
+
+@media (max-width: 760px) {
+  .health-hub__container { width: min(100% - 2rem, 560px); }
+  .health-hub__hero { padding: 8rem 0 3.5rem; }
+  .hub-trust { grid-template-columns: 1fr; gap: 2rem; }
+  .hub-trust__image { max-width: 300px; }
+}
+
+@media (max-width: 520px) {
+  .health-hub { padding-bottom: 3.5rem; }
+  .health-hub__grid, .health-hub__content#diagnosis-plans .health-hub__grid { grid-template-columns: 1fr; }
+  .hub-book { grid-template-columns: 1fr; gap: 2rem; }
+  .hub-book__preview { width: min(75%, 250px); justify-self: center; }
+  .plan-detail { padding-top: 2.5rem; }
+  .plan-detail__links { align-items: stretch; flex-direction: column; }
+  .plan-detail__links .hub-button { width: 100%; }
+}

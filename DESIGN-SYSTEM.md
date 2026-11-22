@@ -2,7 +2,7 @@
 
 ## Creative direction
 
-MarvicSpringville is an editorial home for two people, not a generic wellness storefront. The parent brand is quiet and connective; each personal brand is expressive and recognizable on its own. Use restrained color, confident typography, real human presence, and a small number of meaningful actions. Do not fill empty content areas with decorative cards or invented claims.
+MarvicSpringville is one trusted digital health guidance platform. Design for people who need clarity and a practical next step, not for visitors choosing between founders. Communicate calm, medical credibility, clarity, and action without looking like a personal blog, media publication, generic content platform, or software company. Use warm human photography, restrained color, clear hierarchy, and evidence-aware content. Do not imply clinical care, credentials, or outcomes that have not been verified.
 
 ## Design tokens
 
@@ -17,14 +17,14 @@ The CSS variables in `src/styles.scss` are the source of truth. Tailwind maps th
 | Muted text | `#68766F` | Supporting copy |
 | Paper | `#F8F8F4` | Main canvas |
 | Paper white | `#FFFEFA` | Quiet content surfaces |
-| Dr. Maryann | `#526E5F` | Brand accent |
-| Maryann deep | `#344D40` | High-contrast actions |
-| Maryann wash | `#E8EEE8` | Soft brand surface |
-| Victor | `#795B72` | Brand accent |
-| Victor deep | `#513E4D` | High-contrast actions |
-| Victor wash | `#F0E9EF` | Soft brand surface |
+| Legacy Maryann | `#526E5F` | Existing founder page only |
+| Legacy Maryann deep | `#344D40` | Existing founder page only |
+| Legacy Maryann wash | `#E8EEE8` | Existing founder page only |
+| Legacy Victor | `#795B72` | Existing founder page only |
+| Legacy Victor deep | `#513E4D` | Existing founder page only |
+| Legacy Victor wash | `#F0E9EF` | Existing founder page only |
 
-Use the brand colors as small, deliberate accents. The parent experience should combine both softly rather than creating a third competing palette. Keep body text at accessible contrast; never use the pale wash colors for text on white.
+Use warm neutrals as the unified platform base and a restrained healthcare accent. The Maryann and Victor colors below are retained for the existing founder pages during migration only; do not use them to create separate destinations in the new experience. Keep body text at accessible contrast; never use pale wash colors for text on white.
 
 ### Type
 
@@ -47,62 +47,57 @@ Use a 4px base rhythm: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128px. Page containers 
 - Keep focus, hover, active, loading, empty, and unavailable states explicit.
 - Add `prefers-reduced-motion` handling to every non-essential animation.
 
-## Parent homepage
+## Homepage
 
-1. **Quiet global navigation:** MarvicSpringville wordmark, the two names, and a compact account/library area.
-2. **Gateway hero:** “Choose Your Journey” with a concise parent-platform statement. Pair it with a graphic composition that represents the two identities, not a generic lifestyle stock photo.
-3. **Two destinations:** one large, distinct editorial panel per person. State each person's focus in plain language and make the entire panel a clear link.
-4. **Parent introduction:** a short explanation of why the work is together, without repeating the hero copy.
-5. **Newsletter:** explain what visitors will receive and let them select a brand interest when signup is wired. Do not collect an address until consent, storage, and confirmation behavior are implemented.
-6. **Small parent footer:** two brand links, accessibility/contact, and account/library placeholders.
+1. **Unified navigation:** MarvicSpringville wordmark, Guidance, Learn, Tools & resources, The book, About, and one primary “Find my next step” action.
+2. **Hero:** “What are you dealing with today?” plus a concise health-guidance promise and a single dominant action. Use one approachable, professional medical image rather than competing founder panels.
+3. **Situation chooser:** newly diagnosed, improving health, supporting someone, or a specific concern.
+4. **Pathway discovery:** clear topic links that make the initial content available without an account.
+5. **What to expect:** a simple understand → prepare → next step explanation.
+6. **Trust and utility:** a featured tool/resource and a transparent medical-review cue.
+7. **Book:** feature *Beyond The Diagnosis* as an optional, contextually useful resource.
+8. **Email and footer:** optional consent-based signup; pathways, resources, privacy, medical disclaimer, accessibility, and contact.
 
-Prioritize the journey panels after the headline. Avoid an autoplay carousel, modal newsletter prompt, or long corporate mission statement.
+Prioritize the visitor’s need and next action, not founder biographies or a feed of recent posts. Avoid autoplay, modal newsletter prompts, and gated core guidance.
 
 ### Image direction
 
-Commission or capture warm, natural-light portraits with real context: Dr. Maryann in an approachable teaching/consultation environment; Victor in a creative or reflective setting. Use the same quality bar and image treatment, but distinct crops and art direction. Avoid stock stethoscopes, hospital corridors, generic meditation poses, and artificial “doctor” imagery. Until real images are available, use the restrained typographic compositions in the gateway and brand heroes; do not imply that the abstract monograms are portraits.
+Use approved professional medical photography to convey a supportive, human interaction. Use health-related photos in relevant pathway contexts, author photography alongside verified biography or review information, and the approved *Beyond The Diagnosis* cover only in book-related placements. Do not imply stock subjects are founders or clinicians. Avoid stock stethoscopes, hospital corridors, staged distress, and generic wellness clichés. Provide accurate alt text and purposeful crops.
 
-## Brand experiences
+## Unified health experience
 
-### Dr. Maryann Lawani
-
-- **Visual language:** sage, mineral, and paper tones; calm but intellectually rigorous. Avoid clinical blue and wellness clichés.
-- **Navigation:** About, Books, Articles, Resources, Consultations, plus a subtle link to Victor and shared account/library access.
-- **Home layout:** portrait-led hero and a clear health-education promise; short biography/credentials; featured book; selected article; practical resource; consultation invitation.
-- **Trust:** publish qualifications, scope, sources, and consultation boundaries only after they are supplied and verified. Do not make clinical outcomes claims in UI copy.
-
-### Victor Lawani
-
-- **Visual language:** muted plum, warm charcoal, and paper; more expressive contrast and creative imagery than the Maryann section.
-- **Navigation:** About, Finding Your Edge, Books, Articles, Music, Resources, plus a subtle link to Dr. Maryann and shared account/library access.
-- **Home layout:** distinctive editorial headline; portrait or creative-work image; short personal introduction; feature *Igniting Your Edge*; latest writing; a restrained music preview; resource link.
-- Music should be opt-in and user-controlled. No autoplay.
+- **Visual language:** warm paper and neutral tones with a restrained healthcare accent; calm and credible rather than clinical or decorative.
+- **Pathways:** situation-led entry points and consistent page structure: understand, prepare, take a next step, use a practical resource, and find appropriate support.
+- **Learning:** readable articles with clear topic, author, medical reviewer where applicable, review date, sources, and scope.
+- **Tools:** simple, non-diagnostic preparation and reflection tools. Do not present assessments as diagnosis, triage, or treatment advice.
+- **Book:** accurate cover, title, author, format, and purchase details; make it supportive rather than a prerequisite for guidance.
+- **Trust:** publish credentials, scope, sources, and service availability only after verification. Do not make clinical outcome claims or imply individualized care.
 
 ### Editorial articles
 
-Article previews link to standalone, shareable routes in the form `/{brand}/articles/{slug}`. Article pages use an immersive cover image, category/byline/read time, a navigable contents list on larger screens, long-form readable copy, inline images, pull quotes, and a related-brand return link. Medical-topic previews include a visible general-information disclaimer. Sample articles are editorial prototypes, not clinical advice or claims attributed to the named authors.
+Article previews link to standalone, shareable routes such as `/learn/:slug`. Article pages use a clear title, topic, byline, medical reviewer where applicable, review date, sources, readable long-form copy, and related pathways. Include a visible general-information disclaimer for medical topics. Sample articles are prototypes, not clinical advice or claims attributed to named authors.
 
 ## Shared component library
 
-- `BrandCard`: one parent-level destination, with clear identity, focus, topics, and a generous hit target.
-- `BrandHero`: person-specific hero content, theme, action, and image/abstract fallback.
+- `PathwayCard`: a health situation or topic with a plain-language promise and a generous hit target.
+- `PathwayHero`: topic, what the visitor can expect, and one next action.
 - `FeaturedContent`: one high-priority item, with cover art, title, author, summary, and one next action.
-- `ContentCard`: compact article/resource/music metadata; avoid using it for every section.
-- `NewsletterSignup`: value proposition, brand-interest choice, consent, loading, confirmation, and error states when connected.
+- `ContentCard`: compact article/resource metadata; avoid using it for every section.
+- `NewsletterSignup`: value proposition, optional topic preferences, explicit consent, loading, confirmation, error, and unsubscribe behavior when connected.
 - `CTASection`: contextual action with one primary choice and optional low-emphasis alternative.
-- `SiteHeader` / `BrandHeader`: persistent parent identity with context-aware navigation, without forcing every brand into the same menu.
+- `SiteHeader`: persistent platform identity with clear route context and no founder-choice navigation.
 
 ## Motion
 
-Keep motion short and useful: 160–240ms for control feedback, 300–500ms for larger transitions. Use ease-out movement of 2–4px, gentle opacity/scale on the gateway artwork, and simple underline/arrow feedback. Avoid scroll-jacking, parallax that harms reading, count-up effects, and animation that delays content. Respect reduced-motion settings by removing transforms and non-essential entrance effects.
+Keep motion short and useful: 160–240ms for control feedback, 300–500ms for larger transitions. Use simple underline/arrow feedback and subtle image transitions. Avoid scroll-jacking, parallax that harms reading, count-up effects, and animation that delays content. Respect reduced-motion settings by removing transforms and non-essential entrance effects.
 
 The current Angular implementation uses the existing GSAP dependency for one-time ScrollTrigger reveals and a restrained pointer parallax on hero artwork. Use GSAP contexts and revert them on destroy; skip these effects when reduced motion is requested. Keep simple hover and focus feedback in CSS rather than adding GSAP timelines for controls.
 
 ## Mobile-first behavior
 
-- Design first for a 360px viewport. Use a single-column gateway and content flow, with the brand identity visible before supporting copy.
+- Design first for a 360px viewport. Use a single-column homepage and pathway flow, with the visitor’s need and primary action visible before supporting content.
 - Keep main actions full-width when stacked; target at least 44px touch height.
-- Use a compact menu with clear brand context, a close-on-navigation behavior, and no hover-only functionality.
+- Use a compact menu with clear section context, a close-on-navigation behavior, and no hover-only functionality.
 - Keep article text readable, images cropped intentionally, and media controls accessible without horizontal scrolling.
 - Test 320px, 360px, 768px, and desktop widths; test keyboard navigation and 200% zoom.
 
@@ -114,4 +109,4 @@ Do not install Tailwind plugins speculatively: add Typography when rich article 
 
 ## Current implementation mapping
 
-The Phase 1 gateway and brand landing pages use these tokens and compositions. `BrandCard`, `BrandHero`, `FeaturedContent`, `ContentCard`, `NewsletterSignup`, and `CtaSection` are standalone Angular components under `src/app/shared/components/`. The gateway, brand landing pages, and editorial article reader are lazy-loaded routes. Local editorial photographs in `public/images/` are illustrative stock imagery (Unsplash), not AI-generated or portraits of Maryann or Victor; book sections pair editorial photography with an explicit note that it is not the final cover. Replace these with approved author portraits, publication covers, and licensed imagery when available.
+The current Phase 1 gateway and brand landing pages still implement the previous two-founder direction. Existing shared components are under `src/app/shared/components/`; reuse suitable pieces during migration, but redesign their content around pathways and user needs. Confirm that images in `public/images/` are approved and correctly identified before using them as medical or author photography. Replace illustrative imagery with licensed, approved photography and the final book cover where available.

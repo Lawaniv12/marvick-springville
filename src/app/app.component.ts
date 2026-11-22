@@ -17,7 +17,7 @@ export class AppComponent {
  
   ngOnInit() {
     // Page loader
-    const minDisplay = 2400;
+    const minDisplay = 450;
     const start = Date.now();
     const finish = () => {
       const elapsed   = Date.now() - start;

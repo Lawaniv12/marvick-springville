@@ -3,4 +3,19 @@
 .newsletter-signup h2 { margin: 0; color: #23332b; font: 400 clamp(1.8rem, 4vw, 2.8rem)/1.15 var(--font-display); }
 .newsletter-signup__copy > p:last-child { margin: .7rem 0 0; color: #64716c; line-height: 1.7; }
 .newsletter-signup__notice { max-width: 300px; margin: 0; padding: 1rem 1.1rem; border-radius: 12px; background: var(--brand-soft, #edf3ee); color: var(--brand-accent, #35685a); font-size: .85rem; line-height: 1.6; }
+.newsletter-signup__notice--success { border: 1px solid rgba(65,110,89,.16); }
+.newsletter-form { width: min(100%, 390px); }
+.newsletter-form > label:first-child { display: block; margin-bottom: .45rem; color: #45584e; font-size: .76rem; font-weight: 700; }
+.newsletter-form__row { display: flex; gap: .5rem; }
+.newsletter-form__row input { min-width: 0; flex: 1; height: 46px; padding: 0 .8rem; border: 1px solid #cbd8d0; border-radius: 10px; background: #fff; color: #263a30; font: inherit; }
+.newsletter-form__row input:focus { border-color: #416e59; outline: 3px solid rgba(65,110,89,.13); }
+.newsletter-form__row button { height: 46px; padding: 0 1rem; border: 0; border-radius: 10px; background: #365e4b; color: #fff; font-size: .78rem; font-weight: 700; cursor: pointer; }
+.newsletter-form__consent { display: flex; align-items: flex-start; gap: .55rem; margin-top: .7rem; color: #64736a; font-size: .72rem; line-height: 1.5; }
+.newsletter-form__consent input { margin-top: .15rem; accent-color: #416e59; }
+.newsletter-form__error { margin-top: .55rem; color: #8a3d36; font-size: .75rem; }
 @media (max-width: 680px) { .newsletter-signup { align-items: flex-start; flex-direction: column; } .newsletter-signup__notice { max-width: none; } }
+@media (max-width: 520px) {
+  .newsletter-form { width: 100%; }
+  .newsletter-form__row { align-items: stretch; flex-direction: column; }
+  .newsletter-form__row button { width: 100%; }
+}

@@ -1,69 +1,104 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { BrandCardData } from '../../core/models/brand-content.model';
-import { BrandCardComponent } from '../../shared/components/brand-card/brand-card.component';
-import { ContentCardComponent } from '../../shared/components/content-card/content-card.component';
-import { FeaturedContentComponent } from '../../shared/components/featured-content/featured-content.component';
+import { HealthCardComponent } from '../../shared/components/health-card/health-card.component';
 import { NewsletterSignupComponent } from '../../shared/components/newsletter-signup/newsletter-signup.component';
-import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
-import { ParallaxDirective } from '../../shared/directives/parallax.directive';
-import { FEATURED_CONTENT, SAMPLE_CONTENT } from '../../core/data/brand-data';
-import { ContentItem } from '../../core/models/brand-content.model';
 
 @Component({
   selector: 'app-gateway',
   standalone: true,
-  imports: [
-    RouterLink,
-    BrandCardComponent,
-    ContentCardComponent,
-    FeaturedContentComponent,
-    NewsletterSignupComponent,
-    RevealOnScrollDirective,
-    ParallaxDirective,
-  ],
+  imports: [RouterLink, HealthCardComponent, NewsletterSignupComponent],
   templateUrl: './gateway.component.html',
-  styleUrl: './gateway.component.scss',
 })
 export class GatewayComponent {
-  readonly featured = [FEATURED_CONTENT.maryann, FEATURED_CONTENT.victor];
-  readonly journal: ContentItem[] = [
-    SAMPLE_CONTENT.maryann[0],
-    SAMPLE_CONTENT.victor[0],
-    SAMPLE_CONTENT.maryann[1],
-  ];
-  readonly resources: ContentItem[] = [
-    SAMPLE_CONTENT.maryann[2],
-    SAMPLE_CONTENT.victor[2],
+  readonly situations = [
+    {
+      eyebrow: 'Start here',
+      title: "I've Just Been Diagnosed",
+      description: 'Understand what a diagnosis means and prepare for the conversations ahead.',
+      icon: '01',
+      route: '/action-plans',
+    },
+    {
+      eyebrow: 'Everyday wellbeing',
+      title: 'I Want To Improve My Health',
+      description: 'Find realistic ways to build healthier habits, one step at a time.',
+      icon: '02',
+      route: '/action-plans/healthy-living',
+    },
+    {
+      eyebrow: 'Care and support',
+      title: "I'm Supporting Someone",
+      description: 'Get practical help to prepare, communicate, and support a loved one.',
+      icon: '03',
+      route: '/resources',
+    },
+    {
+      eyebrow: 'Find a topic',
+      title: 'I Have A Specific Health Concern',
+      description: 'Explore clear, reviewed guidance by health topic and life situation.',
+      icon: '04',
+      route: '/learn',
+    },
   ];
 
-  readonly brands: BrandCardData[] = [
+  readonly actionPlans = [
     {
-      name: 'Dr. Maryann Lawani',
-      focus: 'Health, wellness & medical education',
-      description: 'Explore approachable health education, books, resources, and consultation information.',
-      href: '/dr-maryann',
-      initial: 'M',
-      theme: 'sage',
-      topics: ['Health & wellness', 'Books', 'Consultations'],
+      eyebrow: 'New diagnosis',
+      title: 'HIV First 30 Days',
+      description: 'A compassionate starting point to organize questions and prepare for care conversations.',
+      icon: '01',
+      route: '/action-plans/hiv-first-30-days',
+    },
+    {
+      eyebrow: 'New diagnosis',
+      title: 'Hypertension Starter Plan',
+      description: 'Understand key terms and prepare questions for your next healthcare appointment.',
+      icon: '02',
+      route: '/action-plans/hypertension-starter',
+    },
+    {
+      eyebrow: 'New diagnosis',
+      title: 'Diabetes Starter Plan',
+      description: 'Get oriented, learn what to ask, and prepare for personalized support.',
+      icon: '03',
+      route: '/action-plans/diabetes-starter',
+    },
+    {
+      eyebrow: 'Healthy habits',
+      title: 'Healthy Living Plan',
+      description: 'Choose a manageable first step and make room for progress that fits your life.',
+      icon: '04',
+      route: '/action-plans/healthy-living',
+    },
+  ];
+
+  readonly discovery = [
+    {
+      eyebrow: 'Article · Hypertension',
+      title: 'What to ask after a hypertension diagnosis',
+      description: 'A practical guide to preparing for your next conversation with a healthcare professional.',
+      icon: '↗',
       imageUrl: '/images/health-article.jpg',
-      imageAlt: 'Editorial photograph of a health conversation; not a portrait of Dr. Maryann Lawani',
+      imageAlt: 'A healthcare professional speaking with a patient',
+      route: '/learn/hypertension-questions',
     },
     {
-      name: 'Victor Lawani',
-      focus: 'Personal growth, books & music',
-      description: 'Discover ideas on Finding Your Edge, writing, articles, and music.',
-      href: '/victor',
-      initial: 'V',
-      theme: 'plum',
-      topics: ['Personal growth', 'Finding Your Edge', 'Music'],
-      imageUrl: '/images/victor-editorial-photo.jpg',
-      imageAlt: 'Editorial photograph of a handwritten page and pen; not a portrait of Victor Lawani',
+      eyebrow: 'Story · Care and support',
+      title: 'Preparing for a health conversation',
+      description: 'An illustrative story concept about feeling prepared to ask questions and seek support.',
+      icon: '↗',
+      imageUrl: '/images/351.jpg',
+      imageAlt: 'A patient speaking with healthcare professionals',
+      route: '/stories/care-conversation',
+    },
+    {
+      eyebrow: 'Health insight · Everyday wellbeing',
+      title: 'Small steps can make a plan feel possible',
+      description: 'A gentle starting point for reflecting on the health habits that matter to you.',
+      icon: '↗',
+      imageUrl: '/images/350.jpg',
+      imageAlt: 'A medical professional reviewing health information',
+      route: '/learn/small-steps',
     },
   ];
-
-  articlePath(item: ContentItem): string {
-    const brandPath = item.brand === 'maryann' ? '/dr-maryann' : '/victor';
-    return item.slug ? `${brandPath}/articles/${item.slug}` : brandPath;
-  }
 }

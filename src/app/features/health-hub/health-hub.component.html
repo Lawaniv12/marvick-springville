@@ -1,0 +1,133 @@
+<div class="health-hub" [class.health-hub--book]="hubKey === 'book'">
+  <section class="health-hub__hero">
+    <div class="health-hub__container">
+      <p class="hub-eyebrow">MarvicSpringville <span aria-hidden="true">·</span> {{ page.eyebrow }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="health-hub__intro">{{ page.description }}</p>
+      @if (hubKey !== 'book') {
+        <a class="hub-button" routerLink="/guidance">Find My Next Step <span aria-hidden="true">→</span></a>
+      }
+    </div>
+  </section>
+
+  @if (plan) {
+    <section class="health-hub__container plan-detail" aria-labelledby="plan-detail-title">
+      <div class="plan-detail__summary">
+        <p class="hub-eyebrow">Plan preview</p>
+        <h2 id="plan-detail-title">A practical place to begin</h2>
+        <p>{{ plan.summary }}</p>
+      </div>
+      <div class="plan-detail__steps">
+        <h2>Your next steps</h2>
+        <ol>
+          @for (step of plan.steps; track step; let i = $index) {
+            <li>
+              <span class="plan-detail__number">0{{ i + 1 }}</span>
+              <p>{{ step }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+      <aside class="plan-detail__notice">
+        <strong>Important</strong>
+        <p>This educational plan is a content preview and requires appropriate medical review before publication. It does not replace individualized care or advice from your healthcare professional.</p>
+      </aside>
+      <div class="plan-detail__links">
+        <a class="hub-button" routerLink="/learn">Explore related health articles <span aria-hidden="true">→</span></a>
+        <a class="hub-text-link" routerLink="/guidance">Browse all guidance</a>
+      </div>
+    </section>
+  } @else if (hubKey === 'book') {
+    <section class="health-hub__container hub-book">
+      <div class="hub-book__preview">
+        <img src="/images/book-cover-mockup.png" alt="Cover mockup of Beyond The Diagnosis by Dr. Maryann Lawani" loading="lazy">
+      </div>
+      <div>
+        <p class="hub-eyebrow">A supporting resource</p>
+        <h2>Explore the book alongside trusted guidance.</h2>
+        <p>The book is one part of the MarvicSpringville ecosystem. It supports the wider goal of helping people find understanding and practical next steps.</p>
+        <a class="hub-button" href="/images/beyond-the-diagnosis-v1.pdf" target="_blank" rel="noopener">
+          Open book preview <span aria-hidden="true">↗</span>
+        </a>
+        <p class="hub-small-note">The available PDF is a reading preview. Purchase information can be added when confirmed.</p>
+      </div>
+    </section>
+  } @else {
+    @if (contentDetail) {
+      <section class="health-hub__container hub-article">
+        <article>
+          <p class="hub-eyebrow">{{ contentDetail.eyebrow }}</p>
+          <h2>{{ contentDetail.title }}</h2>
+          <p class="hub-article__intro">{{ contentDetail.description }}</p>
+          @if (contentDetail.sections) {
+            @for (section of contentDetail.sections; track section.heading) {
+              <section>
+                <h3>{{ section.heading }}</h3>
+                <p>{{ section.text }}</p>
+              </section>
+            }
+          }
+          @if (contentDetail.reviewNote) {
+            <aside class="hub-article__note">{{ contentDetail.reviewNote }}</aside>
+          }
+          <a class="hub-button" [routerLink]="contentDetail.relatedRoute ?? '/guidance'">
+            Find related guidance <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </section>
+    } @else {
+      @if (hubKey === 'about' && page.imageUrl) {
+        <section class="health-hub__container hub-trust">
+          <div class="hub-trust__image">
+            <img [src]="page.imageUrl" [alt]="page.imageAlt" loading="lazy">
+          </div>
+          <div class="hub-trust__copy">
+            <p class="hub-eyebrow">Our trust standard</p>
+            <h2>Medical expertise, reviewed guidance, and evidence.</h2>
+            <ul>
+              <li>Medical expertise from Dr. Maryann Lawani informs how health guidance is developed.</li>
+              <li>Applicable medical content identifies its reviewer and review date after review is confirmed.</li>
+              <li>Sources, scope, and limitations help readers understand what guidance can—and cannot—do.</li>
+            </ul>
+            <p>MarvicSpringville is designed around the person’s health situation. Expertise supports the service; the service remains the destination.</p>
+          </div>
+        </section>
+      }
+
+      <section
+        class="health-hub__container health-hub__content"
+        [id]="hubKey === 'action-plans' ? 'diagnosis-plans' : null"
+        [attr.aria-label]="page.eyebrow"
+      >
+        @if (hubKey === 'action-plans') {
+          <p class="hub-small-note">These plan previews use placeholder content and require appropriate medical review before publication.</p>
+        }
+        @if (hubKey === 'learn') {
+          <p class="hub-small-note">Article and insight previews are illustrative; medical information is published after appropriate review.</p>
+        }
+        @if (hubKey === 'stories') {
+          <p class="hub-small-note">Story concepts are illustrative. Personal experiences require informed permission and do not replace medical evidence.</p>
+        }
+        <div class="health-hub__grid">
+          @for (card of page.cards; track card.title) {
+            <app-health-card
+              [variant]="card.variant ?? 'resource'"
+              [eyebrow]="card.eyebrow"
+              [title]="card.title"
+              [description]="card.description"
+              [icon]="card.icon"
+              [anchorId]="card.anchorId ?? ''"
+              [imageUrl]="card.imageUrl ?? ''"
+              [imageAlt]="card.imageAlt ?? ''"
+              [route]="card.route"
+              [actionLabel]="card.actionLabel ?? 'Explore'"
+            />
+          }
+        </div>
+        @if (hubKey === 'guidance') {
+          <p class="hub-bottom-note">Guidance is for general education and preparation. It does not provide a diagnosis or replace individualized medical care.</p>
+        }
+      </section>
+    }
+  }
+</div>

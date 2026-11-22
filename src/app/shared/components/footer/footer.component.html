@@ -1,39 +1,43 @@
 <footer class="site-footer">
-  <div class="footer-glow"></div>
   <div class="container mx-auto px-6 lg:px-16 relative z-10">
     <div class="footer-top">
-      <!-- Brand -->
       <div class="footer-brand">
         <div class="flex items-center gap-3 mb-3">
-          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
-            <rect x="2" y="2" width="10" height="10" rx="1" fill="#1E3A8A" opacity="0.9"/>
-            <rect x="16" y="2" width="10" height="10" rx="1" fill="#1E3A8A" opacity="0.5"/>
-            <rect x="2" y="16" width="10" height="10" rx="1" fill="#1E3A8A" opacity="0.5"/>
-            <rect x="16" y="16" width="10" height="10" rx="1" fill="#1E3A8A" opacity="0.9"/>
+          <svg width="24" height="24" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="28" height="28" rx="10" fill="#E9F0E9"/>
+            <path d="M15 7.5v15M7.5 15h15" stroke="#416E59" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
           <span class="brand-name">MarvicSpringville</span>
         </div>
-        <p class="text-muted text-sm leading-relaxed max-w-xs font-light">
-          A shared home for the ideas, books, education, and creative work of Dr. Maryann and Victor Lawani.
+        <p class="footer-description">
+          Trusted health guidance to help you understand your options and take the next right step.
         </p>
       </div>
-      <!-- Links -->
       <div class="footer-links">
-        <span class="link-heading">Explore</span>
-        <a routerLink="/">Home</a>
-        <a routerLink="/dr-maryann">Dr. Maryann Lawani</a>
-        <a routerLink="/victor">Victor Lawani</a>
+        <span class="link-heading">Find guidance</span>
+        <a routerLink="/guidance">Health situations</a>
+        <a routerLink="/action-plans">Action Plans</a>
+        <a routerLink="/resources">Practical resources</a>
       </div>
       <div class="footer-links">
-        <span class="link-heading">Your space</span>
-        <a routerLink="/account">Account</a>
-        <a routerLink="/library">Library</a>
+        <span class="link-heading">Explore</span>
+        <a routerLink="/learn">Learn</a>
+        <a routerLink="/stories">Stories</a>
+        <a routerLink="/book/beyond-the-diagnosis">Beyond The Diagnosis</a>
+      </div>
+      <div class="footer-links">
+        <span class="link-heading">About</span>
+        <a routerLink="/about">Our approach</a>
+        <a routerLink="/about/editorial-standards">Editorial standards</a>
+        <a routerLink="/contact">Contact</a>
+        <a routerLink="/privacy">Privacy</a>
+        <a routerLink="/medical-disclaimer">Medical disclaimer</a>
       </div>
     </div>
     <div class="glow-line my-6"></div>
     <div class="footer-bottom">
       <p class="text-xs text-muted/60">© {{ year }} MarvicSpringville. All rights reserved.</p>
-      <p class="text-xs text-muted/40">Two journeys. One platform.</p>
+      <p class="text-xs text-muted/40">Confusion → Understanding → Action</p>
     </div>
   </div>
 </footer>

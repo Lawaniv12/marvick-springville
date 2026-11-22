@@ -4,10 +4,9 @@
   padding: 4rem 0 2rem;
   position: relative; overflow: hidden;
 }
-.footer-top {
-  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 2rem;
-}
+.footer-top { display: grid; grid-template-columns: 1.7fr repeat(3, 1fr); gap: 2rem; padding-bottom: 2rem; }
 .brand-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; color: var(--ink); }
+.footer-description { max-width: 290px; color: var(--text-muted); font-size: .88rem; line-height: 1.75; }
 .footer-links {
   display: flex; flex-direction: column; gap: 0.75rem;
   .link-heading { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; font-weight: 600; }
@@ -17,7 +16,7 @@
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
   p { font-size: 0.78rem; color: var(--text-muted); } }
 @media (max-width: 768px) {
-  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .footer-bottom { flex-direction: column; text-align: center; }
 }
 @media (max-width: 480px) { .footer-top { grid-template-columns: 1fr; } }

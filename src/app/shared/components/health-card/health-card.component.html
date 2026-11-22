@@ -1,0 +1,29 @@
+<a
+  class="health-card"
+  [class.health-card--situation]="variant === 'situation'"
+  [class.health-card--plan]="variant === 'plan'"
+  [class.health-card--content]="variant === 'content'"
+  [class.health-card--resource]="variant === 'resource'"
+  [attr.id]="anchorId || null"
+  [routerLink]="route"
+  [fragment]="fragment || undefined"
+>
+  @if (imageUrl) {
+    <div class="health-card__image">
+      <img [src]="imageUrl" [alt]="imageAlt" loading="lazy">
+    </div>
+  }
+  <div class="health-card__body">
+    <div class="health-card__topline">
+      @if (eyebrow) {
+        <span class="health-card__eyebrow">{{ eyebrow }}</span>
+      }
+      @if (!imageUrl) {
+        <span class="health-card__icon" aria-hidden="true">{{ icon }}</span>
+      }
+    </div>
+    <h3>{{ title }}</h3>
+    <p>{{ description }}</p>
+    <span class="health-card__action">{{ actionLabel }} <span aria-hidden="true">→</span></span>
+  </div>
+</a>
