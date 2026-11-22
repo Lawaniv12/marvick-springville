@@ -1,0 +1,170 @@
+<main class="cms-admin">
+  <header class="cms-header">
+    <div><p class="cms-eyebrow">MarvicSpringville</p><h1>Publishing workspace</h1></div>
+    <div class="cms-user">
+      <span>{{ auth.role() }}</span>
+      <button type="button" (click)="auth.signOut()">Sign out</button>
+    </div>
+  </header>
+
+  <nav class="cms-tabs" aria-label="CMS sections">
+    <button type="button" [class.active]="tab() === 'content'" (click)="changeTab('content')">Content</button>
+    <button type="button" [class.active]="tab() === 'media'" (click)="changeTab('media')">Media manager</button>
+    <button type="button" [class.active]="tab() === 'categories'" (click)="changeTab('categories')">Categories & tags</button>
+    <button type="button" [class.active]="tab() === 'newsletter'" (click)="changeTab('newsletter')">Newsletter</button>
+    @if (auth.role() === 'admin') { <button type="button" [class.active]="tab() === 'orders'" (click)="changeTab('orders')">Book orders</button> }
+  </nav>
+
+  @if (error()) { <p class="cms-alert cms-alert--error" role="alert">{{ error() }}</p> }
+  @if (notice()) { <p class="cms-alert" role="status">{{ notice() }}</p> }
+
+  @if (tab() === 'content') {
+    <div class="cms-layout">
+      <aside class="cms-list">
+        <div class="cms-list__heading"><h2>Content</h2><button type="button" (click)="newEntry()">New</button></div>
+        @for (entry of entries(); track entry.id) {
+          <button class="cms-entry" type="button" [class.selected]="selected()?.id === entry.id" (click)="selectEntry(entry)">
+            <strong>{{ entry.title }}</strong><span>{{ entry.kind.replace('_', ' ') }} · {{ entry.status }}</span>
+          </button>
+        } @empty { <p>No content items yet.</p> }
+      </aside>
+
+      <form class="cms-editor" (ngSubmit)="save()">
+        <h2>{{ selected() ? 'Edit content' : 'Create content' }}</h2>
+        <label>Type
+          <select name="kind" [(ngModel)]="draft.kind">
+            @for (kind of entryKinds; track kind) { <option [value]="kind">{{ kind.replace('_', ' ') }}</option> }
+          </select>
+        </label>
+        <label>Title<input name="title" [(ngModel)]="draft.title" required maxlength="180"></label>
+        <label>Slug<input name="slug" [(ngModel)]="draft.slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+        <label>Summary<textarea name="excerpt" [(ngModel)]="draft.excerpt" required maxlength="600"></textarea></label>
+        <label>Body (separate paragraphs with a blank line)<textarea name="body" [(ngModel)]="bodyText" rows="12"></textarea></label>
+        <label>Evidence source URLs (one URL per line)<textarea name="sources" [(ngModel)]="sourcesText" rows="4"></textarea></label>
+        <label>Medical review note<textarea name="medicalReviewNote" [(ngModel)]="draft.medical_review_note"></textarea></label>
+        <label>Category
+          <select name="category" [(ngModel)]="draft.category_id">
+            <option [ngValue]="null">None</option>
+            @for (category of categories(); track category.id) { <option [ngValue]="category.id">{{ category.name }}</option> }
+          </select>
+        </label>
+        <fieldset class="cms-tags">
+          <legend>Tags</legend>
+          @for (tag of tags(); track tag.id) {
+            <label><input type="checkbox" [checked]="selectedTagIds().includes(tag.id)"
+              (change)="toggleTag(tag.id, $any($event.target).checked)"> {{ tag.name }}</label>
+          } @empty { <small>Create tags in Categories & tags.</small> }
+        </fieldset>
+        <label>Cover image
+          <select name="cover" [(ngModel)]="coverMediaId">
+            <option value="">None</option>
+            @for (item of media(); track item.id) { @if (!item.is_private) { <option [value]="item.id">{{ item.title }}</option> } }
+          </select>
+        </label>
+        @if (draft.kind === 'book') {
+          <label>Price (NGN kobo/minor units)<input name="price" type="number" min="1" step="1" [(ngModel)]="draft.price_minor" required></label>
+          <label>Private PDF
+            <select name="product" [(ngModel)]="productMediaId" required>
+              <option value="">Upload/select private PDF</option>
+              @for (item of media(); track item.id) { @if (item.is_private) { <option [value]="item.id">{{ item.title }}</option> } }
+            </select>
+          </label>
+          <label class="file-label">Upload private PDF<input type="file" accept="application/pdf" (change)="upload($any($event.target).files?.[0], true)"></label>
+        }
+        <label class="file-label">Upload cover image<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" (change)="upload($any($event.target).files?.[0], false)"></label>
+        <div class="cms-actions">
+          <button type="submit" [disabled]="busy()">Save</button>
+          @if (selected(); as entry) {
+            @if (entry.status === 'draft' && canTransition('review')) { <button type="button" (click)="transition('review')">Submit for review</button> }
+            @if (entry.status === 'review' && canTransition('approved')) { <button type="button" (click)="transition('approved')">Approve</button> }
+            @if (entry.status === 'approved' && canTransition('published')) { <button type="button" (click)="transition('published')">Publish</button> }
+            @if (entry.status === 'published' && canTransition('archived')) { <button type="button" (click)="transition('archived')">Archive</button> }
+            @if (canTransition('archived')) { <button class="danger" type="button" (click)="deleteSelected()">Delete</button> }
+          }
+        </div>
+        @if (selected()) { <p class="cms-status">Current status: <strong>{{ selected()?.status }}</strong></p> }
+      </form>
+    </div>
+  }
+
+  @if (tab() === 'media') {
+    <section class="cms-panel">
+      <h2>Media manager</h2>
+      <p>Health images are public. Digital product files are private and cannot be served directly.</p>
+      <label class="file-label">Upload image<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" (change)="upload($any($event.target).files?.[0], false)"></label>
+      @if (auth.role() === 'admin' || auth.role() === 'editor') {
+        <label class="file-label">Upload private PDF<input type="file" accept="application/pdf" (change)="upload($any($event.target).files?.[0], true)"></label>
+      }
+      <div class="cms-media-grid">
+        @for (item of media(); track item.id) {
+          <article>
+            <form (ngSubmit)="saveMedia(item)">
+              <label>Title<input [name]="'media-title-' + item.id" [(ngModel)]="item.title" required></label>
+              @if (!item.is_private) {
+                <label>Alternative text<input [name]="'media-alt-' + item.id" [(ngModel)]="item.alt_text"></label>
+              }
+              <span>{{ item.bucket }} · {{ (item.size_bytes / 1024).toFixed(0) }} KB</span>
+              <small>{{ item.is_private ? 'Private product file' : 'Public media' }}</small>
+              <button type="submit" [disabled]="busy()">Save details</button>
+            </form>
+          </article>
+        } @empty { <p>No media has been uploaded.</p> }
+      </div>
+    </section>
+  }
+
+  @if (tab() === 'categories') {
+    <section class="cms-panel cms-taxonomy">
+      <div>
+        <h2>Categories and situations</h2>
+        <form (ngSubmit)="createCategory()">
+          <label>Kind<select name="categoryKind" [(ngModel)]="categoryKind"><option value="topic">Topic</option><option value="situation">Health situation</option></select></label>
+          <label>Name<input name="categoryName" [(ngModel)]="categoryName" required></label>
+          <label>Slug<input name="categorySlug" [(ngModel)]="categorySlug" required pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+          <label>Description<textarea name="categoryDescription" [(ngModel)]="categoryDescription"></textarea></label>
+          <button type="submit" [disabled]="busy()">Create category</button>
+        </form>
+        <ul>@for (category of categories(); track category.id) { <li>{{ category.name }} <small>{{ category.kind }} / {{ category.slug }}</small></li> }</ul>
+      </div>
+      <div>
+        <h2>Tags</h2>
+        <form (ngSubmit)="createTag()">
+          <label>Name<input name="tagName" [(ngModel)]="tagName" required></label>
+          <label>Slug<input name="tagSlug" [(ngModel)]="tagSlug" required pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+          <button type="submit" [disabled]="busy()">Create tag</button>
+        </form>
+      </div>
+    </section>
+  }
+
+  @if (tab() === 'newsletter') {
+    <section class="cms-panel">
+      <h2>Newsletter subscribers</h2>
+      <p>Subscription consent and delivery are managed through the configured newsletter service.</p>
+      <button type="button" (click)="exportSubscribers()" [disabled]="!subscribers().length">Export CSV</button>
+      <div class="cms-subscribers">
+        @for (subscriber of subscribers(); track subscriber.id) {
+          <div>
+            <strong>{{ subscriber.email }}</strong><span>{{ subscriber.status }}</span><time>{{ subscriber.consent_at | date:'mediumDate' }}</time>
+            @if (subscriber.status === 'active') { <button type="button" (click)="unsubscribeSubscriber(subscriber.id)">Unsubscribe</button> }
+          </div>
+        } @empty { <p>No subscribers are available.</p> }
+      </div>
+    </section>
+  }
+
+  @if (tab() === 'orders' && auth.role() === 'admin') {
+    <section class="cms-panel">
+      <h2>Digital book orders</h2>
+      <div class="cms-subscribers">
+        @for (order of orders(); track order.id) {
+          <div>
+            <strong>{{ order.content_entries?.title ?? 'Book' }} · {{ order.buyer_email }}</strong>
+            <span>{{ order.status }}</span>
+            <time>{{ order.currency }} {{ (order.amount_minor / 100).toFixed(2) }} · {{ order.created_at | date:'mediumDate' }}</time>
+          </div>
+        } @empty { <p>No book orders yet.</p> }
+      </div>
+    </section>
+  }
+</main>

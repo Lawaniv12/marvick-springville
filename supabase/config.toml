@@ -1,0 +1,14 @@
+[functions.newsletter-subscribe]
+verify_jwt = false
+
+[functions.newsletter-unsubscribe]
+verify_jwt = true
+
+[functions.initialize-book-payment]
+verify_jwt = true
+
+[functions.verify-book-payment]
+verify_jwt = true
+
+[functions.paystack-webhook]
+verify_jwt = false
