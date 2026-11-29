@@ -20,6 +20,7 @@
       @for (link of links; track link.label) {
         <a
           [routerLink]="link.route"
+          [fragment]="link.fragment"
           routerLinkActive="active"
           [routerLinkActiveOptions]="routeMatch"
           [class.nav-cta]="link.emphasis"

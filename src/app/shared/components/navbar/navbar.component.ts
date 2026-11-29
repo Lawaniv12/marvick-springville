@@ -5,6 +5,7 @@ interface NavigationItem {
   label: string;
   route: string;
   emphasis?: boolean;
+  fragment?: string;
 }
 
 @Component({
@@ -24,13 +25,9 @@ export class NavbarComponent {
     fragment: 'ignored',
   };
   readonly links: NavigationItem[] = [
-    { label: 'Guidance', route: '/guidance' },
-    { label: 'Action Plans', route: '/action-plans' },
-    { label: 'Learn', route: '/learn' },
-    { label: 'Stories', route: '/stories' },
-    { label: 'Resources', route: '/resources' },
-    { label: 'About', route: '/about' },
-    { label: 'Find My Next Step', route: '/guidance', emphasis: true },
+    { label: 'Inside the Book', route: '/', fragment: 'chapters-title' },
+    { label: 'Meet the Author', route: '/', fragment: 'author-title' },
+    { label: 'Get Your Copy', route: '/', fragment: 'book', emphasis: true },
   ];
 
   @HostListener('window:scroll')

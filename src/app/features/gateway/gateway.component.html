@@ -1,145 +1,207 @@
-<div class="health-home">
-  <section class="health-hero" aria-labelledby="health-hero-title">
-    <div class="health-hero__copy">
-      <p class="health-eyebrow">MarvicSpringville Health Navigation</p>
-      <h1 id="health-hero-title">What are you dealing with today?</h1>
-      <p class="health-hero__lead">Find trusted guidance, understand your options, and choose a practical next step.</p>
-      <div class="health-hero__actions">
-        <a class="health-button health-button--primary" routerLink="/guidance">Find My Next Step <span aria-hidden="true">→</span></a>
-        <a class="health-button health-button--secondary" routerLink="/learn">Explore Health Articles</a>
+<div class="book-launch">
+  <section class="fr-hero" id="book" aria-labelledby="hero-title">
+    <p class="fr-pill">Understanding HIV. Challenging stigma.</p>
+    <h1 id="hero-title">Life beyond diagnosis<br>&amp; reclaim your hope</h1>
+
+    <div class="fr-hero__grid">
+      <aside class="fr-hero__side fr-hero__side--left">
+        <div class="fr-author-card">
+          <img src="/images/dr-maryann-lawani-1.jpg" alt="Dr. Maryann Lawani">
+          <span class="fr-play" aria-hidden="true">▶</span>
+        </div>
+        <p>A practical guide to understanding HIV, facing stigma, and living with dignity, confidence, and hope.</p>
+        <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">Get your copy <span>→</span></button>
+      </aside>
+
+      <div class="fr-hero__book">
+        <img src="/images/book-cover-mockup.png" alt="Beyond The Diagnosis by Dr. Maryann Lawani">
       </div>
-      <div class="health-hero__assurance">Guidance <span aria-hidden="true">·</span> Practical tools <span aria-hidden="true">·</span> Next steps</div>
+
+      <aside class="fr-hero__side fr-hero__side--right">
+        <div class="fr-seal"><strong>5</strong><span>Chapters</span></div>
+        <p>Real people. True stories. Healthier lives.</p>
+        <div class="fr-urgency">
+          <span>Founding reader launch</span>
+          <div>
+            <strong>{{ countdown().days }}</strong><small>Days</small>
+            <strong>{{ countdown().hours }}</strong><small>Hours</small>
+            <strong>{{ countdown().minutes }}</strong><small>Mins</small>
+          </div>
+        </div>
+      </aside>
     </div>
-    <div class="health-hero__visual">
-      <img src="/images/351.jpg" alt="A patient speaking with healthcare professionals" fetchpriority="high">
-      <div class="health-hero__image-note">
-        <span class="health-hero__image-note-icon" aria-hidden="true">✦</span>
-        <span><strong>From confusion to clarity</strong><small>Guidance for your next step</small></span>
+  </section>
+
+  <div class="fr-recognition" appReveal [revealDelay]="80">
+    <span>The message inside</span>
+    <strong>Beyond the stigma</strong>
+    <strong>Beyond fear</strong>
+    <strong>Beyond misinformation</strong>
+  </div>
+
+  <section class="fr-audience" appReveal [revealDelay]="80" aria-labelledby="audience-title">
+    <p class="fr-kicker">This book is for you if</p>
+    <h2 id="audience-title">You want clarity after a diagnosis, not more fear.</h2>
+    <p class="fr-audience__lead">Not theory. A compassionate, practical guide for real people who need facts, dignity, and a way forward.</p>
+    <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">Get your copy</button>
+    <div class="fr-audience__cards">
+      <article><span>01</span><h3>You are living with HIV</h3><p>And want to move beyond fear toward knowledge and a fulfilling future.</p></article>
+      <article><span>02</span><h3>You support someone</h3><p>You want to respond with care, understanding, and the right information.</p></article>
+      <article><span>03</span><h3>You challenge stigma</h3><p>You believe informed communities can replace prejudice with compassion.</p></article>
+      <article><span>04</span><h3>You want honest answers</h3><p>About transmission, prevention, treatment, and life after diagnosis.</p></article>
+    </div>
+  </section>
+
+  <section class="fr-author" appReveal [revealDelay]="100" aria-labelledby="author-title">
+    <div class="fr-author__heading">
+      <p class="fr-kicker">Meet the author</p>
+      <h2 id="author-title">Dr. Maryann Lawani</h2>
+    </div>
+    <div class="fr-author__grid">
+      <div class="fr-author__portrait">
+        <img src="/images/dr-maryann-lawani.jpg" alt="Dr. Maryann Lawani" loading="lazy">
+        <div><span>Medical experience</span><strong>Care with compassion</strong></div>
+      </div>
+      <div class="fr-author__copy">
+        <p>Dr. Maryann Lawani is a medical doctor who works with people affected by HIV and understands that treating the virus is only part of the work.</p>
+        <p>She brings together medical clarity and lived compassion to address fear, stigma, relationships, prevention, treatment, and the dignity of every person behind the diagnosis.</p>
+        <blockquote>“Knowledge can replace fear, compassion can overcome prejudice, and informed communities can help save lives.”</blockquote>
+        <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">Read Beyond the Diagnosis</button>
       </div>
     </div>
   </section>
 
-  @if (error()) {
-    <p class="health-container" role="alert">{{ error() }}</p>
+  <section class="fr-chapters" appReveal [revealDelay]="80" aria-labelledby="chapters-title">
+    <div class="fr-chapters__head">
+      <p class="fr-kicker">Inside the book</p>
+      <h2 id="chapters-title">Five chapters. One clear path from fear to understanding.</h2>
+    </div>
+    <div class="fr-chapters__grid">
+      <div class="fr-chapters__list">
+        @for (chapter of [
+          { title: 'Beyond the Stigma', summary: 'The truth about HIV, through a story from the clinic.' },
+          { title: 'How HIV Spreads', summary: 'What HIV is, how it is transmitted, and the misconceptions that must be challenged.' },
+          { title: 'Prevention and Protection', summary: 'PrEP, PEP, condoms, testing, and the choices that help protect health.' },
+          { title: 'Living with HIV', summary: 'From diagnosis to thriving through care, treatment, relationships, and purpose.' },
+          { title: 'A Call to Action', summary: 'Changing hearts, saving lives, and building communities where dignity comes first.' }
+        ]; track chapter.title) {
+          <button type="button" [class.active]="selectedChapter() === $index" (click)="selectChapter($index)">
+            <span>C{{ $index + 1 }}</span>
+            <span class="fr-chapters__row-copy"><strong>{{ chapter.title }}</strong><small>{{ chapter.summary }}</small></span>
+          </button>
+        }
+      </div>
+      <article class="fr-chapters__page">
+        @switch (selectedChapter()) {
+          @case (0) { <p class="fr-page-kicker">Chapter One</p><h3>Beyond the Stigma</h3><p>“The most painful part of a diagnosis is not always the virus itself, but the fear of how the world will respond.”</p><p>Begin with a story from the clinic. Understand HIV, challenge stigma, and see the person living beyond the diagnosis.</p><footer>12</footer> }
+          @case (1) { <p class="fr-page-kicker">Chapter Two</p><h3>How HIV Spreads</h3><p>Learn the medical facts about HIV transmission—and replace assumptions, fear, and misinformation with clear understanding.</p><footer>25</footer> }
+          @case (2) { <p class="fr-page-kicker">Chapter Three</p><h3>Prevention and Protection</h3><p>Understand PrEP, PEP, condoms, testing, and the everyday choices that protect health and relationships.</p><footer>35</footer> }
+          @case (3) { <p class="fr-page-kicker">Chapter Four</p><h3>Living with HIV</h3><p>Move from diagnosis to thriving through treatment, disclosure, relationships, family, work, and purpose.</p><footer>47</footer> }
+          @case (4) { <p class="fr-page-kicker">Chapter Five</p><h3>A Call to Action</h3><p>Changing hearts, saving lives, and building informed communities where compassion and dignity come first.</p><footer>63</footer> }
+        }
+      </article>
+    </div>
+  </section>
+
+  <section class="fr-audio" appReveal [revealDelay]="80" aria-labelledby="audio-title">
+    <div class="fr-audio__copy">
+      <p class="fr-kicker">Hear from the author</p>
+      <h2 id="audio-title">Why I wrote this book</h2>
+      <p>The audiobook is coming soon. Join the waitlist for its release, bonus resources, and the founding-list announcement.</p>
+      <a class="fr-button fr-button--gold" href="#founding-readers">Join the audiobook waitlist</a>
+    </div>
+    <div class="fr-audio__video">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/qAUdR8b6j5c"
+        title="HIV education video"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <section class="fr-proof" appReveal [revealDelay]="80">
+    <article><strong>5</strong><span>Chapters</span><p>A clear journey through fact, understanding, prevention, life, and action.</p></article>
+    <article><strong>U=U</strong><span>Undetectable = Untransmittable</span><p>Effective treatment can suppress the virus and prevent HIV transmission.</p></article>
+    <article><strong>Hope</strong><span>At the center</span><p>People living with HIV can receive care, build relationships, and live fulfilling lives.</p></article>
+  </section>
+
+  <section class="fr-endorsements" appReveal [revealDelay]="80" aria-labelledby="voices-title">
+    <p class="fr-kicker">What the book stands for</p>
+    <h2 id="voices-title">Knowledge. Compassion. Dignity.</h2>
+    <div class="fr-endorsements__grid">
+      <blockquote><p>“Knowledge can replace fear.”</p><footer>Understanding through accurate, practical information</footer></blockquote>
+      <blockquote><p>“Compassion can overcome prejudice.”</p><footer>Seeing the person behind every diagnosis</footer></blockquote>
+      <blockquote><p>“Informed communities can help save lives.”</p><footer>Prevention begins with honesty and care</footer></blockquote>
+    </div>
+  </section>
+
+  <section class="fr-faq" appReveal [revealDelay]="80" aria-labelledby="faq-title">
+    <p class="fr-kicker">Common questions</p>
+    <h2 id="faq-title">Frequently asked questions</h2>
+    <div class="fr-faq__list">
+      @for (faq of [
+        { question: 'Who is this book for?', answer: 'It is for people living with HIV, family members, spouses, young people, healthcare professionals, community leaders, and anyone who wants clearer information and less stigma.' },
+        { question: 'What does the book cover?', answer: 'It covers the truth about HIV, how transmission occurs, prevention with PrEP and PEP, living with HIV, and a call to change attitudes and save lives.' },
+        { question: 'Does a diagnosis mean life is over?', answer: 'No. The book explains that with appropriate care and treatment, people living with HIV can live long, healthy, and fulfilling lives.' },
+        { question: 'Is there a print, ebook, or audiobook format?', answer: 'The ebook is available now for purchase. The audiobook is in preparation, and readers can join the waitlist for release updates.' }
+      ]; track faq.question) {
+        <button type="button" [class.active]="openFaq() === $index" (click)="toggleFaq($index)"><strong>{{ faq.question }}</strong><span>{{ openFaq() === $index ? '−' : '+' }}</span></button>
+        @if (openFaq() === $index) { <p class="fr-faq__answer">{{ faq.answer }}</p> }
+      }
+    </div>
+  </section>
+
+  <section class="fr-founding" id="founding-readers" appReveal [revealDelay]="80" aria-labelledby="founding-title">
+    <div>
+      <p class="fr-kicker">Become a founding reader</p>
+      <h2 id="founding-title">Join the community<br>Beyond The Diagnosis.</h2>
+    </div>
+    @if (waitlistJoined()) {
+      <p class="fr-founding__success" role="status">You’re on the founding reader list.</p>
+    } @else {
+      <form (ngSubmit)="joinWaitlist()">
+        <label class="sr-only" for="founding-email">Email address</label>
+        <input id="founding-email" name="waitlistEmail" type="email" [(ngModel)]="waitlistEmail" required placeholder="Your email address" autocomplete="email">
+        <button type="submit">Join the list <span>→</span></button>
+      </form>
+    }
+  </section>
+
+  <section class="fr-closing" aria-labelledby="closing-title">
+    <p>Beyond the diagnosis.</p>
+    <h2 id="closing-title">Your diagnosis is not the end of your story.</h2>
+    <button class="fr-button fr-button--cream" type="button" (click)="openCheckout()">Get your copy today</button>
+  </section>
+
+  @if (checkoutOpen()) {
+    <div class="book-checkout-backdrop" role="presentation" (click)="closeCheckout()">
+      <section class="book-checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-title" (click)="$event.stopPropagation()">
+        @if (paymentComplete()) {
+          <div class="book-checkout__success">
+            <span aria-hidden="true">✓</span>
+            <p class="fr-kicker">Payment received</p>
+            <h2 id="checkout-title">Thank you for your purchase.</h2>
+            <p>Your copy of Beyond The Diagnosis is now being confirmed.</p>
+            <button class="fr-button fr-button--gold" type="button" (click)="checkoutOpen.set(false)">Done</button>
+          </div>
+        } @else {
+          <button class="book-checkout__close" type="button" aria-label="Close checkout" (click)="closeCheckout()">×</button>
+          <p class="fr-kicker">Secure checkout</p>
+          <h2 id="checkout-title">Get Your Copy</h2>
+          <p class="book-checkout__book">Beyond The Diagnosis <strong>₦5,000</strong></p>
+          <form class="book-checkout__form" (ngSubmit)="payForBook()">
+            <label>Full name<input name="buyerName" [(ngModel)]="buyerName" autocomplete="name" required></label>
+            <label>Email address<input name="buyerEmail" type="email" [(ngModel)]="buyerEmail" autocomplete="email" required></label>
+            <label>Phone number<input name="buyerPhone" type="tel" [(ngModel)]="buyerPhone" autocomplete="tel" required></label>
+            @if (checkoutError()) { <p class="book-checkout__error" role="alert">{{ checkoutError() }}</p> }
+            <button class="fr-button fr-button--gold" type="submit">Pay ₦5,000 securely <span>→</span></button>
+          </form>
+          <p class="book-checkout__secure">Secured by Paystack</p>
+        }
+      </section>
+    </div>
   }
-
-  <section class="health-section health-situations" aria-labelledby="situations-title">
-    <div class="health-container">
-      <div class="health-section-heading">
-        <p class="health-eyebrow">Start where you are</p>
-        <h2 id="situations-title">What brings you here?</h2>
-        <p>Choose the situation that feels closest. You can explore privately and at your own pace.</p>
-      </div>
-      @if (loading()) {
-        <p role="status">Loading guidance…</p>
-      } @else if (situations().length) {
-        <div class="health-card-grid health-card-grid--situations clarity-mask">
-          @for (situation of situations(); track situation.id) {
-            <app-health-card
-              variant="situation"
-              eyebrow="Health situation"
-              [title]="situation.name"
-              [description]="situation.description ?? ''"
-              [icon]="situation.sort_order.toString()"
-              [route]="'/guidance?category=' + situation.slug"
-            />
-          }
-        </div>
-      } @else {
-        <p>Guidance pathways are being prepared. Please check back soon.</p>
-      }
-    </div>
-  </section>
-
-  <section class="health-section health-plans" aria-labelledby="plans-title">
-    <div class="health-container">
-      <div class="health-section-heading health-section-heading--split">
-        <div>
-          <p class="health-eyebrow">Guidance that leads to action</p>
-          <h2 id="plans-title">A clearer next step starts here.</h2>
-          <p>Explore practical, structured guidance for your situation.</p>
-        </div>
-        <a class="health-text-link" routerLink="/action-plans">Explore all Action Plans <span aria-hidden="true">→</span></a>
-      </div>
-      @if (actionPlans().length) {
-        <div class="health-card-grid health-card-grid--plans clarity-mask">
-          @for (plan of actionPlans(); track plan.id) {
-            <app-health-card
-              variant="plan"
-              eyebrow="Action Plan"
-              [title]="plan.title"
-              [description]="plan.excerpt"
-              icon="→"
-              [route]="routeFor(plan)"
-              actionLabel="View plan"
-            />
-          }
-        </div>
-      } @else if (!loading()) {
-        <p>No Action Plans have been published yet.</p>
-      }
-    </div>
-  </section>
-
-  <section class="health-section health-discovery" aria-labelledby="discovery-title">
-    <div class="health-container">
-      <div class="health-section-heading health-section-heading--split">
-        <div>
-          <p class="health-eyebrow">Learn and understand</p>
-          <h2 id="discovery-title">Helpful ideas, connected to what comes next.</h2>
-          <p>Explore published articles, stories, and resources.</p>
-        </div>
-        <a class="health-text-link" routerLink="/learn">Explore Learn <span aria-hidden="true">→</span></a>
-      </div>
-      @if (discovery().length) {
-        <div class="health-card-grid health-card-grid--discovery clarity-mask">
-          @for (item of discovery(); track item.id) {
-            <app-health-card
-              variant="content"
-              [eyebrow]="item.kind"
-              [title]="item.title"
-              [description]="item.excerpt"
-              icon="↗"
-              [route]="routeFor(item)"
-              actionLabel="Explore"
-            />
-          }
-        </div>
-      } @else if (!loading()) {
-        <p>New learning resources will appear here when published.</p>
-      }
-    </div>
-  </section>
-
-  <section class="health-steps" aria-labelledby="steps-title">
-    <div class="health-container health-steps__inner">
-      <div>
-        <p class="health-eyebrow">A helpful way forward</p>
-        <h2 id="steps-title">Confusion <span aria-hidden="true">→</span> Understanding <span aria-hidden="true">→</span> Action</h2>
-      </div>
-      <p>Start with a question. Explore guidance. Decide on a next step that works for you.</p>
-      <a class="health-button health-button--light" routerLink="/guidance">Find My Next Step <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  @if (books().length) {
-    <section class="health-book" aria-labelledby="book-title">
-      <div class="health-container health-book__layout">
-        <div class="health-book__cover">
-          @if (books()[0].cover_url) { <img [src]="books()[0].cover_url" [alt]="books()[0].cover_alt ?? books()[0].title" loading="lazy"> }
-          @else { <div class="health-book__cover-placeholder" aria-hidden="true">Book</div> }
-        </div>
-        <div class="health-book__copy">
-          <p class="health-eyebrow">A supporting resource</p>
-          <h2 id="book-title">{{ books()[0].title }}</h2>
-          <p>{{ books()[0].excerpt }}</p>
-          <a class="health-text-link" [routerLink]="routeFor(books()[0])">Book details <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-  }
-
-  <section class="health-newsletter">
-    <div class="health-container"><app-newsletter-signup /></div>
-  </section>
 </div>
+
