@@ -20,6 +20,7 @@ export class BrandHomeComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly content = inject(BrandContentService);
   readonly brand: BrandProfile;
+  readonly featuredBook: ContentItem;
   readonly isMaryann: boolean;
   readonly contentItems = signal<ContentItem[]>([]);
   readonly contentState = signal<'loading' | 'ready' | 'error'>('loading');
@@ -36,6 +37,8 @@ export class BrandHomeComponent implements OnInit {
     const routeBrand = this.route.snapshot.data['brand'];
     const key: BrandKey = routeBrand === 'victor' ? 'victor' : 'maryann';
     this.brand = BRAND_PROFILES[key];
+    this.featuredBook = this.content.getFeaturedBook(key);
+    this.featuredBookItem.set(this.featuredBook);
     this.isMaryann = key === 'maryann';
   }
 

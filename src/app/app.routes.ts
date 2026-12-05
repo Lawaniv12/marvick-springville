@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { cmsRoleGuard } from './core/guards/cms-role.guard';
 
 const healthHub = () => import('./features/health-hub/health-hub.component').then(m => m.HealthHubComponent);
 
@@ -7,7 +6,7 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./features/gateway/gateway.component').then(m => m.GatewayComponent),
-    title: 'MarvicSpringville | Health Guidance for Your Next Step',
+    title: 'Life Beyond The Diagnosis | MarvicSpringville',
   },
   { path: 'guidance', loadComponent: healthHub, data: { hub: 'guidance' }, title: 'Health Guidance | MarvicSpringville' },
   { path: 'action-plans/:slug', loadComponent: healthHub, data: { hub: 'plan-detail' }, title: 'Action Plan | MarvicSpringville' },
@@ -17,10 +16,7 @@ export const routes: Routes = [
   { path: 'stories', loadComponent: healthHub, data: { hub: 'stories' }, title: 'Health Stories | MarvicSpringville' },
   { path: 'stories/:slug', loadComponent: healthHub, data: { hub: 'stories' }, title: 'Health Story | MarvicSpringville' },
   { path: 'resources', loadComponent: healthHub, data: { hub: 'resources' }, title: 'Health Resources | MarvicSpringville' },
-  { path: 'orders/verify', loadComponent: () => import('./features/orders/order-verification.component').then(m => m.OrderVerificationComponent), title: 'Verify book order | MarvicSpringville' },
-  { path: 'admin', canActivate: [cmsRoleGuard], loadComponent: () => import('./features/admin/cms-admin.component').then(m => m.CmsAdminComponent), title: 'Publishing workspace | MarvicSpringville' },
-  { path: 'book/:slug', loadComponent: healthHub, data: { hub: 'book' }, title: 'Book | MarvicSpringville' },
-  { path: 'resources/:slug', loadComponent: healthHub, data: { hub: 'resources' }, title: 'Resource | MarvicSpringville' },
+  { path: 'book/beyond-the-diagnosis', loadComponent: healthHub, data: { hub: 'book' }, title: 'Beyond The Diagnosis | MarvicSpringville' },
   { path: 'about/editorial-standards', redirectTo: 'about', pathMatch: 'full' },
   { path: 'about', loadComponent: healthHub, data: { hub: 'about' }, title: 'About | MarvicSpringville' },
   { path: 'contact', loadComponent: healthHub, data: { hub: 'contact' }, title: 'Contact | MarvicSpringville' },

@@ -190,13 +190,13 @@
           <button class="book-checkout__close" type="button" aria-label="Close checkout" (click)="closeCheckout()">×</button>
           <p class="fr-kicker">Secure checkout</p>
           <h2 id="checkout-title">Get Your Copy</h2>
-          <p class="book-checkout__book">Beyond The Diagnosis <strong>₦5,000</strong></p>
+          <p class="book-checkout__book">Beyond The Diagnosis <strong>{{ bookPrice }}</strong></p>
           <form class="book-checkout__form" (ngSubmit)="payForBook()">
             <label>Full name<input name="buyerName" [(ngModel)]="buyerName" autocomplete="name" required></label>
             <label>Email address<input name="buyerEmail" type="email" [(ngModel)]="buyerEmail" autocomplete="email" required></label>
             <label>Phone number<input name="buyerPhone" type="tel" [(ngModel)]="buyerPhone" autocomplete="tel" required></label>
             @if (checkoutError()) { <p class="book-checkout__error" role="alert">{{ checkoutError() }}</p> }
-            <button class="fr-button fr-button--gold" type="submit">Pay ₦5,000 securely <span>→</span></button>
+            <button class="fr-button fr-button--gold" type="submit">Pay {{ bookPrice }} securely <span>→</span></button>
           </form>
           <p class="book-checkout__secure">Secured by Paystack</p>
         }
@@ -204,4 +204,3 @@
     </div>
   }
 </div>
-

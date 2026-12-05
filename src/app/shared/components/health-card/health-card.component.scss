@@ -1,21 +1,26 @@
 :host { display: block; min-width: 0; }
 
 .health-card {
+  position: relative;
   display: flex;
   min-height: 100%;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(37, 76, 62, .12);
-  border-radius: 20px;
-  background: #fff;
+  border: 1px solid rgba(255, 255, 255, .86);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255,255,255,.91), rgba(255,254,250,.7));
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
   color: #23332b;
   text-decoration: none;
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  box-shadow: 0 10px 28px rgba(32,57,46,.045), inset 0 1px 0 rgba(255,255,255,.82);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease, background .35s ease;
 
   &:hover {
-    transform: translateY(-3px);
-    border-color: rgba(57, 110, 88, .3);
-    box-shadow: 0 16px 38px rgba(32, 57, 46, .09);
+    transform: translateY(-6px);
+    border-color: rgba(57, 110, 88, .34);
+    background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,254,250,.84));
+    box-shadow: 0 22px 48px rgba(32, 57, 46, .12), inset 0 1px 0 rgba(255,255,255,.9);
   }
 
   &:focus-visible {
@@ -43,12 +48,14 @@
   flex: 0 0 34px;
   place-items: center;
   border-radius: 50%;
-  background: #edf3ee;
+  border: 1px solid rgba(255,255,255,.8);
+  background: rgba(232,240,233,.76);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
   color: #416e59;
   font-size: .78rem;
   font-weight: 700;
 }
-.health-card h3 { margin: .55rem 0 .45rem; color: #263a30; font: 400 1.42rem/1.2 var(--font-display, Georgia, serif); }
+.health-card h3 { margin: .55rem 0 .55rem; color: #263a30; font: 400 1.52rem/1.18 var(--font-display, Georgia, serif); }
 .health-card p { margin: 0; color: #607068; font-size: .9rem; line-height: 1.7; }
 .health-card__action { display: inline-flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.15rem; color: #365e4b; font-size: .82rem; font-weight: 700; }
 .health-card__action span { transition: transform .2s ease; }

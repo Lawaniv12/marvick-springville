@@ -604,3 +604,78 @@ body {
   .health-button { transition: none; }
   .health-button:hover { transform: none; }
 }
+
+@keyframes healthRiseIn {
+  from { opacity: .78; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes healthImageIn {
+  from { opacity: .82; transform: translateY(18px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes healthNoteIn {
+  from { opacity: .84; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.health-home { --health-glass: rgba(255, 254, 250, .76); }
+.health-hero {
+  isolation: isolate;
+  background: linear-gradient(118deg, #f8f8f3 0%, #f5f7f1 54%, #e8f0e9 100%);
+}
+.health-hero__copy > * { animation: healthRiseIn 720ms cubic-bezier(.2,.7,.2,1) both; }
+.health-hero__copy > :nth-child(1) { animation-delay: 80ms; }
+.health-hero__copy > :nth-child(2) { animation-delay: 160ms; }
+.health-hero__copy > :nth-child(3) { animation-delay: 240ms; }
+.health-hero__copy > :nth-child(4) { animation-delay: 320ms; }
+.health-hero__copy > :nth-child(5) { animation-delay: 400ms; }
+.health-hero__visual { animation: healthImageIn 900ms 180ms cubic-bezier(.2,.7,.2,1) both; }
+.health-hero__image-note {
+  border-color: rgba(255,255,255,.76);
+  background: var(--health-glass);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: 0 18px 48px rgba(38,58,48,.15), inset 0 1px 0 rgba(255,255,255,.75);
+  animation: healthNoteIn 650ms 620ms cubic-bezier(.2,.7,.2,1) both;
+}
+.health-hero__image-note-icon,
+.health-hero__assurance-icon { box-shadow: inset 0 1px 0 rgba(255,255,255,.75); }
+.health-hero__assurance { width: fit-content; padding: .5rem .75rem; border: 1px solid rgba(255,255,255,.72); border-radius: 999px; background: rgba(255,255,255,.42); }
+.health-situations { background: linear-gradient(135deg, #fffefa 0%, #f6f7f1 100%); }
+.health-plans { background: linear-gradient(135deg, #f1f5ef 0%, #e8efe8 100%); }
+.health-discovery { background: linear-gradient(180deg, #fffefa 0%, #faf9f4 100%); }
+.health-section-heading h2, .health-trust__copy h2, .health-book__copy h2 { color: #23392f; }
+.health-steps { background: linear-gradient(112deg, #294c3b 0%, #365e4b 56%, #416b52 100%); }
+.health-trust__image > span {
+  border: 1px solid rgba(255,255,255,.72);
+  background: rgba(255,254,250,.74);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+.health-newsletter { padding-top: 3rem; }
+
+@supports (animation-timeline: view()) {
+  .health-section-heading,
+  .health-card-grid > app-health-card,
+  .health-steps__inner,
+  .health-trust__image,
+  .health-trust__copy,
+  .health-book__layout > * {
+    animation: healthRiseIn 700ms cubic-bezier(.2,.7,.2,1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 36%;
+  }
+  .health-card-grid > app-health-card:nth-child(2) { animation-range: entry 6% entry 42%; }
+  .health-card-grid > app-health-card:nth-child(3) { animation-range: entry 12% entry 48%; }
+  .health-card-grid > app-health-card:nth-child(4) { animation-range: entry 18% entry 54%; }
+}
+
+@media (max-width: 680px) {
+  .health-newsletter { padding-top: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .health-hero__copy > *, .health-hero__visual, .health-hero__image-note,
+  .health-section-heading, .health-card-grid > app-health-card,
+  .health-steps__inner, .health-trust__image, .health-trust__copy,
+  .health-book__layout > * { animation: none !important; opacity: 1; transform: none; }
+}

@@ -3,6 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { PaystackService } from '../../core/services/paystack.service';
 import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
 
+const BOOK_PRICE_KOBO = 1250000;
+
 @Component({
   selector: 'app-gateway',
   standalone: true,
@@ -20,6 +22,7 @@ export class GatewayComponent implements OnInit, OnDestroy {
   readonly selectedChapter = signal(0);
   readonly openFaq = signal<number | null>(0);
   readonly countdown = signal({ days: '00', hours: '00', minutes: '00', seconds: '00' });
+  readonly bookPrice = '₦12,500';
   email = '';
   waitlistEmail = '';
   buyerName = '';
@@ -119,7 +122,7 @@ export class GatewayComponent implements OnInit, OnDestroy {
     const ref = this.paystack.generateRef('BOOK-BTD');
     this.paystack.pay({
       email,
-      amount: 500000,
+      amount: BOOK_PRICE_KOBO,
       name,
       phone,
       ref,
@@ -135,7 +138,7 @@ export class GatewayComponent implements OnInit, OnDestroy {
             name,
             email,
             phone,
-            amount: 500000,
+            amount: BOOK_PRICE_KOBO,
             paidAt: new Date().toISOString(),
           }));
         } catch {}
