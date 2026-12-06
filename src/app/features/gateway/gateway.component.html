@@ -28,9 +28,8 @@
             <p class="fr-offer__note">Rises to {{ regularPrice }} on 14 December</p>
           </div>
         }
-        <p class="fr-bonus"><strong>Free bonus:</strong> Clinic Referral Directory included with every copy</p>
         <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">
-          Get the ebook — {{ bookPrice }} <span aria-hidden="true">→</span>
+          Get your copy now — {{ bookPrice }} <span aria-hidden="true">→</span>
         </button>
         <span class="fr-hero__format-note">Sent straight to your email · Read privately on any phone</span>
       </aside>
@@ -300,6 +299,54 @@
       <p class="fr-closing__offer">Includes a free Clinic Referral Directory</p>
     </div>
   </section>
+
+  @if (!checkoutOpen()) {
+    @if (offerMinimized()) {
+      <button class="fr-float-pill" type="button" (click)="offerMinimized.set(false)" aria-label="Show the book offer">
+        <span>Ebook + free clinic directory</span>
+        <strong>{{ bookPrice }}</strong>
+      </button>
+    } @else {
+      <aside class="fr-float" aria-label="Book offer">
+        <button class="fr-float__min" type="button" (click)="offerMinimized.set(true)" aria-label="Minimise offer">–</button>
+        <div class="fr-float__top">
+          <img src="/images/book-cover-mockup.png" alt="" aria-hidden="true">
+          <div>
+            <p class="fr-float__kicker">{{ isPrelaunch() ? 'Pre-launch offer' : 'Get the ebook' }}</p>
+            <p class="fr-float__title">Beyond The Diagnosis</p>
+            <p class="fr-float__price">
+              @if (isPrelaunch()) { <s>{{ regularPrice }}</s> }
+              <strong>{{ bookPrice }}</strong>
+            </p>
+          </div>
+        </div>
+        <p class="fr-float__label">What you get today</p>
+        <ul class="fr-float__list">
+          <li><span aria-hidden="true">✓</span> The ebook: 5 chapters, 70 pages (PDF)</li>
+          <li class="fr-float__bonus"><span aria-hidden="true">✓</span><div><b>FREE</b> Clinic Referral Directory (Excel)</div></li>
+          <li><span aria-hidden="true">✓</span> Emailed to you instantly · read privately</li>
+        </ul>
+        <button class="fr-float__cta" type="button" (click)="openCheckout()">
+          Get my copy now <span aria-hidden="true">→</span>
+        </button>
+        @if (isPrelaunch()) {
+          <p class="fr-float__timer">Price rises to {{ regularPrice }} in <strong>{{ countdown().days }}d {{ countdown().hours }}h {{ countdown().minutes }}m {{ countdown().seconds }}s</strong></p>
+        }
+      </aside>
+    }
+
+    <div class="fr-mobile-bar" role="region" aria-label="Book offer">
+      <div class="fr-mobile-bar__info">
+        <strong>Ebook + <em>FREE</em> clinic directory</strong>
+        <span>
+          @if (isPrelaunch()) { <s>{{ regularPrice }}</s> }
+          {{ bookPrice }}
+          @if (isPrelaunch()) { · ends in {{ countdown().days }}d {{ countdown().hours }}h }
+        </span>
+      </div>
+      <button type="button" (click)="openCheckout()">Buy now <span aria-hidden="true">→</span></button>
+    </div>
+  }
 
   @if (checkoutOpen()) {
     <div class="book-checkout-backdrop" role="presentation" (click)="closeCheckout()">

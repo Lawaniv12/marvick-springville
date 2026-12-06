@@ -62,6 +62,7 @@ export class GatewayComponent {
   readonly waitlistError = signal('');
   readonly selectedChapter = signal(0);
   readonly openFaq = signal<number | null>(0);
+  readonly offerMinimized = signal(false);
 
   /** Ticks every second for the launch countdown and the automatic price change. */
   readonly now = signal(Date.now());
