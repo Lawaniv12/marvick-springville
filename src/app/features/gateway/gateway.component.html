@@ -15,7 +15,7 @@
           <span class="fr-play" aria-hidden="true">▶</span>
           <span class="fr-author-card__label">Why I wrote this</span>
         </button>
-        <p>Written by an HIV doctor for anyone facing HIV, whether it's you, your partner or someone you love. Clear facts, real clinic stories and a calm way forward.</p>
+        <p>Written by a medical doctor for anyone facing HIV, whether it's you, your partner or someone you love. Clear facts, real clinic stories and a calm way forward.</p>
         @if (isPrelaunch()) {
           <div class="fr-offer" role="timer" aria-label="Time left at the pre-launch price">
             <p class="fr-offer__label">Pre-launch price <s>{{ regularPrice }}</s> <strong>{{ bookPrice }}</strong></p>
@@ -28,6 +28,7 @@
             <p class="fr-offer__note">Rises to {{ regularPrice }} on 14 December</p>
           </div>
         }
+        <p class="fr-bonus"><strong>Free bonus:</strong> Clinic Referral Directory included with every copy</p>
         <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">
           Get the ebook — {{ bookPrice }} <span aria-hidden="true">→</span>
         </button>
@@ -187,7 +188,7 @@
     <article appReveal [revealDelay]="80">
       <strong>U=U</strong>
       <span>Undetectable = Untransmittable</span>
-      <p>With effective treatment, people living with HIV who stay undetectable do not pass HIV on through sex.</p>
+      <p>With effective treatment, people living with HIV who stay undetectable do not pass on HIV.</p>
     </article>
     <article appReveal [revealDelay]="160">
       <strong>72h</strong>
@@ -296,6 +297,7 @@
       @if (isPrelaunch()) {
         <p class="fr-closing__offer">Pre-launch price until 14 December · then {{ regularPrice }}</p>
       }
+      <p class="fr-closing__offer">Includes a free Clinic Referral Directory</p>
     </div>
   </section>
 
@@ -307,12 +309,15 @@
             <span class="book-checkout__check" aria-hidden="true">✓</span>
             <p class="fr-kicker">Payment confirmed</p>
             <h2 id="checkout-title">Thank you{{ buyerFirstName ? ', ' + buyerFirstName : '' }}!</h2>
-            <p>Your copy of <strong>Beyond The Diagnosis</strong> is on its way to <strong>{{ buyerEmail }}</strong>, with the book attached as a PDF. It usually arrives within a few minutes. If you can't find it, check your Spam or Promotions folder.</p>
+            <p>Your copy of <strong>Beyond The Diagnosis</strong> is on its way to <strong>{{ buyerEmail }}</strong>, with the book attached as a PDF plus your free Clinic Referral Directory. It usually arrives within a few minutes. If you can't find it, check your Spam or Promotions folder.</p>
             @if (delivering()) {
               <p role="status">Preparing your download…</p>
             } @else if (downloadUrl()) {
               <p>Can't wait? Start reading right now:</p>
               <a class="fr-button fr-button--gold" [href]="downloadUrl()" target="_blank" rel="noopener">Download your book (PDF) <span aria-hidden="true">↓</span></a>
+              @if (guideUrl()) {
+                <a class="book-checkout__guide" [href]="guideUrl()" target="_blank" rel="noopener">Download the Clinic Referral Directory (Excel) <span aria-hidden="true">↓</span></a>
+              }
             } @else if (deliveryError()) {
               <p class="book-checkout__error" role="alert">{{ deliveryError() }}</p>
               <button class="fr-button fr-button--gold" type="button" (click)="deliverBook()">Try again</button>
@@ -331,6 +336,7 @@
             <div>
               <span>Beyond The Diagnosis</span>
               <small>Digital ebook (PDF) · Emailed instantly</small>
+              <small>+ Free bonus: Clinic Referral Directory (Excel)</small>
             </div>
             <strong>
               @if (isPrelaunch()) { <s>{{ regularPrice }}</s> }

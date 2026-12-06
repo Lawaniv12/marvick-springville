@@ -9,6 +9,7 @@ import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supa
 //   RESEND_API_KEY        required  for the delivery email
 //   NEWSLETTER_FROM_NAME / NEWSLETTER_FROM_EMAIL  sender (shared with send-newsletter)
 //   BOOK_FILE_PATH        optional  default beyond-the-diagnosis.pdf (in the "books" bucket)
+//   GUIDE_FILE_PATH       optional  default Referrel_directory.xlsx (clinic referral guide, same bucket)
 //   SITE_URL              optional  default https://www.marvicspringville.com
 
 // Pricing: keep in sync with src/app/core/config/book-pricing.ts
@@ -21,6 +22,7 @@ const PRICE_GRACE_MS = 60 * 60 * 1000;
 export const BOOK_REFERENCE_PREFIX = 'BOOK-BTD';
 const BOOK_BUCKET = 'books';
 const BOOK_TITLE = 'Beyond The Diagnosis';
+const GUIDE_DOWNLOAD_NAME = 'Clinic-Referral-Directory.xlsx';
 const LINK_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 const REFERENCE_PATTERN = /^[A-Za-z0-9._=-]{6,100}$/;
 
@@ -32,6 +34,7 @@ export class DeliveryError extends Error {
 
 export interface DeliveryResult {
   downloadUrl: string;
+  guideUrl: string;
   email: string;
   emailed: boolean;
   expiresInSeconds: number;
@@ -63,7 +66,7 @@ function toBase64(bytes: Uint8Array): string {
   return btoa(binary);
 }
 
-function buildEmailHtml(params: { name: string; downloadUrl: string; reference: string; siteUrl: string }): string {
+function buildEmailHtml(params: { name: string; downloadUrl: string; guideUrl: string; reference: string; siteUrl: string }): string {
   const greeting = params.name ? `Dear ${escapeHtml(params.name.split(' ')[0])},` : 'Hello,';
   return `<!doctype html>
 <html lang="en">
@@ -78,12 +81,14 @@ function buildEmailHtml(params: { name: string; downloadUrl: string; reference: 
         </td></tr>
         <tr><td style="padding:32px;">
           <p style="margin:0 0 16px;font-size:16px;line-height:1.72;color:#3c3630;">${greeting}</p>
-          <p style="margin:0 0 16px;font-size:16px;line-height:1.72;color:#3c3630;">Thank you for your purchase. <strong>Your book is attached to this email as a PDF.</strong> Open the attachment to start reading, and save it to your phone or computer so it is always with you.</p>
-          <p style="margin:0 0 8px;font-size:15px;line-height:1.7;color:#3c3630;">Can't open the attachment? Use this download button instead:</p>
+          <p style="margin:0 0 16px;font-size:16px;line-height:1.72;color:#3c3630;">Thank you for your purchase. <strong>Your book is attached to this email as a PDF${params.guideUrl ? ', together with your free Clinic Referral Directory (Excel)' : ''}.</strong> Open the attachment to start reading, and save it to your phone or computer so it is always with you.</p>
+          ${params.guideUrl ? `<p style="margin:0 0 16px;font-size:16px;line-height:1.72;color:#3c3630;">The <strong>Clinic Referral Directory</strong> is a list of clinics you can contact for care and support. Open it with Excel, Google Sheets or any spreadsheet app.</p>` : ''}
+          <p style="margin:0 0 8px;font-size:15px;line-height:1.7;color:#3c3630;">Can't open the attachments? Use these download buttons instead:</p>
           <p style="margin:16px 0 24px;">
-            <a href="${escapeHtml(params.downloadUrl)}" style="display:inline-block;padding:14px 24px;border-radius:999px;background:#4a0809;color:#ffffff;font-weight:700;text-decoration:none;">Download your book (PDF)</a>
+            <a href="${escapeHtml(params.downloadUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:14px 24px;border-radius:999px;background:#4a0809;color:#ffffff;font-weight:700;text-decoration:none;">Download your book (PDF)</a>
+            ${params.guideUrl ? `<a href="${escapeHtml(params.guideUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:13px 23px;border-radius:999px;border:1px solid #4a0809;color:#4a0809;font-weight:700;text-decoration:none;">Download the Clinic Referral Directory</a>` : ''}
           </p>
-          <p style="margin:0 0 16px;font-size:14px;line-height:1.65;color:#625b52;">The download button works for 7 days. Keep this email: if you ever lose the book, reply with your payment reference and we will send it again.</p>
+          <p style="margin:0 0 16px;font-size:14px;line-height:1.65;color:#625b52;">The download buttons work for 7 days. Keep this email: if you ever lose the book, reply with your payment reference and we will send it again.</p>
           <p style="margin:0 0 16px;font-size:13px;color:#7a7268;">Payment reference: <code>${escapeHtml(params.reference)}</code></p>
           <div style="margin-top:28px;padding-top:20px;border-top:1px solid #ebe5d9;">
             <p style="margin:0;font-family:Georgia,serif;font-size:16px;color:#241f1b;">With hope and compassion,</p>
@@ -137,6 +142,7 @@ function config() {
     fromEmail: Deno.env.get('NEWSLETTER_FROM_EMAIL') ?? 'onboarding@resend.dev',
     siteUrl: (Deno.env.get('SITE_URL') ?? 'https://www.marvicspringville.com').replace(/\/$/, ''),
     filePath: Deno.env.get('BOOK_FILE_PATH') ?? 'beyond-the-diagnosis.pdf',
+    guidePath: Deno.env.get('GUIDE_FILE_PATH') ?? 'Referrel_directory.xlsx',
   };
 }
 
@@ -236,6 +242,13 @@ export async function deliverBookOrder(reference: string): Promise<DeliveryResul
   }
   const downloadUrl = signed.signedUrl;
 
+  // The bonus referral guide is a nice-to-have: if it is missing, still deliver the book.
+  const { data: guideSigned, error: guideError } = await admin.storage
+    .from(BOOK_BUCKET)
+    .createSignedUrl(cfg.guidePath, LINK_TTL_SECONDS, { download: GUIDE_DOWNLOAD_NAME });
+  if (guideError) console.error('Referral guide signed URL failed', guideError);
+  const guideUrl = guideSigned?.signedUrl ?? '';
+
   // 4. Email the book once. "Claim" the email first so the browser and the webhook never both send it.
   let emailed = Boolean(existing?.emailed_at);
   if (!emailed && cfg.resendKey) {
@@ -249,20 +262,20 @@ export async function deliverBookOrder(reference: string): Promise<DeliveryResul
     if (!claimed?.length) {
       emailed = true; // another request is sending (or already sent) it
     } else {
-      emailed = await sendBookEmail(admin, cfg, { email, name, reference, downloadUrl });
+      emailed = await sendBookEmail(admin, cfg, { email, name, reference, downloadUrl, guideUrl });
       if (!emailed) {
         await admin.from('book_orders').update({ emailed_at: null }).eq('reference', reference);
       }
     }
   }
 
-  return { downloadUrl, email, emailed, expiresInSeconds: LINK_TTL_SECONDS };
+  return { downloadUrl, guideUrl, email, emailed, expiresInSeconds: LINK_TTL_SECONDS };
 }
 
 async function sendBookEmail(
   admin: SupabaseClient,
   cfg: ReturnType<typeof config>,
-  params: { email: string; name: string; reference: string; downloadUrl: string },
+  params: { email: string; name: string; reference: string; downloadUrl: string; guideUrl: string },
 ): Promise<boolean> {
   const attachments: Array<{ filename: string; content: string }> = [];
   const { data: file, error: fileError } = await admin.storage.from(BOOK_BUCKET).download(cfg.filePath);
@@ -273,6 +286,17 @@ async function sendBookEmail(
     });
   } else {
     console.error('Could not attach the book PDF; sending the link only', fileError);
+  }
+  if (params.guideUrl) {
+    const { data: guide, error: guideError } = await admin.storage.from(BOOK_BUCKET).download(cfg.guidePath);
+    if (guide && !guideError) {
+      attachments.push({
+        filename: GUIDE_DOWNLOAD_NAME,
+        content: toBase64(new Uint8Array(await guide.arrayBuffer())),
+      });
+    } else {
+      console.error('Could not attach the referral guide; sending the link only', guideError);
+    }
   }
 
   const res = await fetch('https://api.resend.com/emails', {

@@ -217,6 +217,17 @@
   line-height: 1.62;
 }
 
+.fr-hero__side--left > .fr-bonus {
+  margin: 0 0 0.9rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px dashed #c9ad6e;
+  border-radius: 8px;
+  background: #fbf6ea;
+  color: var(--wine);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
 .fr-hero__format-note {
   margin-top: 0.65rem;
   color: #776f65;
@@ -1277,6 +1288,14 @@
     margin-top: 1.35rem;
   }
 
+  .book-checkout__guide {
+    display: block;
+    margin-top: 0.9rem;
+    color: var(--wine);
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
   .book-checkout__done {
     display: block;
     margin: 1.1rem auto 0;
@@ -1344,19 +1363,7 @@
   }
 
   .fr-hero__side--right {
-    align-items: center;
-    text-align: center;
-    gap: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .fr-seal {
     display: none;
-  }
-
-  .fr-edition-meta > div {
-    justify-content: center;
   }
 
   .fr-recognition {

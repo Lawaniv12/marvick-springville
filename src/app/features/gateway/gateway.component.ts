@@ -54,6 +54,7 @@ export class GatewayComponent {
   readonly paymentReference = signal('');
   readonly delivering = signal(false);
   readonly downloadUrl = signal('');
+  readonly guideUrl = signal('');
   readonly deliveryEmailed = signal(false);
   readonly deliveryError = signal('');
   readonly waitlistJoined = signal(false);
@@ -140,7 +141,11 @@ export class GatewayComponent {
   readonly faqs: BookFaq[] = [
     {
       question: 'How do I get the book after paying?',
-      answer: 'By email, within minutes. As soon as your payment is confirmed we email the book to you as a PDF attachment, so it is safe in your inbox even if your phone or connection goes off during checkout. A download button also appears on screen. If you do not see the email, check your Spam or Promotions folder.',
+      answer: 'By email, within minutes. As soon as your payment is confirmed we email the book to you as a PDF attachment, together with your free Clinic Referral Directory, so it is safe in your inbox even if your phone or connection goes off during checkout. A download button also appears on screen. If you do not see the email, check your Spam or Promotions folder.',
+    },
+    {
+      question: 'What is the free Clinic Referral Directory?',
+      answer: 'Every copy of the book comes with a free Clinic Referral Directory: a spreadsheet of clinics you can contact for HIV testing, treatment and support. It is emailed to you with the book, and you can open it in Excel, Google Sheets or any spreadsheet app on your phone or computer.',
     },
     {
       question: 'Who is this book for?',
@@ -247,6 +252,7 @@ export class GatewayComponent {
     this.paymentComplete.set(false);
     this.paymentReference.set('');
     this.downloadUrl.set('');
+    this.guideUrl.set('');
     this.deliveryEmailed.set(false);
     this.deliveryError.set('');
     this.checkoutOpen.set(true);
@@ -269,11 +275,12 @@ export class GatewayComponent {
         },
         body: JSON.stringify({ reference }),
       });
-      const body = (await res.json().catch(() => ({}))) as { downloadUrl?: string; emailed?: boolean; error?: string };
+      const body = (await res.json().catch(() => ({}))) as { downloadUrl?: string; guideUrl?: string; emailed?: boolean; error?: string };
       if (!res.ok || !body.downloadUrl) {
         throw new Error(body.error || 'We could not prepare your download yet.');
       }
       this.downloadUrl.set(body.downloadUrl);
+      this.guideUrl.set(body.guideUrl ?? '');
       this.deliveryEmailed.set(Boolean(body.emailed));
     } catch (err) {
       this.deliveryError.set(err instanceof Error ? err.message : 'We could not prepare your download yet.');
