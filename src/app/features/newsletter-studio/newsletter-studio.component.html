@@ -1,0 +1,338 @@
+<div class="studio">
+  <div class="studio-container">
+    <header class="studio-header">
+      <div>
+        <p class="studio-eyebrow">MarvicSpringville · Newsletter Studio</p>
+        <h1>Reader list &amp; newsletters</h1>
+        <p class="studio-sub">
+          Signed in as <strong>{{ newsletter.userEmail() }}</strong> · Sender name shown to readers: <strong>MarvicSpringville</strong>
+        </p>
+      </div>
+      <div class="studio-header__actions">
+        <button type="button" class="studio-btn-outline" (click)="loadAll()" [disabled]="loading()">Refresh</button>
+        <button type="button" class="studio-btn-outline" (click)="signOut()">Sign out</button>
+      </div>
+    </header>
+
+    @if (loadError()) {
+      <section class="studio-alert-card" role="alert">
+        <h2>Database setup or admin access needed</h2>
+        <p>{{ loadError() }}</p>
+        <p class="studio-alert-card__hint">
+          Run <code>supabase/migrations/202612050001_newsletter_studio.sql</code> in your Supabase SQL Editor, then allow your email:
+        </p>
+        <pre>insert into public.newsletter_admins (email) values ('{{ newsletter.userEmail() }}') on conflict (email) do nothing;</pre>
+        <div class="studio-alert-card__actions">
+          <button type="button" class="studio-btn" (click)="loadAll()">Retry connection</button>
+          <a routerLink="/" class="studio-btn-outline">Back to site</a>
+        </div>
+      </section>
+    } @else {
+      <section class="studio-stats" aria-label="Newsletter summary">
+        <article>
+          <span>Active subscribers</span>
+          <strong>{{ activeSubscribers().length }}</strong>
+        </article>
+        <article>
+          <span>Unsubscribed</span>
+          <strong>{{ unsubscribedCount() }}</strong>
+        </article>
+        <article>
+          <span>Drafts</span>
+          <strong>{{ draftCampaignsCount() }}</strong>
+        </article>
+        <article>
+          <span>Sent newsletters</span>
+          <strong>{{ sentCampaignsCount() }}</strong>
+        </article>
+      </section>
+
+      <nav class="studio-tabs" aria-label="Studio sections">
+        <button type="button" [class.active]="activeTab() === 'compose'" (click)="setTab('compose')">
+          Compose &amp; Send
+        </button>
+        <button type="button" [class.active]="activeTab() === 'subscribers'" (click)="setTab('subscribers')">
+          Subscribers ({{ subscribers().length }})
+        </button>
+        <button type="button" [class.active]="activeTab() === 'campaigns'" (click)="setTab('campaigns')">
+          Drafts &amp; Sent ({{ campaigns().length }})
+        </button>
+      </nav>
+
+      @if (statusBanner(); as banner) {
+        <div class="studio-banner" [class.studio-banner--error]="banner.tone === 'error'" role="status">
+          {{ banner.text }}
+        </div>
+      }
+
+      @if (activeTab() === 'compose') {
+        <section class="studio-composer">
+          <div class="studio-editor-panel">
+            <div class="studio-panel-head">
+              <h2>{{ editingCampaignId() ? 'Edit draft' : 'New newsletter' }}</h2>
+              <div class="studio-template-pills">
+                @for (tpl of templates; track tpl.id) {
+                  <button type="button" (click)="applyTemplate(tpl)">{{ tpl.label }}</button>
+                }
+                <button type="button" (click)="clearComposer()">Clear</button>
+              </div>
+            </div>
+
+            <div class="studio-field">
+              <label for="nl-subject">Subject line</label>
+              <input
+                id="nl-subject"
+                type="text"
+                [(ngModel)]="subject"
+                placeholder="e.g. One quiet truth for your week"
+              >
+            </div>
+
+            <div class="studio-field">
+              <label for="nl-preview">Preview text <small>(shown beside subject in inbox)</small></label>
+              <input
+                id="nl-preview"
+                type="text"
+                [(ngModel)]="previewText"
+                placeholder="Short summary for mobile inbox previews"
+              >
+            </div>
+
+            <div class="studio-field">
+              <label for="nl-body">
+                Newsletter body
+                <small>Blank line = new paragraph · **bold** · *italic* · ## Heading · &gt; Quote · - Bullet</small>
+              </label>
+              <div class="studio-format-bar" role="toolbar" aria-label="Formatting">
+                <button type="button" title="Bold" aria-label="Bold" (click)="wrapSelection(bodyInput, '**', '**', 'bold text')"><strong>B</strong></button>
+                <button type="button" title="Italic" aria-label="Italic" (click)="wrapSelection(bodyInput, '*', '*', 'italic text')"><em>I</em></button>
+                <button type="button" title="Add a link" (click)="insertLink(bodyInput)">Link</button>
+                <button type="button" title="Upload an image" [disabled]="uploadingImage()" (click)="imageInput.click()">
+                  {{ uploadingImage() ? 'Uploading…' : 'Image' }}
+                </button>
+                <input #imageInput type="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden (change)="insertImage(bodyInput, imageInput)">
+              </div>
+              <textarea
+                #bodyInput
+                id="nl-body"
+                rows="13"
+                [(ngModel)]="body"
+                placeholder="Write your message to readers…"
+              ></textarea>
+            </div>
+
+            <div class="studio-send-bar">
+              <div class="studio-test-box">
+                <label class="sr-only" for="nl-test-email">Test recipient email</label>
+                <input
+                  id="nl-test-email"
+                  type="email"
+                  [(ngModel)]="testEmail"
+                  placeholder="Test email address"
+                >
+                <button
+                  type="button"
+                  class="studio-btn-outline"
+                  (click)="sendTest()"
+                  [disabled]="sendingTest()"
+                >
+                  {{ sendingTest() ? 'Sending test…' : 'Send test email' }}
+                </button>
+              </div>
+              <div class="studio-primary-actions">
+                <button
+                  type="button"
+                  class="studio-btn-outline"
+                  (click)="saveDraft()"
+                  [disabled]="savingDraft()"
+                >
+                  {{ savingDraft() ? 'Saving…' : 'Save draft' }}
+                </button>
+                <button
+                  type="button"
+                  class="studio-btn"
+                  (click)="openSendConfirm()"
+                  [disabled]="sendingCampaign()"
+                >
+                  Send to {{ activeSubscribers().length }} active
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="studio-preview-panel" aria-label="Live email preview">
+            <div class="studio-inbox-meta">
+              <div><span>From</span><strong>MarvicSpringville</strong></div>
+              <div><span>Subject</span><strong>{{ subject || 'Your newsletter subject' }}</strong></div>
+              @if (previewText) {
+                <div><span>Preview</span><small>{{ previewText }}</small></div>
+              }
+            </div>
+
+            <div class="studio-email-card">
+              <div class="studio-email-card__header">
+                <span>MarvicSpringville</span>
+                <h3>{{ subject || 'Your newsletter subject' }}</h3>
+              </div>
+              <div class="studio-email-card__body">
+                @if (!hasPreview()) {
+                  <p class="studio-email-card__placeholder">Start typing on the left to preview how your email will appear in readers’ inboxes.</p>
+                } @else {
+                  <div class="studio-email-card__content" [innerHTML]="previewHtml()"></div>
+                }
+                <div class="studio-email-card__signoff">
+                  <strong>With care,</strong>
+                  <span>Dr. Maryann Lawani &amp; the MarvicSpringville team</span>
+                </div>
+              </div>
+              <div class="studio-email-card__footer">
+                <p>You are receiving this email because you joined the MarvicSpringville reader list.</p>
+                <span>Visit MarvicSpringville · Unsubscribe</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+      }
+
+      @if (activeTab() === 'subscribers') {
+        <section class="studio-panel">
+          <div class="studio-sub-toolbar">
+            <div class="studio-search">
+              <label class="sr-only" for="sub-search">Search subscribers</label>
+              <input
+                id="sub-search"
+                type="search"
+                [(ngModel)]="searchQuery"
+                placeholder="Filter by email or source…"
+              >
+            </div>
+
+            <div class="studio-filter-pills">
+              <button type="button" [class.active]="statusFilter() === 'all'" (click)="statusFilter.set('all')">All</button>
+              <button type="button" [class.active]="statusFilter() === 'active'" (click)="statusFilter.set('active')">Active</button>
+              <button type="button" [class.active]="statusFilter() === 'unsubscribed'" (click)="statusFilter.set('unsubscribed')">Unsubscribed</button>
+            </div>
+
+            <button type="button" class="studio-btn-outline" (click)="exportSubscribersCsv()" [disabled]="filteredSubscribers().length === 0">
+              Export CSV
+            </button>
+          </div>
+
+          <form class="studio-add-sub" (ngSubmit)="addManualSubscriber()">
+            <label class="sr-only" for="add-sub-email">Add subscriber email</label>
+            <input
+              id="add-sub-email"
+              name="newSubscriberEmail"
+              type="email"
+              [(ngModel)]="newSubscriberEmail"
+              placeholder="Manually add an email address…"
+            >
+            <button type="submit" class="studio-btn" [disabled]="addingSubscriber()">
+              {{ addingSubscriber() ? 'Adding…' : 'Add subscriber' }}
+            </button>
+          </form>
+
+          @if (loading()) {
+            <p class="studio-empty">Loading subscribers…</p>
+          } @else if (filteredSubscribers().length === 0) {
+            <p class="studio-empty">No subscribers match this filter yet.</p>
+          } @else {
+            <div class="studio-table-wrap">
+              <table class="studio-table">
+                <thead>
+                  <tr>
+                    <th>Email</th>
+                    <th>Source</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (sub of filteredSubscribers(); track sub.id) {
+                    <tr>
+                      <td><strong>{{ sub.email }}</strong></td>
+                      <td>{{ sub.source }}</td>
+                      <td>
+                        <span class="studio-badge" [class.studio-badge--muted]="sub.status === 'unsubscribed'">
+                          {{ sub.status }}
+                        </span>
+                      </td>
+                      <td>{{ sub.created_at | date:'mediumDate' }}</td>
+                      <td class="studio-table__actions">
+                        <button type="button" (click)="toggleSubscriberStatus(sub)">
+                          {{ sub.status === 'active' ? 'Unsubscribe' : 'Reactivate' }}
+                        </button>
+                        <button type="button" class="danger" (click)="removeSubscriber(sub)">Remove</button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </section>
+      }
+
+      @if (activeTab() === 'campaigns') {
+        <section class="studio-panel">
+          @if (campaigns().length === 0) {
+            <p class="studio-empty">No drafts or sent newsletters yet. Create your first one in Compose &amp; Send.</p>
+          } @else {
+            <div class="studio-campaign-list">
+              @for (campaign of campaigns(); track campaign.id) {
+                <article class="studio-campaign-item">
+                  <div>
+                    <div class="studio-campaign-item__meta">
+                      <span
+                        class="studio-badge"
+                        [class.studio-badge--draft]="campaign.status === 'draft'"
+                        [class.studio-badge--error]="campaign.status === 'failed'"
+                      >
+                        {{ campaign.status }}
+                      </span>
+                      @if (campaign.status === 'sent') {
+                        <small>{{ campaign.recipient_count }} recipients · Sent {{ campaign.sent_at | date:'medium' }}</small>
+                      } @else {
+                        <small>Updated {{ campaign.updated_at | date:'medium' }}</small>
+                      }
+                    </div>
+                    <h3>{{ campaign.subject }}</h3>
+                    @if (campaign.preview_text) {
+                      <p>{{ campaign.preview_text }}</p>
+                    }
+                  </div>
+                  <div class="studio-campaign-item__actions">
+                    <button type="button" class="studio-btn-outline" (click)="loadCampaignIntoEditor(campaign)">
+                      {{ campaign.status === 'sent' ? 'Reuse as draft' : 'Edit draft' }}
+                    </button>
+                    <button type="button" class="studio-btn-text danger" (click)="deleteCampaign(campaign)">Delete</button>
+                  </div>
+                </article>
+              }
+            </div>
+          }
+        </section>
+      }
+    }
+  </div>
+
+  @if (confirmSendOpen()) {
+    <div class="studio-modal-backdrop" role="presentation" (click)="confirmSendOpen.set(false)">
+      <section class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-send-title" (click)="$event.stopPropagation()">
+        <p class="studio-eyebrow">Confirm newsletter send</p>
+        <h2 id="confirm-send-title">Send to {{ activeSubscribers().length }} subscriber{{ activeSubscribers().length === 1 ? '' : 's' }}?</h2>
+        <p>
+          Subject: <strong>{{ subject }}</strong><br>
+          Recipients will see <strong>MarvicSpringville</strong> as the sender, with a 1-click unsubscribe link in the footer.
+        </p>
+        <div class="studio-modal__actions">
+          <button type="button" class="studio-btn-outline" (click)="confirmSendOpen.set(false)">Cancel</button>
+          <button type="button" class="studio-btn" (click)="confirmAndSendCampaign()" [disabled]="sendingCampaign()">
+            {{ sendingCampaign() ? 'Sending…' : 'Yes, send newsletter now' }}
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+</div>

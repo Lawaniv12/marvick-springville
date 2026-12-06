@@ -12,26 +12,5 @@ import { NavbarComponent } from './shared/components/navbar/navbar.component';
 })
 export class AppComponent {
   title = 'marvick-springville-ltd';
-  loading      = signal(true);
-  fading       = signal(false);
- 
-  ngOnInit() {
-    // Page loader
-    const minDisplay = 450;
-    const start = Date.now();
-    const finish = () => {
-      const elapsed   = Date.now() - start;
-      const remaining = Math.max(0, minDisplay - elapsed);
-      setTimeout(() => {
-        this.fading.set(true);
-        setTimeout(() => this.loading.set(false), 650);
-      }, remaining);
-    };
- 
-    if (document.readyState === 'complete') {
-      finish();
-    } else {
-      window.addEventListener('load', finish, { once: true });
-    }
-  }
+  readonly appReady = signal(true);
 }

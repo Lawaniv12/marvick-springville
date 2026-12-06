@@ -40,3 +40,6 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Paid book files: upload to the private Supabase "books" bucket, never serve from public/
+/private/

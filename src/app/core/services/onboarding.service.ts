@@ -39,7 +39,7 @@ export class OnboardingService {
   readonly DEPOSIT_AMOUNT_KOBO = 1000000;   // ₦10,000 in kobo (Paystack uses kobo)
   readonly DEPOSIT_LABEL = '₦10,000';
   readonly WHATSAPP_NUMBER = '2347017909308';  // ← your number
-  readonly BUSINESS_EMAIL = 'hello@marvickspringville.com'; // ← your email
+  readonly BUSINESS_EMAIL = 'hello@marvicspringville.com'; // ← your email
   // ──────────────────────────────────────────────────────────────────────────
 
   readonly STORAGE_KEY = 'ms_onboarding_leads';

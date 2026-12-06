@@ -1,38 +1,42 @@
 <footer class="site-footer">
-  <div class="container mx-auto px-6 lg:px-16 relative z-10">
+  <div class="footer-container">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="flex items-center gap-3 mb-3">
-          <svg width="24" height="24" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-            <rect x="1" y="1" width="28" height="28" rx="10" fill="#E9F0E9"/>
-            <path d="M15 7.5v15M7.5 15h15" stroke="#416E59" stroke-width="2.4" stroke-linecap="round"/>
+        <a routerLink="/" class="footer-logo" aria-label="MarvicSpringville home">
+          <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="28" height="28" rx="8" fill="#EFE5D2" stroke="#C8A96A" stroke-width="1"/>
+            <path d="M9.5 9.5h11v11h-11z" fill="#310607" fill-opacity="0.1"/>
+            <path d="M12 8.5v13M12 9.5h6.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H12" stroke="#310607" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span class="brand-name">MarvicSpringville</span>
-        </div>
+        </a>
         <p class="footer-description">
-          Beyond The Diagnosis: a guide to finding hope, clarity, and purpose after a life-changing diagnosis.
+          Beyond The Diagnosis: a doctor-authored guide to finding clarity, dignity, and hope after a life-changing diagnosis.
         </p>
       </div>
       <div class="footer-links">
         <span class="link-heading">The book</span>
-        <a href="/#book">Get your copy</a>
-        <a href="/#chapters-title">Inside the book</a>
+        <a routerLink="/" fragment="book">Get your copy</a>
+        <a routerLink="/" fragment="chapters-title">Inside the book</a>
+        <a routerLink="/" fragment="faq-title">Common questions</a>
       </div>
       <div class="footer-links">
         <span class="link-heading">The author</span>
-        <a href="/#author-title">Dr. Maryann Lawani</a>
-        <a href="/#founding-readers">Founding readers</a>
+        <a routerLink="/" fragment="author-title">Dr. Maryann Lawani</a>
+        <a routerLink="/" fragment="audio-title">Why I wrote this book</a>
+        <a routerLink="/" fragment="founding-readers">Audiobook updates</a>
       </div>
       <div class="footer-links">
-        <span class="link-heading">Updates</span>
-        <a href="/#founding-readers">Audiobook waitlist</a>
+        <span class="link-heading">Platform &amp; Trust</span>
+        <a routerLink="/guidance">Health guidance</a>
+        <a routerLink="/medical-disclaimer">Medical disclaimer</a>
         <a routerLink="/privacy">Privacy</a>
       </div>
     </div>
-    <div class="glow-line my-6"></div>
+    <div class="footer-divider"></div>
     <div class="footer-bottom">
-      <p class="text-xs text-muted/60">© {{ year }} MarvicSpringville. All rights reserved.</p>
-      <p class="text-xs text-muted/40">Fear → Confidence · Diagnosis → Purposeful living</p>
+      <p>© {{ year }} MarvicSpringville. All rights reserved.</p>
+      <p class="footer-tagline">Knowledge over fear · Dignity after diagnosis</p>
     </div>
   </div>
 </footer>

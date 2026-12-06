@@ -1,41 +1,83 @@
-nav { position: fixed; z-index: 100; inset: 0 0 auto; }
-.ms-nav { --nav-accent: #241f1b; }
+nav {
+  position: fixed;
+  z-index: 100;
+  inset: 0 0 auto;
+}
+
+.ms-nav {
+  --nav-ink: #241f1b;
+  --nav-muted: #5c544b;
+  --nav-accent: #4a0809;
+  --nav-wine: #310607;
+  --nav-gold: #efbe24;
+}
+
 .nav-inner {
   display: flex;
-  min-height: 76px;
+  min-height: 74px;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: .8rem max(1.5rem, calc((100vw - 1280px) / 2));
-  border-bottom: 1px solid transparent;
-  border-bottom-color: rgba(255,255,255,.58);
-  background: rgba(255, 254, 250, .74);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  transition: background .3s ease, box-shadow .3s ease, min-height .3s ease;
+  padding: 0.75rem max(1.5rem, calc((100vw - 1120px) / 2));
+  border-bottom: 1px solid rgba(36, 31, 27, 0.08);
+  background: rgba(247, 245, 239, 0.8);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  transition: background 0.25s ease, box-shadow 0.25s ease, min-height 0.25s ease, border-color 0.25s ease;
 }
+
 .ms-nav.scrolled .nav-inner {
-  min-height: 68px;
-  border-bottom-color: rgba(32, 54, 43, .1);
-  background: rgba(255, 254, 250, .88);
-  box-shadow: 0 8px 26px rgba(32, 54, 43, .08);
+  min-height: 66px;
+  border-bottom-color: rgba(36, 31, 27, 0.12);
+  background: rgba(255, 254, 249, 0.94);
+  box-shadow: 0 10px 28px rgba(36, 31, 27, 0.07);
 }
-.nav-logo { display: flex; flex: 0 0 auto; align-items: center; gap: .65rem; color: inherit; text-decoration: none; }
-.logo-icon { display: flex; }
-.logo-name { color: #293d32; font: 400 1.05rem/1.2 var(--font-display, Georgia, serif); white-space: nowrap; }
-.nav-links { display: flex; align-items: center; gap: clamp(.55rem, 1.2vw, 1.2rem); }
+
+.nav-logo {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.65rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo-icon {
+  display: flex;
+  transition: transform 0.22s ease;
+}
+
+.nav-logo:hover .logo-icon {
+  transform: scale(1.04);
+}
+
+.logo-name {
+  color: var(--nav-ink);
+  font: 400 1.08rem/1.2 var(--font-display, Georgia, serif);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 1.8vw, 1.5rem);
+}
+
 .nav-links a {
   position: relative;
-  color: #5b6b62;
-  font-size: .79rem;
+  color: var(--nav-muted);
+  font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  transition: color 0.2s ease;
 }
+
 .nav-links a:not(.nav-cta)::after {
   position: absolute;
   right: 0;
-  bottom: -.45rem;
+  bottom: -0.45rem;
   left: 0;
   height: 2px;
   border-radius: 2px;
@@ -43,27 +85,46 @@ nav { position: fixed; z-index: 100; inset: 0 0 auto; }
   content: '';
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform .2s ease;
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+
 .nav-links a:not(.nav-cta):hover,
-.nav-links a:not(.nav-cta).active { color: #2f5544; }
+.nav-links a:not(.nav-cta).active {
+  color: var(--nav-accent);
+}
+
 .nav-links a:not(.nav-cta):hover::after,
-.nav-links a:not(.nav-cta).active::after { transform: scaleX(1); }
+.nav-links a:not(.nav-cta).active::after {
+  transform: scaleX(1);
+}
+
 .nav-links .nav-cta {
   display: inline-flex;
   min-height: 42px;
   align-items: center;
   justify-content: center;
-  gap: .4rem;
-  padding: .65rem 1rem;
+  gap: 0.4rem;
+  padding: 0.62rem 1.15rem;
   border-radius: 999px;
-  background: #241f1b;
+  background: var(--nav-wine);
   color: #fff;
-  font-size: .76rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  transition: background .2s ease, transform .2s ease;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 18px rgba(49, 6, 7, 0.16);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-.nav-links .nav-cta:hover { background: #284936; transform: translateY(-1px); }
+
+.nav-links .nav-cta:hover {
+  background: #4a0809;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(49, 6, 7, 0.22);
+}
+
+.nav-links .nav-cta:active {
+  transform: translateY(0);
+}
+
 .hamburger {
   display: none;
   width: 44px;
@@ -77,44 +138,125 @@ nav { position: fixed; z-index: 100; inset: 0 0 auto; }
   background: transparent;
   cursor: pointer;
 }
-.hamburger span { display: block; width: 22px; height: 2px; border-radius: 2px; background: #344a3c; transition: transform .2s ease, opacity .2s ease; }
-.hamburger span.open:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hamburger span.open:nth-child(2) { opacity: 0; }
-.hamburger span.open:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-nav a:focus-visible, nav button:focus-visible { outline: 3px solid #416e59; outline-offset: 4px; }
 
-@media (max-width: 1100px) {
-  .nav-inner { padding-right: 1.5rem; padding-left: 1.5rem; }
-  .hamburger { display: flex; }
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nav-ink);
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.hamburger span.open:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger span.open:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger span.open:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+nav a:focus-visible,
+nav button:focus-visible {
+  outline: 3px solid var(--nav-accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@media (max-width: 860px) {
+  .nav-inner {
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
   .nav-links {
     position: absolute;
     top: 100%;
     right: 0;
     left: 0;
-    display: none;
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
     align-items: stretch;
     flex-direction: column;
-    gap: 0;
-    padding: .5rem 1.5rem 1rem;
-    border-bottom: 1px solid rgba(32, 54, 43, .1);
-    background: rgba(255,254,250,.88);
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    box-shadow: 0 12px 25px rgba(32,54,43,.1);
+    gap: 0.15rem;
+    padding: 0.65rem 1.5rem 1.25rem;
+    border-bottom: 1px solid rgba(36, 31, 27, 0.1);
+    background: rgba(255, 254, 249, 0.82);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: 0 24px 48px rgba(36, 31, 27, 0.16);
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
   }
-  .nav-links.open { display: flex; }
-  .nav-links a:not(.nav-cta) { padding: .8rem .25rem; }
-  .nav-links a:not(.nav-cta)::after { display: none; }
-  .nav-links .nav-cta { align-self: flex-start; margin-top: .55rem; }
+
+  // A blurred parent stops the menu blurring the page behind it, so hand the glass to the menu while open.
+  .ms-nav.menu-open .nav-inner {
+    background: rgba(255, 254, 249, 0.95);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .nav-links.open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-links a:not(.nav-cta) {
+    padding: 0.85rem 0.25rem;
+    border-bottom: 1px solid rgba(36, 31, 27, 0.06);
+  }
+
+  .nav-links a:not(.nav-cta)::after {
+    display: none;
+  }
+
+  .nav-links .nav-cta {
+    align-self: stretch;
+    margin-top: 0.75rem;
+  }
 }
 
 @media (max-width: 480px) {
-  .nav-inner { min-height: 66px; padding-right: 1rem; padding-left: 1rem; }
-  .ms-nav.scrolled .nav-inner { min-height: 62px; }
-  .logo-name { font-size: .98rem; }
-  .nav-links { padding-right: 1rem; padding-left: 1rem; }
+  .nav-inner {
+    min-height: 64px;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .ms-nav.scrolled .nav-inner {
+    min-height: 60px;
+  }
+
+  .logo-name {
+    font-size: 0.98rem;
+  }
+
+  .nav-links {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-inner, .nav-links a::after, .nav-links .nav-cta, .hamburger span { transition: none; }
+  .nav-inner,
+  .logo-icon,
+  .nav-links,
+  .nav-links a,
+  .nav-links a::after,
+  .nav-links .nav-cta,
+  .hamburger span {
+    transition: none;
+  }
 }

@@ -6,7 +6,7 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./features/gateway/gateway.component').then(m => m.GatewayComponent),
-    title: 'Life Beyond The Diagnosis | MarvicSpringville',
+    title: 'Beyond The Diagnosis by Dr. Maryann Lawani | MarvicSpringville',
   },
   { path: 'guidance', loadComponent: healthHub, data: { hub: 'guidance' }, title: 'Health Guidance | MarvicSpringville' },
   { path: 'action-plans/:slug', loadComponent: healthHub, data: { hub: 'plan-detail' }, title: 'Action Plan | MarvicSpringville' },
@@ -25,7 +25,17 @@ export const routes: Routes = [
   {
     path: 'account',
     loadComponent: () => import('./features/auth/auth.component').then(m => m.AuthComponent),
-    title: 'Account | MarvicSpringville',
+    title: 'Sign In | MarvicSpringville',
+  },
+  {
+    path: 'studio',
+    loadComponent: () => import('./features/newsletter-studio/newsletter-studio.component').then(m => m.NewsletterStudioComponent),
+    title: 'Newsletter Studio | MarvicSpringville',
+  },
+  {
+    path: 'unsubscribe',
+    loadComponent: () => import('./features/unsubscribe/unsubscribe.component').then(m => m.UnsubscribeComponent),
+    title: 'Unsubscribe | MarvicSpringville',
   },
   {
     path: 'library',

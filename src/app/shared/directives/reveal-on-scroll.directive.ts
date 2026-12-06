@@ -1,6 +1,4 @@
 import { Directive, ElementRef, Input, OnDestroy, OnInit } from '@angular/core';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 @Directive({
   selector: '[appReveal]',
@@ -9,38 +7,57 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 export class RevealOnScrollDirective implements OnInit, OnDestroy {
   @Input() revealDelay = 0;
 
-  private animation?: gsap.Context;
+  private observer?: IntersectionObserver;
   private readonly reducedMotion = typeof window !== 'undefined'
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : undefined;
 
   constructor(private readonly element: ElementRef<HTMLElement>) {}
 
-  ngOnInit() {
-    if (this.reducedMotion?.matches || typeof window === 'undefined') return;
-
+  ngOnInit(): void {
     const node = this.element.nativeElement;
-    gsap.registerPlugin(ScrollTrigger);
-    this.animation = gsap.context(() => {
-      gsap.fromTo(node, {
-        autoAlpha: 0,
-        y: 22,
-      }, {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.72,
-        delay: Math.max(0, this.revealDelay) / 1000,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: node,
-          start: 'top 88%',
-          once: true,
-        },
-      });
-    }, node);
+
+    if (
+      typeof window === 'undefined'
+      || this.reducedMotion?.matches
+      || typeof IntersectionObserver === 'undefined'
+    ) {
+      node.classList.add('ms-reveal--visible');
+      return;
+    }
+
+    const delayMs = Math.max(0, this.revealDelay);
+    node.style.setProperty('--reveal-delay', `${delayMs}ms`);
+    node.classList.add('ms-reveal');
+
+    // If already well inside the viewport on initial paint, reveal immediately.
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      requestAnimationFrame(() => node.classList.add('ms-reveal--visible'));
+      return;
+    }
+
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            node.classList.add('ms-reveal--visible');
+            this.observer?.disconnect();
+            this.observer = undefined;
+            break;
+          }
+        }
+      },
+      {
+        rootMargin: '0px 0px -8% 0px',
+        threshold: 0.08,
+      },
+    );
+
+    this.observer.observe(node);
   }
 
-  ngOnDestroy() {
-    this.animation?.revert();
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
   }
 }

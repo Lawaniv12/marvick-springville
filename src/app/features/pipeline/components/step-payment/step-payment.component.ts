@@ -48,7 +48,7 @@ export class StepPaymentComponent {
   //   const ref = this.paystack.generateRef('MS-BKG');
 
   //   this.paystack.pay({
-  //     email:  this.lead()?.email || `${this.lead()?.phone}@client.marvickspringville.com`,
+  //     email:  this.lead()?.email || `${this.lead()?.phone}@client.marvicspringville.com`,
   //     amount: this.bookingFee * 100,
   //     name:   this.lead()?.fullName ?? '',
   //     phone:  this.lead()?.phone,
@@ -97,7 +97,7 @@ export class StepPaymentComponent {
     const ref = this.paystack.generateRef('MS-BKG');
  
     this.paystack.pay({
-      email:  this.lead()?.email || `${this.lead()?.phone}@client.marvickspringville.com`,
+      email:  this.lead()?.email || `${this.lead()?.phone}@client.marvicspringville.com`,
       amount: this.bookingFee * 100,
       name:   this.lead()?.fullName ?? '',
       phone:  this.lead()?.phone,
