@@ -63,6 +63,10 @@ export class GatewayComponent {
   readonly selectedChapter = signal(0);
   readonly openFaq = signal<number | null>(0);
   readonly offerMinimized = signal(false);
+  /** The floating offer appears once the hero's offer card has scrolled out of view. */
+  readonly pastHero = signal(false);
+  /** Turn on once the "Why I wrote this book" video is uploaded (and update the embed URL in the template). */
+  readonly showAuthorVideo = false;
 
   /** Ticks every second for the launch countdown and the automatic price change. */
   readonly now = signal(Date.now());
@@ -83,6 +87,10 @@ export class GatewayComponent {
 
   get bookPrice(): string {
     return formatNaira(this.priceKobo());
+  }
+
+  get savings(): string {
+    return formatNaira(BOOK_PRICE_KOBO - this.priceKobo());
   }
 
   get buyerFirstName(): string {
@@ -292,6 +300,13 @@ export class GatewayComponent {
 
   closeCheckout(): void {
     this.checkoutOpen.set(false);
+  }
+
+  @HostListener('window:scroll')
+  onScroll(): void {
+    const heroOffer = document.querySelector('.fr-hero .fr-buy');
+    const past = heroOffer ? heroOffer.getBoundingClientRect().bottom < 0 : window.scrollY > 700;
+    if (past !== this.pastHero()) this.pastHero.set(past);
   }
 
   @HostListener('document:keydown.escape')

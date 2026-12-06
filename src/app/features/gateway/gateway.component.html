@@ -4,63 +4,43 @@
     <h1 id="hero-title">An HIV diagnosis <br class="fr-br-m">is not<br class="fr-br-d"> the end <br class="fr-br-m">of your story.</h1>
 
     <div class="fr-hero__grid">
-      <aside class="fr-hero__side fr-hero__side--left">
-        <button
-          type="button"
-          class="fr-author-card"
-          (click)="scrollToSection('audio-title')"
-          aria-label="Watch Dr. Maryann explain why she wrote Beyond The Diagnosis"
-        >
-          <img src="/images/dr-maryann-lawani-1.jpg" alt="Dr. Maryann Lawani">
-          <span class="fr-play" aria-hidden="true">▶</span>
-          <span class="fr-author-card__label">Why I wrote this</span>
-        </button>
-        <p>Written by a medical doctor for anyone facing HIV, whether it's you, your partner or someone you love. Clear facts, real clinic stories and a calm way forward.</p>
-        @if (isPrelaunch()) {
-          <div class="fr-offer" role="timer" aria-label="Time left at the pre-launch price">
-            <p class="fr-offer__label">Pre-launch price <s>{{ regularPrice }}</s> <strong>{{ bookPrice }}</strong></p>
-            <div class="fr-offer__clock" aria-hidden="true">
+      <div class="fr-hero__book">
+        <div class="fr-hero__cover">
+          <div class="fr-hero__book-frame">
+            <img src="/images/book-cover-mockup.png" alt="Beyond The Diagnosis by Dr. Maryann Lawani">
+          </div>
+          <div class="fr-seal">
+            <strong>MD</strong>
+            <span>Doctor-authored</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fr-hero__buy">
+        <div class="fr-buy">
+          <p class="fr-buy__label">{{ isPrelaunch() ? 'Pre-launch price' : 'Digital ebook' }}</p>
+          <div class="fr-buy__price">
+            <strong>{{ bookPrice }}</strong>
+            @if (isPrelaunch()) {
+              <s>{{ regularPrice }}</s>
+              <span class="fr-buy__save">Save {{ savings }}</span>
+            }
+          </div>
+          @if (isPrelaunch()) {
+            <div class="fr-offer__clock" role="timer" aria-label="Time left at the pre-launch price">
               <span><strong>{{ countdown().days }}</strong><small>days</small></span>
               <span><strong>{{ countdown().hours }}</strong><small>hrs</small></span>
               <span><strong>{{ countdown().minutes }}</strong><small>min</small></span>
               <span><strong>{{ countdown().seconds }}</strong><small>sec</small></span>
             </div>
-            <p class="fr-offer__note">Rises to {{ regularPrice }} on 14 December</p>
-          </div>
-        }
-        <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">
-          Get your copy now — {{ bookPrice }} <span aria-hidden="true">→</span>
-        </button>
-        <span class="fr-hero__format-note">Sent straight to your email · Read privately on any phone</span>
-      </aside>
-
-      <div class="fr-hero__book">
-        <div class="fr-hero__book-frame">
-          <img src="/images/book-cover-mockup.png" alt="Beyond The Diagnosis by Dr. Maryann Lawani">
+            <p class="fr-offer__note">Back to {{ regularPrice }} on 14 December</p>
+          }
+          <button class="fr-button fr-button--gold fr-buy__cta" type="button" (click)="openCheckout()">
+            Get your copy now <span aria-hidden="true">→</span>
+          </button>
+          <p class="fr-buy__includes">Ebook (PDF) + free Clinic Referral Directory</p>
         </div>
       </div>
-
-      <aside class="fr-hero__side fr-hero__side--right">
-        <div class="fr-seal">
-          <strong>MD</strong>
-          <span>Doctor-authored</span>
-        </div>
-        <p class="fr-hero__tagline">Real people. True stories. Healthier lives.</p>
-        <dl class="fr-edition-meta">
-          <div>
-            <dt>Edition</dt>
-            <dd>Digital ebook (PDF)</dd>
-          </div>
-          <div>
-            <dt>Length</dt>
-            <dd>5 chapters · 70 pages</dd>
-          </div>
-          <div>
-            <dt>Delivery</dt>
-            <dd>Emailed instantly + download</dd>
-          </div>
-        </dl>
-      </aside>
     </div>
   </section>
 
@@ -76,7 +56,7 @@
     <h2 id="audience-title" appReveal [revealDelay]="60">For the moment everything changes.</h2>
     <p class="fr-audience__lead" appReveal [revealDelay]="110">Whether the diagnosis is yours or someone you love, this book gives you the answers you didn't think to ask in the consulting room, and the reassurance that life goes on.</p>
     <div appReveal [revealDelay]="150">
-      <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">Get your copy — {{ bookPrice }}</button>
+      <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">Get your copy now — {{ bookPrice }}</button>
     </div>
     <div class="fr-audience__cards">
       <article appReveal [revealDelay]="0">
@@ -160,6 +140,7 @@
     </div>
   </section>
 
+  @if (showAuthorVideo) {
   <section class="fr-audio" id="audio-title" aria-labelledby="audio-heading">
     <div class="fr-audio__copy" appReveal>
       <p class="fr-kicker">From the author</p>
@@ -177,6 +158,7 @@
       ></iframe>
     </div>
   </section>
+  }
 
   <section class="fr-proof" aria-label="Key facts inside the book">
     <article appReveal [revealDelay]="0">
@@ -292,15 +274,15 @@
     <p appReveal>Beyond The Diagnosis</p>
     <h2 id="closing-title" appReveal [revealDelay]="60">Hope begins with understanding.</h2>
     <div appReveal [revealDelay]="120">
-      <button class="fr-button fr-button--cream" type="button" (click)="openCheckout()">Get your copy — {{ bookPrice }}</button>
+      <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">Get your copy now — {{ bookPrice }}</button>
       @if (isPrelaunch()) {
-        <p class="fr-closing__offer">Pre-launch price until 14 December · then {{ regularPrice }}</p>
+        <p class="fr-closing__offer">Offer ends 14 December, then it goes back to {{ regularPrice }}</p>
       }
       <p class="fr-closing__offer">Includes a free Clinic Referral Directory</p>
     </div>
   </section>
 
-  @if (!checkoutOpen()) {
+  @if (!checkoutOpen() && pastHero()) {
     @if (offerMinimized()) {
       <button class="fr-float-pill" type="button" (click)="offerMinimized.set(false)" aria-label="Show the book offer">
         <span>Ebook + free clinic directory</span>
@@ -324,13 +306,13 @@
         <ul class="fr-float__list">
           <li><span aria-hidden="true">✓</span> The ebook: 5 chapters, 70 pages (PDF)</li>
           <li class="fr-float__bonus"><span aria-hidden="true">✓</span><div><b>FREE</b> Clinic Referral Directory (Excel)</div></li>
-          <li><span aria-hidden="true">✓</span> Emailed to you instantly · read privately</li>
+          <li><span aria-hidden="true">✓</span> Emailed to you instantly</li>
         </ul>
         <button class="fr-float__cta" type="button" (click)="openCheckout()">
           Get my copy now <span aria-hidden="true">→</span>
         </button>
         @if (isPrelaunch()) {
-          <p class="fr-float__timer">Price rises to {{ regularPrice }} in <strong>{{ countdown().days }}d {{ countdown().hours }}h {{ countdown().minutes }}m {{ countdown().seconds }}s</strong></p>
+          <p class="fr-float__timer">Back to {{ regularPrice }} in <strong>{{ countdown().days }}d {{ countdown().hours }}h {{ countdown().minutes }}m {{ countdown().seconds }}s</strong></p>
         }
       </aside>
     }
