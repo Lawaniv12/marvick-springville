@@ -66,7 +66,7 @@ export class GatewayComponent {
   /** The floating offer appears once the hero's offer card has scrolled out of view. */
   readonly pastHero = signal(false);
   /** Turn on once the "Why I wrote this book" video is uploaded (and update the embed URL in the template). */
-  readonly showAuthorVideo = false;
+  readonly showAuthorVideo = true;
 
   /** Ticks every second for the launch countdown and the automatic price change. */
   readonly now = signal(Date.now());
