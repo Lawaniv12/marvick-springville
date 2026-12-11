@@ -31,14 +31,13 @@
               <span><strong>{{ countdown().days }}</strong><small>days</small></span>
               <span><strong>{{ countdown().hours }}</strong><small>hrs</small></span>
               <span><strong>{{ countdown().minutes }}</strong><small>min</small></span>
-              <span><strong>{{ countdown().seconds }}</strong><small>sec</small></span>
             </div>
-            <p class="fr-offer__note">Back to {{ regularPrice }} on 14 December</p>
+            <p class="fr-offer__note">Back to {{ regularPrice }} on {{ offerEndsLabel }}</p>
           }
           <button class="fr-button fr-button--gold fr-buy__cta" type="button" (click)="openCheckout()">
             Get your copy now <span aria-hidden="true">→</span>
           </button>
-          <p class="fr-buy__includes">Ebook (PDF) + free Clinic Referral Directory</p>
+          <p class="fr-buy__includes">Ebook (PDF) + free Clinic Referral Directory (mobile-friendly PDF)</p>
         </div>
       </div>
     </div>
@@ -95,9 +94,34 @@
       <div class="fr-author__copy" appReveal [revealDelay]="140">
         <p>Dr. Maryann Lawani is a medical doctor who cares for people living with HIV. She counsels the newly diagnosed, supports couples and families through hard conversations, and helps mothers give birth to HIV-negative babies.</p>
         <p>She wrote this book because she kept seeing the same thing: the hardest part of a diagnosis is often not the virus, but the fear of how the world will respond. These pages are the conversation she wishes every patient and every family could have.</p>
+        @if (showCredentials) {
+          <!-- TODO: Credentials come from AUTHOR_CREDENTIALS in core/config/book-content.ts -->
+          <dl class="fr-author__credentials" aria-label="Dr. Maryann Lawani's credentials">
+            @for (credential of credentials; track credential.label) {
+              <div>
+                <dt>{{ credential.label }}</dt>
+                <dd>{{ credential.value }}</dd>
+              </div>
+            }
+          </dl>
+        }
         <blockquote>“Knowledge can replace fear, compassion can overcome prejudice, and informed communities can help save lives.”</blockquote>
         <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">Start reading today — {{ bookPrice }}</button>
       </div>
+    </div>
+  </section>
+
+  <!-- Quotes come from BOOK_QUOTES in core/config/book-content.ts (word for word from the book). -->
+  <section class="fr-voices" aria-labelledby="voices-heading">
+    <p class="fr-kicker" appReveal>In her words</p>
+    <h2 id="voices-heading" appReveal [revealDelay]="60">From the pages</h2>
+    <div class="fr-endorsements__grid">
+      @for (item of bookQuotes; track $index) {
+        <figure class="fr-pillar fr-voice" appReveal [revealDelay]="$index * 80">
+          <blockquote>“{{ item.quote }}”</blockquote>
+          <figcaption>{{ item.source }}</figcaption>
+        </figure>
+      }
     </div>
   </section>
 
@@ -174,7 +198,7 @@
     <article appReveal [revealDelay]="160">
       <strong>72h</strong>
       <span>The PEP window</span>
-      <p>Know exactly what to do after a possible exposure, before the window to prevent infection closes.</p>
+      <p>Exposed in the last 72 hours? Go to a hospital or HIV clinic today and ask for PEP.</p>
     </article>
   </section>
 
@@ -260,7 +284,7 @@
           </div>
           <label class="fr-founding__consent">
             <input type="checkbox" name="waitlistConsent" [(ngModel)]="waitlistConsent">
-            <span>Send me audiobook updates and newsletters from MarvicSpringville. Unsubscribe anytime.</span>
+            <span>Send me audiobook updates and news about Beyond The Diagnosis. Unsubscribe anytime.</span>
           </label>
         </form>
         @if (waitlistError()) {
@@ -276,21 +300,22 @@
     <div appReveal [revealDelay]="120">
       <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">Get your copy now — {{ bookPrice }}</button>
       @if (isPrelaunch()) {
-        <p class="fr-closing__offer">Offer ends 14 December, then it goes back to {{ regularPrice }}</p>
+        <p class="fr-closing__offer">Offer ends {{ offerEndsLabel }}, then it goes back to {{ regularPrice }}</p>
       }
-      <p class="fr-closing__offer">Includes a free Clinic Referral Directory</p>
+      <p class="fr-closing__offer">Includes a free Clinic Referral Directory (mobile-friendly PDF)</p>
     </div>
   </section>
 
-  @if (!checkoutOpen() && pastHero()) {
-    @if (offerMinimized()) {
-      <button class="fr-float-pill" type="button" (click)="offerMinimized.set(false)" aria-label="Show the book offer">
+  @if (showFloatingOffer()) {
+    @if (!offerExpanded()) {
+      <button class="fr-float-pill" type="button" (click)="expandOffer()" aria-expanded="false">
         <span>Ebook + free clinic directory</span>
         <strong>{{ bookPrice }}</strong>
+        <span class="sr-only">: show offer details</span>
       </button>
     } @else {
-      <aside class="fr-float" aria-label="Book offer">
-        <button class="fr-float__min" type="button" (click)="offerMinimized.set(true)" aria-label="Minimise offer">–</button>
+      <aside class="fr-float" id="fr-float-offer" aria-label="Book offer">
+        <button class="fr-float__min" type="button" (click)="collapseOffer()" aria-label="Minimise offer" aria-expanded="true">–</button>
         <div class="fr-float__top">
           <img src="/images/book-cover-mockup.png" alt="" aria-hidden="true">
           <div>
@@ -305,14 +330,14 @@
         <p class="fr-float__label">What you get today</p>
         <ul class="fr-float__list">
           <li><span aria-hidden="true">✓</span> The ebook: 5 chapters, 70 pages (PDF)</li>
-          <li class="fr-float__bonus"><span aria-hidden="true">✓</span><div><b>FREE</b> Clinic Referral Directory (Excel)</div></li>
+          <li class="fr-float__bonus"><span aria-hidden="true">✓</span><div><b>FREE</b> Clinic Referral Directory (mobile-friendly PDF)@if (clinicCoverage) {<small>{{ clinicCoverage }}</small>}</div></li>
           <li><span aria-hidden="true">✓</span> Emailed to you instantly</li>
         </ul>
         <button class="fr-float__cta" type="button" (click)="openCheckout()">
           Get my copy now <span aria-hidden="true">→</span>
         </button>
         @if (isPrelaunch()) {
-          <p class="fr-float__timer">Back to {{ regularPrice }} in <strong>{{ countdown().days }}d {{ countdown().hours }}h {{ countdown().minutes }}m {{ countdown().seconds }}s</strong></p>
+          <p class="fr-float__timer">Back to {{ regularPrice }} in <strong>{{ countdown().days }}d {{ countdown().hours }}h {{ countdown().minutes }}m</strong></p>
         }
       </aside>
     }
@@ -345,7 +370,7 @@
               <p>Can't wait? Start reading right now:</p>
               <a class="fr-button fr-button--gold" [href]="downloadUrl()" target="_blank" rel="noopener">Download your book (PDF) <span aria-hidden="true">↓</span></a>
               @if (guideUrl()) {
-                <a class="book-checkout__guide" [href]="guideUrl()" target="_blank" rel="noopener">Download the Clinic Referral Directory (Excel) <span aria-hidden="true">↓</span></a>
+                <a class="book-checkout__guide" [href]="guideUrl()" target="_blank" rel="noopener">Download the Clinic Referral Directory (mobile-friendly PDF) <span aria-hidden="true">↓</span></a>
               }
             } @else if (deliveryError()) {
               <p class="book-checkout__error" role="alert">{{ deliveryError() }}</p>
@@ -365,7 +390,7 @@
             <div>
               <span>Beyond The Diagnosis</span>
               <small>Digital ebook (PDF) · Emailed instantly</small>
-              <small>+ Free bonus: Clinic Referral Directory (Excel)</small>
+              <small>+ Free bonus: Clinic Referral Directory (mobile-friendly PDF)</small>
             </div>
             <strong>
               @if (isPrelaunch()) { <s>{{ regularPrice }}</s> }

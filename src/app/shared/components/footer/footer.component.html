@@ -2,17 +2,18 @@
   <div class="footer-container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a routerLink="/" class="footer-logo" aria-label="MarvicSpringville home">
+        <a routerLink="/" class="footer-logo" aria-label="Beyond The Diagnosis, home">
           <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
             <rect x="1" y="1" width="28" height="28" rx="8" fill="#EFE5D2" stroke="#C8A96A" stroke-width="1"/>
             <path d="M9.5 9.5h11v11h-11z" fill="#310607" fill-opacity="0.1"/>
             <path d="M12 8.5v13M12 9.5h6.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H12" stroke="#310607" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span class="brand-name">MarvicSpringville</span>
+          <span class="brand-name">Beyond The Diagnosis</span>
         </a>
         <p class="footer-description">
-          Beyond The Diagnosis: a doctor-authored guide to finding clarity, dignity, and hope after a life-changing diagnosis.
+          A doctor-authored guide to finding clarity, dignity, and hope after a life-changing diagnosis.
         </p>
+        <p class="footer-publisher">Published by MarvicSpringville</p>
       </div>
       <div class="footer-links">
         <span class="link-heading">The book</span>
@@ -31,7 +32,22 @@
         <a routerLink="/guidance">Health guidance</a>
         <a routerLink="/medical-disclaimer">Medical disclaimer</a>
         <a routerLink="/privacy">Privacy</a>
+        @if (showRefundLink) {
+          <!-- TODO: Set SITE_CONTACT.refundPolicyUrl in core/config/book-content.ts -->
+          <a [href]="contact.refundPolicyUrl">Refund policy</a>
+        }
+        <!-- TODO: Confirm SITE_CONTACT.email in core/config/book-content.ts -->
+        <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
       </div>
+    </div>
+    <div class="footer-trust">
+      <p class="footer-disclaimer">This book is for education and does not replace advice from your doctor or clinic.</p>
+      <!-- TODO: Confirm the enabled payment channels in PAYMENT_METHODS (core/config/book-content.ts) -->
+      <ul class="footer-payments" aria-label="Accepted payment methods">
+        @for (method of paymentMethods; track method) {
+          <li>{{ method }}</li>
+        }
+      </ul>
     </div>
     <div class="footer-divider"></div>
     <div class="footer-bottom">

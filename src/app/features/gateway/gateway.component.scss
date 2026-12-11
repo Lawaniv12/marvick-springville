@@ -294,7 +294,7 @@
   background: var(--paper);
 
   span {
-    color: #817a70;
+    color: #6a635a;
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -356,7 +356,7 @@
     }
 
     span {
-      color: #9e8a6e;
+      color: #7a5f38;
     font-size: 0.72rem;
       font-weight: 700;
     }
@@ -368,7 +368,7 @@
     }
 
     p {
-      color: #6f685f;
+      color: var(--copy);
     font-size: 0.98rem;
       line-height: 1.6;
     }
@@ -467,6 +467,69 @@
   }
 }
 
+.fr-author__credentials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1.6rem 0 0;
+
+  > div {
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  dt {
+    color: #7a5f38;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0.2rem 0 0;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+}
+
+/* ── "From the pages" book quotes (reuses the takeaway card styling) ── */
+.fr-voices {
+  max-width: 1120px;
+  margin: auto;
+  padding: 7rem 1.5rem 0;
+  text-align: center;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.65rem, 4.4vw, 4.25rem);
+  }
+}
+
+.fr-voice {
+  justify-content: space-between;
+  margin: 0;
+
+  blockquote {
+    margin: 0;
+    color: var(--ink);
+    font: 400 1.3rem/1.45 'DM Serif Display', Georgia, serif;
+  }
+
+  figcaption {
+    margin-top: 1.5rem;
+    color: #7a5f38;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
 /* ── Chapters ── */
 .fr-chapters {
   max-width: 1120px;
@@ -512,7 +575,7 @@
     transition: background-color 0.25s ease, padding 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s ease;
 
     > span:first-child {
-      color: #8f867a;
+      color: #6d665c;
     font-size: 0.74rem;
       font-weight: 700;
     }
@@ -549,7 +612,7 @@
 
   small {
     max-width: 44ch;
-    color: #6d665c;
+    color: var(--copy);
     font-size: 0.9rem;
     line-height: 1.48;
   }
@@ -595,7 +658,7 @@
   footer {
     margin-top: auto;
     padding-top: 2.5rem;
-    color: #8b8479;
+    color: #6d665c;
     text-align: center;
     font-size: 0.76rem;
     letter-spacing: 0.08em;
@@ -911,6 +974,12 @@
     display: grid;
     grid-template-columns: 1fr auto;
     border-bottom: 1.5px solid #84796a;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus-within {
+      border-bottom-color: var(--wine);
+      box-shadow: 0 1.5px 0 var(--wine);
+    }
   }
 
   input[type='email'] {
@@ -1352,6 +1421,14 @@
     padding: 4.5rem 1rem;
   }
 
+  .fr-voices {
+    padding: 4.5rem 1rem 0;
+  }
+
+  .fr-author__credentials {
+    grid-template-columns: 1fr;
+  }
+
   .fr-endorsements__grid {
     grid-template-columns: 1fr;
   }
@@ -1465,41 +1542,44 @@
 .book-checkout__hint {
   display: block;
   margin-top: 0.4rem;
-  color: #8a8174;
+  color: #6d665c;
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
 }
 
-/* ── Pre-launch countdown ── */
+/* ── Pre-launch countdown (quiet: days/hours/minutes on light tiles) ── */
 .fr-offer__clock {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
 
   span {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0.6rem 0 0.5rem;
-    border-radius: 10px;
-    background: var(--wine-dark);
-    color: #ffffff;
+    gap: 0.3rem;
+    align-items: baseline;
+    justify-content: center;
+    padding: 0.45rem 0;
+    border: 1px solid rgba(200, 169, 106, 0.4);
+    border-radius: 8px;
+    background: #fbf6ea;
+    color: var(--wine);
   }
 
   strong {
     font-family: 'DM Serif Display', Georgia, serif;
-    font-size: 1.55rem;
+    font-size: 1.15rem;
+    font-weight: 400;
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
   }
 
   small {
-    color: #d8c28d;
-    font-size: 0.64rem;
+    color: #6f665b;
+    font-size: 0.66rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 }
@@ -1542,6 +1622,7 @@
   .fr-chapters__head h2,
   .fr-audio__copy h2,
   .fr-endorsements h2,
+  .fr-voices h2,
   .fr-faq h2,
   .fr-founding h2 {
     font-size: 2.05rem;
@@ -1593,7 +1674,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #8a8176;
+  color: #6a6258;
   font-size: 1.1rem;
   line-height: 1;
   cursor: pointer;
@@ -1602,6 +1683,11 @@
   &:hover {
     background: #f2ede2;
     color: var(--ink);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--wine);
+    outline-offset: 2px;
   }
 }
 
@@ -1697,6 +1783,15 @@
 
 .fr-float__bonus {
   padding: 0.7rem 0.8rem;
+
+  small {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--copy);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
   border: 1px solid rgba(200, 169, 106, 0.45);
   border-radius: 12px;
   background: #fbf4e2;
@@ -1775,6 +1870,16 @@
   font-weight: 600;
   box-shadow: 0 14px 34px rgba(49, 6, 7, 0.3);
   cursor: pointer;
+  animation: fr-float-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  &:hover {
+    background: var(--wine-dark);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--wine);
+    outline-offset: 3px;
+  }
 
   strong {
     padding: 0.25rem 0.65rem;
@@ -1802,10 +1907,6 @@
   .fr-float,
   .fr-float-pill {
     display: none;
-  }
-
-  .book-launch {
-    padding-bottom: 76px;
   }
 
   .fr-mobile-bar {
@@ -1863,4 +1964,18 @@
   .fr-mobile-bar button {
     animation: none;
   }
+}
+
+/* ── Focus states ──
+   A fallback for any interactive element without its own focus style (zero extra specificity, so
+   component rules still win), plus gold rings where the page background is wine and a wine ring would vanish. */
+.book-launch :where(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 3px;
+}
+
+.fr-closing .fr-button:focus-visible,
+.fr-proof :focus-visible,
+.fr-mobile-bar button:focus-visible {
+  outline-color: var(--gold);
 }

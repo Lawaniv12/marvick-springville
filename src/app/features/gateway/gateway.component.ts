@@ -1,14 +1,17 @@
-import { Component, computed, DestroyRef, HostListener, inject, signal } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, HostListener, inject, isDevMode, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NewsletterService } from '../../core/services/newsletter.service';
 import { PaystackService } from '../../core/services/paystack.service';
 import { SUPABASE_CONFIG } from '../../core/config/supabase.config';
+import { BOOK_OFFER, bookPriceKoboAt, formatNaira, isOfferActiveAt } from '../../core/config/book-pricing';
 import {
-  BOOK_LAUNCH_AT,
-  BOOK_PRICE_KOBO,
-  bookPriceKoboAt,
-  formatNaira,
-} from '../../core/config/book-pricing';
+  AUTHOR_CREDENTIALS,
+  BOOK_QUOTES,
+  canShow,
+  clinicCoverage,
+  isPlaceholder,
+  PAYMENT_DESCRIPTOR,
+} from '../../core/config/book-content';
 import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
 
 const AFFILIATE_STORAGE_KEY = 'ms_affiliate';
@@ -62,27 +65,37 @@ export class GatewayComponent {
   readonly waitlistError = signal('');
   readonly selectedChapter = signal(0);
   readonly openFaq = signal<number | null>(0);
-  readonly offerMinimized = signal(false);
+  /** The floating offer starts as a small pill and only opens into the full card when the reader asks. */
+  readonly offerExpanded = signal(false);
   /** The floating offer appears once the hero's offer card has scrolled out of view. */
   readonly pastHero = signal(false);
+  /** Hidden near the end of the page (email capture, final CTA, footer), which have their own calls to action. */
+  readonly nearPageEnd = signal(false);
+  readonly showFloatingOffer = computed(() => this.pastHero() && !this.nearPageEnd() && !this.checkoutOpen());
   /** Turn on once the "Why I wrote this book" video is uploaded (and update the embed URL in the template). */
   readonly showAuthorVideo = true;
 
-  /** Ticks every second for the launch countdown and the automatic price change. */
+  /** Refreshed every few seconds for the countdown (shown to the minute) and the automatic price change at BOOK_OFFER.endsAt. */
   readonly now = signal(Date.now());
-  readonly isPrelaunch = computed(() => this.now() < BOOK_LAUNCH_AT);
+  readonly isPrelaunch = computed(() => isOfferActiveAt(this.now()));
   readonly priceKobo = computed(() => bookPriceKoboAt(this.now()));
-  readonly regularPrice = formatNaira(BOOK_PRICE_KOBO);
+  readonly regularPrice = formatNaira(BOOK_OFFER.regularPriceKobo);
+  readonly offerEndsLabel = BOOK_OFFER.endsLabel;
   readonly countdown = computed(() => {
-    const ms = Math.max(0, BOOK_LAUNCH_AT - this.now());
+    const ms = Math.max(0, BOOK_OFFER.endsAt - this.now());
     const pad = (n: number) => String(n).padStart(2, '0');
     return {
       days: pad(Math.floor(ms / 86_400_000)),
       hours: pad(Math.floor(ms / 3_600_000) % 24),
       minutes: pad(Math.floor(ms / 60_000) % 60),
-      seconds: pad(Math.floor(ms / 1000) % 60),
     };
   });
+
+  // Trust content (see core/config/book-content.ts). Blocks with placeholders render in development only.
+  readonly bookQuotes = BOOK_QUOTES;
+  readonly credentials = AUTHOR_CREDENTIALS;
+  readonly showCredentials = canShow(...AUTHOR_CREDENTIALS.map(c => c.value));
+  readonly clinicCoverage = clinicCoverage();
   readonly affiliate = signal<Affiliate | null>(null);
 
   get bookPrice(): string {
@@ -90,7 +103,7 @@ export class GatewayComponent {
   }
 
   get savings(): string {
-    return formatNaira(BOOK_PRICE_KOBO - this.priceKobo());
+    return formatNaira(BOOK_OFFER.regularPriceKobo - this.priceKobo());
   }
 
   get buyerFirstName(): string {
@@ -139,9 +152,10 @@ export class GatewayComponent {
     },
     {
       number: 'Chapter Five',
-      label: 'A Call to Action',
-      title: 'A Call to Action',
-      summary: 'Changing hearts and building communities where dignity comes first.',
+      // TODO: Confirm the new Chapter 5 title and description with Dr. Maryann (previously "A Call to Action").
+      label: 'Life Beyond Stigma',
+      title: 'Life Beyond Stigma',
+      summary: 'Building relationships and communities where dignity comes first.',
       excerpt: 'What families, churches, schools and workplaces can do to replace stigma with care, and how one informed person can change a whole community.',
       page: '56',
     },
@@ -154,7 +168,9 @@ export class GatewayComponent {
     },
     {
       question: 'What is the free Clinic Referral Directory?',
-      answer: 'Every copy of the book comes with a free Clinic Referral Directory: a spreadsheet of clinics you can contact for HIV testing, treatment and support. It is emailed to you with the book, and you can open it in Excel, Google Sheets or any spreadsheet app on your phone or computer.',
+      answer: `Every copy of the book comes with a free Clinic Referral Directory (mobile-friendly PDF) listing ${
+        this.clinicCoverage || 'clinics'
+      } you can contact for HIV testing, treatment and support. It is emailed to you with the book and opens on any phone or computer.`,
     },
     {
       question: 'Who is this book for?',
@@ -162,7 +178,9 @@ export class GatewayComponent {
     },
     {
       question: 'Is my purchase private?',
-      answer: 'Yes. Payment is processed securely by Paystack, and your bank statement will not mention HIV. The book is a PDF you can read privately on your own phone, tablet or computer.',
+      answer: `Yes. Payment is processed securely by Paystack, and your bank statement will not mention HIV${
+        isPlaceholder(PAYMENT_DESCRIPTOR) ? (isDevMode() ? ' (TODO: payment descriptor)' : '') : `: it will show "${PAYMENT_DESCRIPTOR}"`
+      }. The book is a PDF you can read privately on your own phone, tablet or computer.`,
     },
     {
       question: 'Does an HIV diagnosis mean life is over?',
@@ -176,8 +194,9 @@ export class GatewayComponent {
 
   constructor() {
     if (typeof window === 'undefined') return;
-    const timer = window.setInterval(() => this.now.set(Date.now()), 1000);
+    const timer = window.setInterval(() => this.now.set(Date.now()), 10_000);
     inject(DestroyRef).onDestroy(() => window.clearInterval(timer));
+    afterNextRender(() => this.updateFloatingOffer());
     void this.loadAffiliate();
   }
 
@@ -245,8 +264,7 @@ export class GatewayComponent {
     this.waitlistError.set('');
     this.waitlistSubmitting.set(true);
     try {
-      await this.newsletter.subscribeWaitlist(normalizedEmail, 'waitlist');
-      this.waitlistJoined.set(true);
+      await this.newsletter.subscribeWaitlist(normalizedEmail, 'waitlist');      this.waitlistJoined.set(true);
     } catch (err) {
       this.waitlistError.set(
         err instanceof Error ? err.message : 'Unable to save your email right now. Please try again.',
@@ -257,6 +275,8 @@ export class GatewayComponent {
   }
 
   openCheckout(): void {
+    this.now.set(Date.now());
+    this.offerExpanded.set(false);
     this.checkoutError.set('');
     this.paymentComplete.set(false);
     this.paymentReference.set('');
@@ -302,17 +322,40 @@ export class GatewayComponent {
     this.checkoutOpen.set(false);
   }
 
+  expandOffer(): void {
+    this.offerExpanded.set(true);
+    // The pill is replaced by the card, so move keyboard focus with it.
+    setTimeout(() => document.querySelector<HTMLElement>('.fr-float__min')?.focus());
+  }
+
+  collapseOffer(): void {
+    this.offerExpanded.set(false);
+    setTimeout(() => document.querySelector<HTMLElement>('.fr-float-pill')?.focus());
+  }
+
   @HostListener('window:scroll')
-  onScroll(): void {
+  @HostListener('window:resize')
+  updateFloatingOffer(): void {
     const heroOffer = document.querySelector('.fr-hero .fr-buy');
     const past = heroOffer ? heroOffer.getBoundingClientRect().bottom < 0 : window.scrollY > 700;
     if (past !== this.pastHero()) this.pastHero.set(past);
+
+    // The email capture sits directly above the final CTA and the footer. Once its top enters the
+    // viewport, everything below has its own call to action, so the floating offer gets out of the way.
+    const endStart = document.getElementById('founding-readers') ?? document.querySelector('.fr-closing');
+    const nearEnd = endStart ? endStart.getBoundingClientRect().top < window.innerHeight : false;
+    if (nearEnd !== this.nearPageEnd()) {
+      this.nearPageEnd.set(nearEnd);
+      if (nearEnd) this.offerExpanded.set(false);
+    }
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
     if (this.checkoutOpen()) {
       this.closeCheckout();
+    } else if (this.offerExpanded()) {
+      this.collapseOffer();
     }
   }
 
@@ -331,6 +374,7 @@ export class GatewayComponent {
     }
 
     this.checkoutError.set('');
+    this.now.set(Date.now());
     const ref = this.paystack.generateRef('BOOK-BTD');
     const amount = this.priceKobo();
     const affiliate = this.affiliate();
