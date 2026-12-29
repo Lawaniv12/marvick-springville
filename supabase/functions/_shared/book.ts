@@ -1,318 +1,270 @@
-import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-// Shared by deliver-book (called by the buyer's browser) and paystack-webhook (called by Paystack).
-// Both paths verify the payment with Paystack, record the order once, and email the book once,
-// so the buyer still gets their book by email even if their browser closes right after paying.
+// Book delivery, shared by deliver-book (called by the buyer's browser) and paystack-webhook (called by
+// Paystack). Both verify the payment with Paystack on the server, check it against the order stored when
+// checkout started, record it once (adding one donated copy), and email the ebook once.
 //
-// Secrets (npx supabase secrets set ...):
-//   PAYSTACK_SECRET_KEY   required  sk_live_... (never put this in the Angular app)
-//   RESEND_API_KEY        required  for the delivery email
-//   NEWSLETTER_FROM_NAME / NEWSLETTER_FROM_EMAIL  sender (shared with send-newsletter)
-//   BOOK_FILE_PATH        optional  default beyond-the-diagnosis.pdf (in the "books" bucket)
-//   GUIDE_FILE_PATH       optional  default Clinic-Referral-Directory.pdf (clinic referral directory, same bucket)
-//   SITE_URL              optional  default https://www.marvicspringville.com
+// All I/O goes through BookDeps, so book.test.ts can run every path with fakes. Real implementations
+// are in deps.ts.
 
-// Pricing: keep in sync with src/app/core/config/book-pricing.ts
-export const BOOK_LAUNCH_AT = Date.parse('2026-12-14T00:00:00+01:00'); // 14 Dec 2026, 00:00 Lagos time
-export const BOOK_PRELAUNCH_PRICE_KOBO = 750_000; // ₦7,500
-export const BOOK_PRICE_KOBO = 1_250_000; // ₦12,500
-// Someone who opened checkout just before midnight on launch eve still gets the pre-launch price.
-const PRICE_GRACE_MS = 60 * 60 * 1000;
+import { decidePayment, type OrderKind, type StoredCheckout } from './payment-rules.ts';
+import { BOOK_REFERENCE_PREFIX } from './pricing.ts';
+import type { ServerEnv } from './env.ts';
+import {
+  BOOK_ATTACHMENT_NAME,
+  BOOK_EMAIL_SUBJECT,
+  GUIDE_ATTACHMENT_NAME,
+  type SendEmail,
+  toBase64,
+} from './mailer.ts';
+import { buyerEmailHtml, patientEmailHtml } from './emails.ts';
 
-export const BOOK_REFERENCE_PREFIX = 'BOOK-BTD';
-const BOOK_BUCKET = 'books';
-const BOOK_TITLE = 'Beyond The Diagnosis';
-const GUIDE_DOWNLOAD_NAME = 'Clinic-Referral-Directory.pdf';
-const LINK_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
+export { BOOK_REFERENCE_PREFIX };
+
+const BUYER_LINK_TTL_SECONDS = 60 * 60 * 24 * 7; // links in the buyer's email: 7 days
+const PATIENT_SCREEN_LINK_TTL_SECONDS = 60 * 60; // on-screen links after redeeming a code: 1 hour
 const REFERENCE_PATTERN = /^[A-Za-z0-9._=-]{6,100}$/;
 
+export const REVIEW_MESSAGE =
+  'We could not match this payment to an order automatically, so a person will check it. If you were charged, you will not lose your money: email hello@marvicspringville.com with your payment reference.';
+export const CODE_REJECTED_MESSAGE =
+  "This code can't be used. Please ask the person who gave it to you for a new one.";
+
 export class DeliveryError extends Error {
-  constructor(readonly status: number, message: string) {
+  constructor(readonly status: number, message: string, readonly review = false) {
     super(message);
   }
 }
 
-export interface DeliveryResult {
-  downloadUrl: string;
-  guideUrl: string;
-  email: string;
-  emailed: boolean;
-  expiresInSeconds: number;
-}
-
-export function expectedPriceKobo(paidAtMs: number): number {
-  return paidAtMs < BOOK_LAUNCH_AT + PRICE_GRACE_MS ? BOOK_PRELAUNCH_PRICE_KOBO : BOOK_PRICE_KOBO;
-}
-
-export function isValidReference(reference: string): boolean {
-  return REFERENCE_PATTERN.test(reference);
-}
-
-function escapeHtml(input: string): string {
-  return input
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function toBase64(bytes: Uint8Array): string {
-  let binary = '';
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
-  }
-  return btoa(binary);
-}
-
-function buildEmailHtml(params: { name: string; downloadUrl: string; guideUrl: string; reference: string; siteUrl: string }): string {
-  const greeting = params.name ? `Dear ${escapeHtml(params.name.split(' ')[0])},` : 'Hello,';
-  return `<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your copy of ${BOOK_TITLE}</title></head>
-<body style="margin:0;padding:0;background:#f7f5ef;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#241f1b;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f7f5ef;padding:32px 16px;">
-    <tr><td align="center">
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff;border:1px solid #e5ded1;border-radius:12px;overflow:hidden;">
-        <tr><td style="background:#310607;padding:24px 32px;color:#ffffff;">
-          <div style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#d8c28d;margin-bottom:6px;">MarvicSpringville</div>
-          <div style="font-family:Georgia,serif;font-size:24px;line-height:1.25;color:#ffffff;">Your copy of ${BOOK_TITLE} is here</div>
-        </td></tr>
-        <tr><td style="padding:32px;">
-          <p style="margin:0 0 16px;font-size:16px;line-height:1.72;color:#3c3630;">${greeting}</p>
-          <p style="margin:0 0 16px;font-size:16px;line-height:1.72;color:#3c3630;">Thank you for your purchase. <strong>Your book is attached to this email as a PDF${params.guideUrl ? ', together with your free Clinic Referral Directory (mobile-friendly PDF)' : ''}.</strong> Open the attachment to start reading, and save it to your phone or computer so it is always with you.</p>
-          ${params.guideUrl ? `<p style="margin:0 0 16px;font-size:16px;line-height:1.72;color:#3c3630;">The <strong>Clinic Referral Directory</strong> lists 829 clinics across 33 states and the FCT that you can contact for HIV testing, treatment and support. It opens on any phone: tap your state to jump to it, and tap a number to call.</p>` : ''}
-          <p style="margin:0 0 8px;font-size:15px;line-height:1.7;color:#3c3630;">Can't open the attachments? Use these download buttons instead:</p>
-          <p style="margin:16px 0 24px;">
-            <a href="${escapeHtml(params.downloadUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:14px 24px;border-radius:999px;background:#4a0809;color:#ffffff;font-weight:700;text-decoration:none;">Download your book (PDF)</a>
-            ${params.guideUrl ? `<a href="${escapeHtml(params.guideUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:13px 23px;border-radius:999px;border:1px solid #4a0809;color:#4a0809;font-weight:700;text-decoration:none;">Download the Clinic Referral Directory</a>` : ''}
-          </p>
-          <p style="margin:0 0 16px;font-size:14px;line-height:1.65;color:#625b52;">The download buttons work for 7 days. Keep this email: if you ever lose the book, reply with your payment reference and we will send it again.</p>
-          <p style="margin:0 0 16px;font-size:13px;color:#7a7268;">Payment reference: <code>${escapeHtml(params.reference)}</code></p>
-          <div style="margin-top:28px;padding-top:20px;border-top:1px solid #ebe5d9;">
-            <p style="margin:0;font-family:Georgia,serif;font-size:16px;color:#241f1b;">With hope and compassion,</p>
-            <p style="margin:4px 0 0;font-size:14px;color:#625b52;">Dr. Maryann Lawani &amp; the MarvicSpringville team</p>
-          </div>
-        </td></tr>
-        <tr><td style="background:#f2ede2;padding:20px 32px;font-size:12px;line-height:1.6;color:#6d655b;">
-          <p style="margin:0;">You are receiving this email because you bought ${BOOK_TITLE} at <a href="${escapeHtml(params.siteUrl)}" style="color:#4a0809;">MarvicSpringville</a>.</p>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`;
-}
-
-type PaystackMetadata = { custom_fields?: Array<{ variable_name?: string; value?: unknown }> } | string | null;
-
-interface PaystackTransaction {
+export interface PaystackTransaction {
   status: string;
   reference: string;
   amount: number;
   currency: string;
   paid_at?: string;
   paidAt?: string;
+  created_at?: string;
+  createdAt?: string;
   customer?: { email?: string; first_name?: string | null; last_name?: string | null; phone?: string | null };
-  metadata?: PaystackMetadata;
+  metadata?: unknown;
   subaccount?: { subaccount_code?: string } | null;
   fees_split?: { subaccount?: number } | null;
 }
 
-function customField(metadata: PaystackMetadata | undefined, name: string): string {
-  if (!metadata || typeof metadata === 'string') return '';
-  const field = metadata.custom_fields?.find(f => f.variable_name === name);
+export interface AffiliateResult {
+  code: string | null;
+  commissionKobo: number | null;
+  needsReview: boolean;
+}
+
+export interface BookStore {
+  getCheckout(reference: string): Promise<StoredCheckout | null>;
+  getOrder(reference: string): Promise<{ order_kind: OrderKind; emailed_at: string | null } | null>;
+  resolveAffiliate(tx: PaystackTransaction): Promise<AffiliateResult>;
+  recordPayment(order: {
+    reference: string;
+    email: string;
+    name: string;
+    phone: string;
+    amountKobo: number;
+    currency: string;
+    paidAt: string;
+    kind: OrderKind;
+    affiliate: AffiliateResult;
+  }): Promise<{ is_new: boolean; donated: boolean }>;
+  flagPayment(flag: { reference: string; reason: string; amountKobo: number | null; currency: string | null; email: string | null; paystackCreatedAt: string | null }): Promise<void>;
+  /** Claims the right to send the order email; false if it was already claimed or sent. */
+  claimOrderEmail(reference: string): Promise<boolean>;
+  releaseOrderEmail(reference: string): Promise<void>;
+  refund(reference: string): Promise<string>;
+  redeemBegin(code: string, email: string, clientKey: string): Promise<{ result: 'ok' | 'retry' | 'rejected' | 'rate_limited'; code_id: string | null }>;
+  deliveryClaim(codeId: string): Promise<string | null>;
+  deliveryDone(codeId: string, sent: boolean): Promise<void>;
+}
+
+export interface BookFiles {
+  signedUrl(path: string, ttlSeconds: number, downloadName: string): Promise<string>;
+  download(path: string): Promise<Uint8Array | null>;
+}
+
+export interface BookDeps {
+  env: Pick<ServerEnv, 'siteUrl' | 'bookFilePath' | 'guideFilePath' | 'cutoverAtMs'>;
+  store: BookStore;
+  files: BookFiles;
+  /** Server-side Paystack verify. Returns null when Paystack does not report a successful payment. */
+  verifyPayment(reference: string): Promise<PaystackTransaction | null>;
+  sendEmail: SendEmail;
+  now(): number;
+}
+
+export interface DeliveryResult {
+  downloadUrl: string;
+  guideUrl: string;
+  emailed: boolean;
+  expiresInSeconds: number;
+  /** True when this order funded a donated copy (standard ₦5,000 orders). */
+  giveOne: boolean;
+}
+
+export function isValidReference(reference: string): boolean {
+  return REFERENCE_PATTERN.test(reference);
+}
+
+function customField(metadata: unknown, name: string): string {
+  if (!metadata || typeof metadata !== 'object') return '';
+  const fields = (metadata as { custom_fields?: Array<{ variable_name?: string; value?: unknown }> }).custom_fields;
+  const field = Array.isArray(fields) ? fields.find(f => f?.variable_name === name) : undefined;
   return field?.value == null ? '' : String(field.value);
 }
 
-function config() {
-  const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
-  const paystackKey = Deno.env.get('PAYSTACK_SECRET_KEY') ?? '';
-  if (!supabaseUrl || !serviceKey || !paystackKey) {
-    throw new DeliveryError(500, 'Book delivery is not configured yet (missing server secrets).');
-  }
-  return {
-    supabaseUrl,
-    serviceKey,
-    paystackKey,
-    resendKey: Deno.env.get('RESEND_API_KEY') ?? '',
-    fromName: Deno.env.get('NEWSLETTER_FROM_NAME') ?? 'MarvicSpringville',
-    fromEmail: Deno.env.get('NEWSLETTER_FROM_EMAIL') ?? 'onboarding@resend.dev',
-    siteUrl: (Deno.env.get('SITE_URL') ?? 'https://www.marvicspringville.com').replace(/\/$/, ''),
-    filePath: Deno.env.get('BOOK_FILE_PATH') ?? 'beyond-the-diagnosis.pdf',
-    guidePath: Deno.env.get('GUIDE_FILE_PATH') ?? 'Clinic-Referral-Directory.pdf',
-  };
+function timeMs(value: string | undefined): number | null {
+  if (!value) return null;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? ms : null;
 }
 
-export function paystackSecretKey(): string {
-  return Deno.env.get('PAYSTACK_SECRET_KEY') ?? '';
+async function signedLinks(deps: BookDeps, ttlSeconds: number) {
+  const downloadUrl = await deps.files.signedUrl(deps.env.bookFilePath, ttlSeconds, BOOK_ATTACHMENT_NAME);
+  if (!downloadUrl) {
+    throw new DeliveryError(500, 'The ebook file is unavailable right now. Please try again shortly, or contact hello@marvicspringville.com.');
+  }
+  // The directory is a bonus: if it is missing, still deliver the ebook.
+  const guideUrl = await deps.files.signedUrl(deps.env.guideFilePath, ttlSeconds, GUIDE_ATTACHMENT_NAME).catch(() => '');
+  return { downloadUrl, guideUrl };
 }
 
-async function verifyWithPaystack(reference: string, paystackKey: string): Promise<PaystackTransaction> {
-  const res = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`, {
-    headers: { Authorization: `Bearer ${paystackKey}` },
-  });
-  const body = (await res.json().catch(() => ({ status: false }))) as { status?: boolean; data?: PaystackTransaction };
-  const tx = body.data;
-  if (!res.ok || !body.status || !tx || tx.status !== 'success') {
-    throw new DeliveryError(402, 'We could not confirm this payment yet. If you were charged, contact us with your reference.');
+async function attachments(deps: BookDeps, includeGuide: boolean) {
+  const list: Array<{ filename: string; content: string }> = [];
+  const book = await deps.files.download(deps.env.bookFilePath);
+  if (book) list.push({ filename: BOOK_ATTACHMENT_NAME, content: toBase64(book) });
+  if (includeGuide) {
+    const guide = await deps.files.download(deps.env.guideFilePath);
+    if (guide) list.push({ filename: GUIDE_ATTACHMENT_NAME, content: toBase64(guide) });
   }
-  return tx;
-}
-
-/** Works out which affiliate (if any) earned this sale, from the Paystack subaccount the money was split with. */
-async function resolveAffiliate(admin: SupabaseClient, tx: PaystackTransaction) {
-  const subaccountCode = tx.subaccount?.subaccount_code ?? '';
-  if (!subaccountCode) return { code: null, commissionKobo: null, needsReview: false };
-
-  const { data } = await admin
-    .from('affiliates')
-    .select('code, commission_percent, active')
-    .eq('subaccount_code', subaccountCode)
-    .maybeSingle();
-
-  const paidToAffiliate = typeof tx.fees_split?.subaccount === 'number' ? tx.fees_split.subaccount : null;
-  if (!data) {
-    // Money went to a subaccount that is not a registered affiliate: deliver, but flag for a look.
-    return { code: null, commissionKobo: paidToAffiliate, needsReview: true };
-  }
-  const expected = Math.round(tx.amount * Number(data.commission_percent) / 100);
-  const needsReview = !data.active || (paidToAffiliate != null && paidToAffiliate > expected + 100);
-  return { code: data.code as string, commissionKobo: paidToAffiliate ?? expected, needsReview };
+  return list;
 }
 
 /**
- * Verifies the payment, records the order (once), emails the book with the PDF attached (once),
- * and returns a 7-day download link. Safe to call many times for the same reference.
+ * Verifies the payment, records the order once (adding one donated copy for a standard order), emails the
+ * ebook once, and returns 7-day download links. Safe to call many times for the same reference.
+ * Payments that fail the checks are flagged for review and never fulfilled automatically.
  */
-export async function deliverBookOrder(reference: string): Promise<DeliveryResult> {
+export async function deliverBookOrder(reference: string, deps: BookDeps): Promise<DeliveryResult> {
   if (!isValidReference(reference)) throw new DeliveryError(400, 'A valid payment reference is required.');
-  const cfg = config();
 
   // 1. Never trust the browser: confirm the payment with Paystack.
-  const tx = await verifyWithPaystack(reference, cfg.paystackKey);
-  const paidAtIso = tx.paid_at ?? tx.paidAt ?? new Date().toISOString();
-  const paidAtMs = Date.parse(paidAtIso) || Date.now();
-  if (tx.currency !== 'NGN' || tx.amount < expectedPriceKobo(paidAtMs)) {
-    throw new DeliveryError(402, 'This payment does not match the price of the book. Please contact us with your reference.');
+  const tx = await deps.verifyPayment(reference);
+  if (!tx || tx.status !== 'success' || tx.reference !== reference) {
+    throw new DeliveryError(402, 'We could not confirm this payment yet. If you were charged, contact us with your reference.');
   }
 
   const email = (tx.customer?.email ?? '').trim().toLowerCase();
-  if (!email) throw new DeliveryError(422, 'The payment has no customer email.');
-  const name = customField(tx.metadata, 'customer_name')
-    || [tx.customer?.first_name, tx.customer?.last_name].filter(Boolean).join(' ');
-  const phone = customField(tx.metadata, 'phone') || (tx.customer?.phone ?? '');
+  const createdAt = tx.created_at ?? tx.createdAt ?? null;
+  const flag = async (reason: string) => {
+    await deps.store.flagPayment({
+      reference,
+      reason,
+      amountKobo: typeof tx.amount === 'number' ? tx.amount : null,
+      currency: tx.currency ?? null,
+      email: email || null,
+      paystackCreatedAt: createdAt,
+    });
+    console.warn('Book payment flagged for review', reference, reason);
+    return new DeliveryError(402, REVIEW_MESSAGE, true);
+  };
 
-  const admin = createClient(cfg.supabaseUrl, cfg.serviceKey, { auth: { persistSession: false } });
+  // 2. Check it against the order stored at checkout (or the narrow legacy rules).
+  const [existing, checkout] = await Promise.all([deps.store.getOrder(reference), deps.store.getCheckout(reference)]);
+  const decision = decidePayment({
+    payment: { reference, amount: tx.amount, currency: tx.currency, createdAtMs: timeMs(createdAt ?? undefined), metadata: tx.metadata },
+    checkout,
+    existingOrderKind: existing?.order_kind ?? null,
+    cutoverAtMs: deps.env.cutoverAtMs,
+    nowMs: deps.now(),
+  });
+  if (!decision.ok) throw await flag(decision.reason);
+  if (!email) throw await flag('no_customer_email');
 
-  // 2. Record the order (idempotent on the Paystack reference).
-  const { data: existing, error: readError } = await admin
-    .from('book_orders')
-    .select('reference, emailed_at, download_count')
-    .eq('reference', reference)
-    .maybeSingle();
-  if (readError) throw readError;
-
-  if (!existing) {
-    const affiliate = await resolveAffiliate(admin, tx);
-    const { error: insertError } = await admin.from('book_orders').insert({
+  // 3. Record the order once. A new standard order adds exactly one donated copy.
+  const name = customField(tx.metadata, 'customer_name') || [tx.customer?.first_name, tx.customer?.last_name].filter(Boolean).join(' ');
+  if (!decision.alreadyFulfilled) {
+    await deps.store.recordPayment({
       reference,
       email,
       name,
-      phone,
-      amount_kobo: tx.amount,
+      phone: customField(tx.metadata, 'phone') || (tx.customer?.phone ?? ''),
+      amountKobo: tx.amount,
       currency: tx.currency,
-      paid_at: paidAtIso,
-      affiliate_code: affiliate.code,
-      affiliate_commission_kobo: affiliate.commissionKobo,
-      needs_review: affiliate.needsReview,
+      paidAt: tx.paid_at ?? tx.paidAt ?? new Date(deps.now()).toISOString(),
+      kind: decision.kind,
+      affiliate: await deps.store.resolveAffiliate(tx),
     });
-    if (insertError && insertError.code !== '23505') throw insertError;
   }
+  const giveOne = decision.kind === 'standard';
 
-  // 3. Private 7-day download link.
-  const { data: signed, error: signError } = await admin.storage
-    .from(BOOK_BUCKET)
-    .createSignedUrl(cfg.filePath, LINK_TTL_SECONDS, { download: 'Beyond-The-Diagnosis.pdf' });
-  if (signError || !signed?.signedUrl) {
-    console.error('Signed URL failed', signError);
-    throw new DeliveryError(500, 'Your payment is confirmed, but the book file is unavailable right now. We will email it to you shortly.');
-  }
-  const downloadUrl = signed.signedUrl;
+  // 4. Download links.
+  const { downloadUrl, guideUrl } = await signedLinks(deps, BUYER_LINK_TTL_SECONDS);
 
-  // The bonus referral guide is a nice-to-have: if it is missing, still deliver the book.
-  const { data: guideSigned, error: guideError } = await admin.storage
-    .from(BOOK_BUCKET)
-    .createSignedUrl(cfg.guidePath, LINK_TTL_SECONDS, { download: GUIDE_DOWNLOAD_NAME });
-  if (guideError) console.error('Referral guide signed URL failed', guideError);
-  const guideUrl = guideSigned?.signedUrl ?? '';
-
-  // 4. Email the book once. "Claim" the email first so the browser and the webhook never both send it.
+  // 5. Email once. Claim first so the browser and the webhook never both send it.
   let emailed = Boolean(existing?.emailed_at);
-  if (!emailed && cfg.resendKey) {
-    const { data: claimed } = await admin
-      .from('book_orders')
-      .update({ emailed_at: new Date().toISOString() })
-      .eq('reference', reference)
-      .is('emailed_at', null)
-      .select('reference');
-
-    if (!claimed?.length) {
+  if (!emailed) {
+    if (!(await deps.store.claimOrderEmail(reference))) {
       emailed = true; // another request is sending (or already sent) it
     } else {
-      emailed = await sendBookEmail(admin, cfg, { email, name, reference, downloadUrl, guideUrl });
-      if (!emailed) {
-        await admin.from('book_orders').update({ emailed_at: null }).eq('reference', reference);
-      }
+      emailed = await deps.sendEmail({
+        to: email,
+        subject: BOOK_EMAIL_SUBJECT,
+        html: buyerEmailHtml({ name, reference, downloadUrl, guideUrl, giveOne, siteUrl: deps.env.siteUrl }),
+        attachments: await attachments(deps, Boolean(guideUrl)),
+      });
+      if (!emailed) await deps.store.releaseOrderEmail(reference);
     }
   }
 
-  return { downloadUrl, guideUrl, email, emailed, expiresInSeconds: LINK_TTL_SECONDS };
+  return { downloadUrl, guideUrl, emailed, expiresInSeconds: BUYER_LINK_TTL_SECONDS, giveOne };
 }
 
-async function sendBookEmail(
-  admin: SupabaseClient,
-  cfg: ReturnType<typeof config>,
-  params: { email: string; name: string; reference: string; downloadUrl: string; guideUrl: string },
-): Promise<boolean> {
-  const attachments: Array<{ filename: string; content: string }> = [];
-  const { data: file, error: fileError } = await admin.storage.from(BOOK_BUCKET).download(cfg.filePath);
-  if (file && !fileError) {
-    attachments.push({
-      filename: 'Beyond-The-Diagnosis.pdf',
-      content: toBase64(new Uint8Array(await file.arrayBuffer())),
-    });
-  } else {
-    console.error('Could not attach the book PDF; sending the link only', fileError);
-  }
-  if (params.guideUrl) {
-    const { data: guide, error: guideError } = await admin.storage.from(BOOK_BUCKET).download(cfg.guidePath);
-    if (guide && !guideError) {
-      attachments.push({
-        filename: GUIDE_DOWNLOAD_NAME,
-        content: toBase64(new Uint8Array(await guide.arrayBuffer())),
-      });
-    } else {
-      console.error('Could not attach the referral guide; sending the link only', guideError);
-    }
+/** Handles a Paystack refund: withdraws the donated copy if it is still in the pool. */
+export async function refundBookOrder(reference: string, deps: Pick<BookDeps, 'store'>): Promise<string> {
+  if (!isValidReference(reference) || !reference.startsWith(`${BOOK_REFERENCE_PREFIX}-`)) return 'ignored';
+  return deps.store.refund(reference);
+}
+
+export type RedeemOutcome =
+  | { status: 'ok'; downloadUrl: string; guideUrl: string; emailed: boolean; expiresInSeconds: number }
+  | { status: 'rejected' }
+  | { status: 'rate_limited' };
+
+/**
+ * Redeems a patient code. Uses at most one donated copy per code: a retry with the same code and email
+ * after a failed send reuses it. Never logs the code or the email.
+ */
+export async function redeemPatientCode(input: { code: string; email: string; clientKey: string }, deps: BookDeps): Promise<RedeemOutcome> {
+  const started = await deps.store.redeemBegin(input.code, input.email, input.clientKey);
+  if (started.result === 'rate_limited') return { status: 'rate_limited' };
+  if (started.result === 'rejected' || !started.code_id) return { status: 'rejected' };
+
+  const codeId = started.code_id;
+  const { downloadUrl, guideUrl } = await signedLinks(deps, PATIENT_SCREEN_LINK_TTL_SECONDS);
+
+  const sendTo = await deps.store.deliveryClaim(codeId);
+  if (!sendTo) {
+    // Another request is sending it right now. The on-screen download still works.
+    return { status: 'ok', downloadUrl, guideUrl, emailed: true, expiresInSeconds: PATIENT_SCREEN_LINK_TTL_SECONDS };
   }
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${cfg.resendKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: `${cfg.fromName} <${cfg.fromEmail}>`,
-      to: [params.email],
-      subject: `Your copy of ${BOOK_TITLE} is here`,
-      html: buildEmailHtml({ ...params, siteUrl: cfg.siteUrl }),
-      attachments,
-    }),
-  });
-  if (!res.ok) {
-    console.error('Resend delivery email failed', res.status, await res.text().catch(() => ''));
-    return false;
+  let sent = false;
+  try {
+    // Links inside the email last 7 days, like a buyer's; the on-screen links above last 1 hour.
+    const emailLinks = await signedLinks(deps, BUYER_LINK_TTL_SECONDS);
+    sent = await deps.sendEmail({
+      to: sendTo,
+      subject: BOOK_EMAIL_SUBJECT,
+      html: patientEmailHtml({ ...emailLinks, siteUrl: deps.env.siteUrl }),
+      attachments: await attachments(deps, Boolean(emailLinks.guideUrl)),
+    });
+  } finally {
+    // On success this deletes the email address; on failure it releases the claim for a safe retry.
+    await deps.store.deliveryDone(codeId, sent);
   }
-  return true;
+
+  return { status: 'ok', downloadUrl, guideUrl, emailed: sent, expiresInSeconds: PATIENT_SCREEN_LINK_TTL_SECONDS };
 }
