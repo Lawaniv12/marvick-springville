@@ -1,0 +1,123 @@
+// Reading page: one comfortable column, system-light, fast on low-cost phones.
+:host {
+  display: block;
+  background: #f7f5ef;
+  color: #241f1b;
+}
+
+.sample {
+  padding: 7rem 1.25rem 5rem;
+}
+
+.sample__article {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.sample__head {
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e2d9c8;
+}
+
+.sample__kicker {
+  margin: 0 0 0.75rem;
+  color: #7a5f38;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font: 500 clamp(1.9rem, 1.4rem + 2.2vw, 2.7rem) / 1.12 var(--font-display, Georgia, serif);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.sample__byline {
+  margin: 0.9rem 0 0;
+  color: #5e574e;
+  font-size: 0.95rem;
+}
+
+.sample__body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+
+  p,
+  ul {
+    margin: 0 0 1.1rem;
+  }
+
+  ul {
+    padding-left: 1.3rem;
+  }
+
+  li {
+    margin-bottom: 0.45rem;
+  }
+
+  h2 {
+    margin: 2.25rem 0 0.75rem;
+    color: #310607;
+    font: 600 1.3rem / 1.3 var(--font-display, Georgia, serif);
+  }
+
+  strong {
+    color: #1d1814;
+  }
+}
+
+.sample__disclaimer {
+  margin: 2.5rem 0 0;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid #c9a23a;
+  border-radius: 4px;
+  background: #fffdf8;
+  color: #4a433b;
+  font-size: 0.92rem;
+  line-height: 1.6;
+
+  p {
+    margin: 0;
+  }
+}
+
+.sample__next {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e2d9c8;
+  text-align: center;
+}
+
+.sample__next-lead {
+  margin: 0 0 1.25rem;
+  color: #4a433b;
+  line-height: 1.65;
+}
+
+.sample__buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  border-radius: 10px;
+  background: #e3b341;
+  color: #241f1b;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 3px solid #310607;
+    outline-offset: 3px;
+  }
+}
+
+.sample__give {
+  margin: 1rem 0 0;
+  color: #5e574e;
+  font-size: 0.9rem;
+}
