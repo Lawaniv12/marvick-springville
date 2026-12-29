@@ -1,0 +1,38 @@
+<main class="g1">
+  <section class="g1__card" aria-labelledby="sponsor-title">
+    <p class="g1__kicker">For organisations</p>
+    <h1 id="sponsor-title">Sponsor copies for patients</h1>
+
+    @if (sent()) {
+      <p role="status">Thank you. Your enquiry has reached our team, and we’ll reply by email with the next steps and payment details.</p>
+    } @else {
+      <p>NGOs, faith groups, companies and clinics can sponsor copies of the ebook for patients. Each sponsored copy is {{ pricePerCopy }}. Tell us how many you’d like to fund and we’ll reply by email with payment details.</p>
+      <p>Once your payment is confirmed, your copies are added to the pool of donated copies. Clinics and support groups taking part give them to patients as single-use codes.</p>
+
+      <form class="g1__form" (ngSubmit)="submit()" novalidate>
+        <label>Organisation<input name="organisation" [(ngModel)]="organisation" autocomplete="organization" maxlength="200" required></label>
+        <label>Contact name<input name="contactName" [(ngModel)]="contactName" autocomplete="name" maxlength="120" required></label>
+        <label>Email address<input name="email" type="email" [(ngModel)]="email" autocomplete="email" required></label>
+        <label>
+          Number of copies
+          <input name="copies" type="number" inputmode="numeric" min="1" max="100000" step="1" [(ngModel)]="copies" required>
+          @if (total) { <small>{{ total }} in total ({{ pricePerCopy }} per copy)</small> }
+        </label>
+        <label>Message <span class="g1__optional">(optional)</span><textarea name="message" rows="4" maxlength="2000" [(ngModel)]="message"></textarea></label>
+
+        <!-- Spam trap: hidden from people and screen readers. -->
+        <div class="g1__trap" aria-hidden="true">
+          <label>Website<input name="website" tabindex="-1" autocomplete="off" [(ngModel)]="website"></label>
+        </div>
+
+        @if (error()) {
+          <p class="g1__error" role="alert">{{ error() }}</p>
+        }
+        <button class="g1__button" type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Sending…' : 'Send enquiry' }}
+        </button>
+      </form>
+      <p class="g1__privacy">This is an enquiry only: nothing is charged here. We use your details only to reply to you about sponsoring copies.</p>
+    }
+  </section>
+</main>
