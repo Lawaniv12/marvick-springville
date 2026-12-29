@@ -1,11 +1,14 @@
 import { Routes } from '@angular/router';
+import { GatewayComponent } from './features/gateway/gateway.component';
 
 const healthHub = () => import('./features/health-hub/health-hub.component').then(m => m.HealthHubComponent);
 
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./features/gateway/gateway.component').then(m => m.GatewayComponent),
+    // The book sales page is where ad traffic lands, so it ships in the main bundle (no extra round trip
+    // before the hero can render). Every other page stays lazy-loaded.
+    component: GatewayComponent,
     title: 'Beyond The Diagnosis by Dr. Maryann Lawani | MarvicSpringville',
   },
   { path: 'guidance', loadComponent: healthHub, data: { hub: 'guidance' }, title: 'Health Guidance | MarvicSpringville' },

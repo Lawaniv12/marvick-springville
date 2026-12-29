@@ -32,10 +32,15 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
-  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <!-- Fonts are self-hosted (see @font-face in styles.scss); preload the two used above the fold. -->
+  <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The book cover is the hero image. Start fetching it now instead of after the page's JavaScript runs.
+       Must match the hero <img> srcset/sizes in gateway.component.html so the download is reused. -->
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="/images/book-front-240.webp 240w, /images/book-front-400.webp 400w, /images/book-front-600.webp 600w, /images/book-front-800.webp 800w"
+        imagesizes="(max-width: 860px) 104px, 340px">
+  <!-- Paystack's checkout script is loaded on demand when a visitor opens checkout (PaystackService). -->
 </head>
 <body>
   <app-root></app-root>

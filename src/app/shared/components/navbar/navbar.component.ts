@@ -1,7 +1,10 @@
-import { Component, DestroyRef, HostListener, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, HostListener, inject, OnInit, signal } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
+import { bookPriceKoboAt, formatNaira } from '../../../core/config/book-pricing';
+import { BookCheckoutService } from '../../../core/services/book-checkout.service';
 
 interface NavigationItem {
   label: string;
@@ -21,11 +24,31 @@ export class NavbarComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly bookCheckout = inject(BookCheckoutService);
+
+  constructor() {
+    // Section links scroll below the fixed header instead of under it.
+    inject(ViewportScroller).setOffset([0, 96]);
+  }
 
   readonly scrolled = signal(false);
   readonly menuOpen = signal(false);
   readonly activePath = signal('/');
   readonly activeFragment = signal<string | null>(null);
+
+  /** The book sales page gets a focused header: brand, two in-page links and the buy button. */
+  readonly isBookPage = computed(() => this.activePath() === '/');
+  readonly bookPrice = formatNaira(bookPriceKoboAt(Date.now()));
+  readonly bookLinks: NavigationItem[] = [
+    { label: 'Inside the book', route: '/', fragment: 'chapters-title' },
+    { label: 'The author', route: '/', fragment: 'author-title' },
+  ];
+
+  /** Opens the book page's own checkout (same flow as the hero button). */
+  buyBook(): void {
+    this.closeMenu();
+    this.bookCheckout.open();
+  }
 
   readonly links: NavigationItem[] = [
     { label: 'Inside the Book', route: '/', fragment: 'chapters-title' },
@@ -65,17 +88,24 @@ export class NavbarComponent implements OnInit {
 
   private updateActiveSectionFromScroll(): void {
     if (typeof window === 'undefined' || this.activePath() !== '/') return;
+    // Highlight the link for the section being read: the last linked heading
+    // scrolled past, but only while still inside that heading's section.
     const offset = window.scrollY + 180;
-    const chaptersEl = document.getElementById('chapters-title');
-    const authorEl = document.getElementById('author-title');
-
-    if (chaptersEl && offset >= chaptersEl.getBoundingClientRect().top + window.scrollY) {
-      this.activeFragment.set('chapters-title');
-    } else if (authorEl && offset >= authorEl.getBoundingClientRect().top + window.scrollY) {
-      this.activeFragment.set('author-title');
-    } else {
-      this.activeFragment.set(null);
+    let active: string | null = null;
+    let activeTop = -Infinity;
+    for (const link of this.bookLinks) {
+      const el = link.fragment ? document.getElementById(link.fragment) : null;
+      if (!el) continue;
+      const section = el.closest('section') ?? el;
+      const rect = section.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      const bottom = rect.bottom + window.scrollY;
+      if (offset >= top && offset < bottom && top > activeTop) {
+        active = link.fragment!;
+        activeTop = top;
+      }
     }
+    this.activeFragment.set(active);
   }
 
   isLinkActive(link: NavigationItem): boolean {

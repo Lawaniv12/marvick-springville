@@ -1,45 +1,90 @@
 <div class="book-launch">
-  <section class="fr-hero" id="book" aria-labelledby="hero-title">
-    <p class="fr-pill">A doctor's guide to HIV, stigma &amp; hope</p>
-    <h1 id="hero-title">An HIV diagnosis <br class="fr-br-m">is not<br class="fr-br-d"> the end <br class="fr-br-m">of your story.</h1>
+  <!--
+    Hero: a warm "book launch" stage.
+    Desktop: copy and the offer card on the left; the 3D book on a sunrise halo on the right.
+    Phones: copy, then one card holding the book beside the price, then the button.
+    The book is built in CSS 3D from a flat cover and spine cut from the cover artwork.
+    Entrance animations are CSS only (transform/opacity) and switch off for reduced motion.
+  -->
+  <section class="hero" id="book" aria-labelledby="hero-title">
+    <div class="hero__backdrop" aria-hidden="true"></div>
 
-    <div class="fr-hero__grid">
-      <div class="fr-hero__book">
-        <div class="fr-hero__cover">
-          <div class="fr-hero__book-frame">
-            <img src="/images/book-cover-mockup.png" alt="Beyond The Diagnosis by Dr. Maryann Lawani">
-          </div>
-          <div class="fr-seal">
-            <strong>MD</strong>
-            <span>Doctor-authored</span>
-          </div>
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="hero__kicker hero-in" style="--i: 0">A doctor's guide to HIV, stigma &amp; hope</p>
+        <h1 id="hero-title" class="hero-in" style="--i: 1">An HIV diagnosis is not the end of your <em>story.</em></h1>
+        <p class="hero__lede hero-in" style="--i: 2">A compassionate, doctor-written guide to understanding HIV, overcoming misconceptions, and finding clarity about your health, relationships, and future.</p>
+        <div class="hero__byline hero-in" style="--i: 3">
+          <img src="/images/dr-maryann-avatar.webp" width="128" height="128" alt="" decoding="async">
+          <p>By <strong>Dr. Maryann Lawani</strong><span>Medical doctor</span></p>
         </div>
       </div>
 
-      <div class="fr-hero__buy">
-        <div class="fr-buy">
-          <p class="fr-buy__label">{{ isPrelaunch() ? 'Pre-launch price' : 'Digital ebook' }}</p>
-          <div class="fr-buy__price">
-            <strong>{{ bookPrice }}</strong>
-            @if (isPrelaunch()) {
-              <s>{{ regularPrice }}</s>
-              <span class="fr-buy__save">Save {{ savings }}</span>
-            }
-          </div>
-          @if (isPrelaunch()) {
-            <div class="fr-offer__clock" role="timer" aria-label="Time left at the pre-launch price">
-              <span><strong>{{ countdown().days }}</strong><small>days</small></span>
-              <span><strong>{{ countdown().hours }}</strong><small>hrs</small></span>
-              <span><strong>{{ countdown().minutes }}</strong><small>min</small></span>
-              <span><strong>{{ countdown().seconds }}</strong><small>sec</small></span>
+      <div class="hero__stage">
+        <div class="hero__halo" aria-hidden="true"></div>
+        <div class="hero__ring" aria-hidden="true"></div>
+
+        <div class="book3d">
+          <div class="book3d__float">
+            <div class="book3d__body">
+              <!-- srcset/sizes must match the preload in index.html so the browser reuses that download. -->
+              <img
+                class="book3d__front"
+                src="/images/book-front-600.webp"
+                srcset="/images/book-front-240.webp 240w, /images/book-front-400.webp 400w, /images/book-front-600.webp 600w, /images/book-front-800.webp 800w"
+                sizes="(max-width: 860px) 104px, 340px"
+                width="800"
+                height="1250"
+                fetchpriority="high"
+                alt="Beyond The Diagnosis by Dr. Maryann Lawani, ebook cover"
+              >
+              <span class="book3d__spine" aria-hidden="true"></span>
+              <span class="book3d__pages" aria-hidden="true"></span>
+              <span class="book3d__top" aria-hidden="true"></span>
+              <span class="book3d__back" aria-hidden="true"></span>
+              <span class="book3d__light" aria-hidden="true"></span>
             </div>
-            <p class="fr-offer__note">Back to {{ regularPrice }} on 14 December</p>
-          }
-          <button class="fr-button fr-button--gold fr-buy__cta" type="button" (click)="openCheckout()">
-            Get your copy now <span aria-hidden="true">→</span>
-          </button>
-          <p class="fr-buy__includes">Ebook (PDF) + free Clinic Referral Directory</p>
+          </div>
+          <span class="book3d__shadow" aria-hidden="true"></span>
         </div>
+
+        <svg class="hero__seal" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="hero-seal-path" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+          <circle cx="60" cy="60" r="58" class="hero__seal-disc"/>
+          <circle cx="60" cy="60" r="53" class="hero__seal-line"/>
+          <circle cx="60" cy="60" r="34" class="hero__seal-line"/>
+          <text class="hero__seal-text"><textPath href="#hero-seal-path" textLength="276" lengthAdjust="spacing">WRITTEN BY A MEDICAL DOCTOR • PLAIN-LANGUAGE •</textPath></text>
+          <path class="hero__seal-ribbon" d="M60 44c-5 0-8 4-8 8 0 5 4 9 8 14 4-5 8-9 8-14 0-4-3-8-8-8zm-8 22-7 14 6-1 3 5 6-14m6-4 7 14-6-1-3 5-6-14"/>
+        </svg>
+
+        <p class="hero__tag">Includes a <strong>free</strong> Clinic Referral Directory (Excel)</p>
+      </div>
+
+      <div class="hero__card hero-in" style="--i: 3" aria-hidden="true"></div>
+
+      <div class="hero__offer hero-in" style="--i: 4">
+        <p class="hero__edition">Digital ebook · PDF</p>
+        <p class="hero__price">
+          <span class="hero__price-amount">{{ bookPrice }}</span>
+          <span class="hero__price-note">One-time payment</span>
+        </p>
+      </div>
+
+      <ul class="hero__includes hero-in" style="--i: 4">
+        <li>The complete ebook (70 pages)</li>
+        <li><strong>Free</strong> Clinic Referral Directory (Excel)</li>
+        <li>Emailed to you after payment</li>
+      </ul>
+
+      <div class="hero__action hero-in" style="--i: 5">
+        <button class="fr-button fr-button--gold hero__cta" type="button" (click)="openCheckout()">
+          <span>Get the book — {{ bookPrice }}</span>
+          <svg class="hero__cta-arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="hero__assure">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          Secure payment by Paystack
+        </p>
       </div>
     </div>
   </section>
@@ -51,54 +96,52 @@
     <strong appReveal [revealDelay]="180">From silence to support</strong>
   </div>
 
+  <!-- 1 · Understanding: who it is for -->
   <section class="fr-audience" aria-labelledby="audience-title">
     <p class="fr-kicker" appReveal>Who this book is for</p>
-    <h2 id="audience-title" appReveal [revealDelay]="60">For the moment everything changes.</h2>
-    <p class="fr-audience__lead" appReveal [revealDelay]="110">Whether the diagnosis is yours or someone you love, this book gives you the answers you didn't think to ask in the consulting room, and the reassurance that life goes on.</p>
-    <div appReveal [revealDelay]="150">
-      <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">Get your copy now — {{ bookPrice }}</button>
-    </div>
+    <h2 id="audience-title" appReveal [revealDelay]="60">Written for the moment everything changes.</h2>
+    <p class="fr-audience__lead" appReveal [revealDelay]="110">Whether the diagnosis is yours or belongs to someone you love, this book answers the questions people carry home from the clinic, in plain language, from a doctor who hears them every day.</p>
     <div class="fr-audience__cards">
       <article appReveal [revealDelay]="0">
         <span>01</span>
         <h3>You've just been diagnosed</h3>
-        <p>Understand what HIV means for your health, your relationships and your future, and why your life is far from over.</p>
+        <p>What happens at the clinic, what your test results mean, how treatment works, and why your life is not over.</p>
       </article>
       <article appReveal [revealDelay]="70">
         <span>02</span>
-        <h3>Someone you love has HIV</h3>
-        <p>Support them with confidence, without fear of hugs, shared meals or saying the wrong thing.</p>
+        <h3>Someone you love is living with HIV</h3>
+        <p>Why hugs, shared meals and a shared home are safe, and how to support them without fear or judgement.</p>
       </article>
       <article appReveal [revealDelay]="140">
         <span>03</span>
-        <h3>You're afraid to get tested</h3>
-        <p>See what testing really involves, what happens next, and why knowing is safer than guessing.</p>
+        <h3>You're worried about an exposure</h3>
+        <p>What PEP is, why the first 72 hours matter, and why you should go to a clinic straight away rather than wait.</p>
       </article>
       <article appReveal [revealDelay]="210">
         <span>04</span>
-        <h3>You want the truth, not rumours</h3>
-        <p>Clear medical answers on how HIV spreads, how it doesn't, PrEP, PEP and modern treatment.</p>
+        <h3>You want facts, not rumours</h3>
+        <p>How HIV is and isn't passed on, PrEP, U=U, and what modern treatment really looks like.</p>
       </article>
     </div>
+    <p class="fr-audience__also" appReveal>Also written for health workers, teachers, employers, and faith and community leaders who want to respond with facts and compassion.</p>
   </section>
 
-  <section class="fr-author" aria-labelledby="author-title">
-    <div class="fr-author__heading" appReveal>
-      <p class="fr-kicker">Meet the author</p>
-      <h2 id="author-title">Dr. Maryann Lawani</h2>
+  <!-- 2 · Value: what readers learn -->
+  <section class="fr-learn" aria-labelledby="learn-title">
+    <div class="fr-learn__intro" appReveal>
+      <p class="fr-kicker">What you'll learn</p>
+      <h2 id="learn-title">Clear answers to the questions people are afraid to ask.</h2>
+      <p>No jargon and no judgement. Every answer is grounded in medical guidance and in years of conversations inside an HIV clinic.</p>
     </div>
-    <div class="fr-author__grid">
-      <div class="fr-author__portrait" appReveal [revealDelay]="60">
-        <img src="/images/dr-maryann-lawani.jpg" alt="Portrait of Dr. Maryann Lawani" loading="lazy">
-        <div><span>Medical doctor</span><strong>HIV care &amp; counselling</strong></div>
-      </div>
-      <div class="fr-author__copy" appReveal [revealDelay]="140">
-        <p>Dr. Maryann Lawani is a medical doctor who cares for people living with HIV. She counsels the newly diagnosed, supports couples and families through hard conversations, and helps mothers give birth to HIV-negative babies.</p>
-        <p>She wrote this book because she kept seeing the same thing: the hardest part of a diagnosis is often not the virus, but the fear of how the world will respond. These pages are the conversation she wishes every patient and every family could have.</p>
-        <blockquote>“Knowledge can replace fear, compassion can overcome prejudice, and informed communities can help save lives.”</blockquote>
-        <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">Start reading today — {{ bookPrice }}</button>
-      </div>
-    </div>
+    <ol class="fr-learn__list">
+      @for (item of learnings; track item.title) {
+        <li appReveal [revealDelay]="($index % 3) * 70">
+          <span class="fr-learn__num" aria-hidden="true">{{ ($index + 1).toString().padStart(2, '0') }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.detail }}</p>
+        </li>
+      }
+    </ol>
   </section>
 
   <section class="fr-chapters" aria-labelledby="chapters-title">
@@ -123,86 +166,162 @@
             </span>
           </button>
         }
+        <p class="fr-chapters__extra">Also inside: a preface on why Dr. Maryann wrote the book, an introduction, and a medical disclaimer.</p>
       </div>
       <article class="fr-chapters__page" role="tabpanel" appReveal [revealDelay]="120">
         @for (active of [chapters[selectedChapter()]]; track active.number) {
           <div class="fr-chapters__page-body">
             <p class="fr-page-kicker">{{ active.number }}</p>
-            <h3>{{ active.title }}</h3>
-            @if (active.quote) {
-              <p class="fr-chapters__quote">{{ active.quote }}</p>
-            }
+            <h3>{{ active.fullTitle }}</h3>
+            <p class="fr-chapters__quote">{{ active.quote }}</p>
             <p>{{ active.excerpt }}</p>
-            <footer>Page {{ active.page }}</footer>
+            <footer>Chapter {{ selectedChapter() + 1 }} of {{ chapters.length }}</footer>
           </div>
         }
       </article>
     </div>
   </section>
 
-  @if (showAuthorVideo) {
-  <section class="fr-audio" id="audio-title" aria-labelledby="audio-heading">
-    <div class="fr-audio__copy" appReveal>
-      <p class="fr-kicker">From the author</p>
-      <h2 id="audio-heading">Why I wrote this book</h2>
-      <p>Hear Dr. Maryann share the clinic story that started it all. Prefer to listen? Join the list below and be first to know when the audiobook is ready.</p>
-      <a class="fr-button fr-button--gold" href="#founding-readers">Join the audiobook list</a>
-    </div>
-    <div class="fr-audio__video" appReveal [revealDelay]="100">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/JRKNM-fM4vY"
-        title="Dr. Maryann Lawani on understanding HIV and why she wrote Beyond The Diagnosis"
-        loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-      ></iframe>
-    </div>
-  </section>
-  }
-
-  <section class="fr-proof" aria-label="Key facts inside the book">
+  <section class="fr-proof" aria-label="Key facts about the book">
     <article appReveal [revealDelay]="0">
-      <strong>5</strong>
-      <span>Short, focused chapters</span>
-      <p>From the first clinic visit to living well and changing minds. Read it in a weekend, at your own pace.</p>
+      <strong>70</strong>
+      <span>Pages · five chapters</span>
+      <p>Short enough to read in a weekend, clear enough to return to whenever a new question comes up.</p>
     </article>
     <article appReveal [revealDelay]="80">
       <strong>U=U</strong>
       <span>Undetectable = Untransmittable</span>
-      <p>With effective treatment, people living with HIV who stay undetectable do not pass on HIV.</p>
+      <p>A person living with HIV who keeps an undetectable viral load on effective treatment does not pass HIV on through sex.</p>
     </article>
     <article appReveal [revealDelay]="160">
       <strong>72h</strong>
       <span>The PEP window</span>
-      <p>Know exactly what to do after a possible exposure, before the window to prevent infection closes.</p>
+      <p>PEP should be started as soon as possible after a possible exposure, and no later than 72 hours. The book explains what to do.</p>
     </article>
   </section>
 
-  <section class="fr-endorsements" aria-labelledby="voices-title">
-    <p class="fr-kicker" appReveal>What you’ll take away</p>
-    <h2 id="voices-title" appReveal [revealDelay]="60">Clarity. Confidence. Dignity.</h2>
-    <div class="fr-endorsements__grid">
-      <article class="fr-pillar" appReveal [revealDelay]="0">
-        <span>01 · Clarity</span>
-        <h3>The facts, without the jargon</h3>
-        <p>Understand testing, PrEP, PEP and treatment well enough to explain them to someone else, so myths lose their power.</p>
-      </article>
-      <article class="fr-pillar" appReveal [revealDelay]="80">
-        <span>02 · Confidence</span>
-        <h3>Words for the hard conversations</h3>
-        <p>Guidance on telling a partner or family, supporting a loved one, and protecting your peace of mind.</p>
-      </article>
-      <article class="fr-pillar" appReveal [revealDelay]="160">
-        <span>03 · Dignity</span>
-        <h3>A future worth planning</h3>
-        <p>Work, love, marriage, children. With treatment and support, people living with HIV live long, full lives.</p>
-      </article>
+  <!-- 3 · Trust: the author -->
+  <section class="fr-author" aria-labelledby="author-title">
+    <div class="fr-author__heading" appReveal>
+      <p class="fr-kicker">Meet the author</p>
+      <h2 id="author-title">Dr. Maryann Lawani</h2>
+    </div>
+    <div class="fr-author__grid">
+      <div class="fr-author__portrait" appReveal [revealDelay]="60">
+        <img
+          src="/images/dr-maryann-lawani-800.webp"
+          srcset="/images/dr-maryann-lawani-480.webp 480w, /images/dr-maryann-lawani-800.webp 800w, /images/dr-maryann-lawani-1200.webp 1200w"
+          sizes="(max-width: 960px) 92vw, 460px"
+          width="1200"
+          height="1800"
+          alt="Portrait of Dr. Maryann Lawani"
+          loading="lazy"
+          decoding="async"
+        >
+        <div><span>Medical doctor</span><strong>HIV care &amp; counselling</strong></div>
+      </div>
+      <div class="fr-author__copy" appReveal [revealDelay]="140">
+        <p>Dr. Maryann Lawani is a medical doctor working in HIV care. She meets people at some of the most vulnerable moments of their lives: testing and counselling the newly diagnosed, starting and monitoring treatment, supporting couples through difficult conversations, and caring for mothers and babies through prevention of mother-to-child transmission.</p>
+        <p>She wrote this book because she kept seeing the same thing. People delayed testing, hid their medication or faced rejection at home, not because of the virus itself, but because of fear and misinformation. <em>Beyond The Diagnosis</em> is the conversation she wishes every patient, and every family, could have.</p>
+        <blockquote>“I believe that knowledge can replace fear, compassion can overcome prejudice, and informed communities can help save lives.”</blockquote>
+        <ul class="fr-author__facts">
+          <li>Medical doctor</li>
+          <li>HIV testing, treatment &amp; counselling</li>
+          <li>Mother-to-child prevention care</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  @if (showAuthorVideo) {
+  <section class="fr-audio" id="audio-title" aria-labelledby="audio-heading">
+    <div class="fr-audio__copy" appReveal>
+      <p class="fr-kicker">In her own words</p>
+      <h2 id="audio-heading">Why I wrote this book</h2>
+      <p>Hear Dr. Maryann share the clinic story that started it all, and why she believes no one should face a diagnosis without the facts.</p>
+    </div>
+    <div class="fr-audio__video" appReveal [revealDelay]="100">
+      @if (videoPlaying()) {
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/JRKNM-fM4vY?autoplay=1&rel=0"
+          title="Dr. Maryann Lawani on understanding HIV and why she wrote Beyond The Diagnosis"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      } @else {
+        <!-- Poster + play button; the YouTube player (~1 MB) loads only when pressed. -->
+        <button class="fr-video-poster" type="button" (click)="videoPlaying.set(true)" aria-label="Play video: Why I wrote this book, by Dr. Maryann Lawani">
+          <img
+            src="/images/why-i-wrote-video-640.webp"
+            srcset="/images/why-i-wrote-video-640.webp 640w, /images/why-i-wrote-video-1280.webp 1280w"
+            sizes="(max-width: 960px) 92vw, 560px"
+            width="1280"
+            height="720"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="fr-video-poster__play" aria-hidden="true">
+            <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.6 8.6 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>
+          </span>
+        </button>
+      }
+    </div>
+  </section>
+  }
+
+  <!-- 4 · The offer -->
+  <section class="fr-offer" id="get-the-book" aria-labelledby="offer-title">
+    <div class="fr-offer__head" appReveal>
+      <p class="fr-kicker">Your copy</p>
+      <h2 id="offer-title">Everything you get for {{ bookPrice }}</h2>
+    </div>
+    <div class="fr-offer__card" appReveal [revealDelay]="80">
+      <div class="fr-offer__product">
+        <img
+          src="/images/book-front-400.webp"
+          srcset="/images/book-front-240.webp 240w, /images/book-front-400.webp 400w, /images/book-front-600.webp 600w"
+          sizes="(max-width: 760px) 140px, 220px"
+          width="800"
+          height="1250"
+          alt="Beyond The Diagnosis ebook cover"
+          loading="lazy"
+          decoding="async"
+        >
+        <p class="fr-offer__price">{{ bookPrice }}</p>
+        <p class="fr-offer__terms">One-time payment · no subscription</p>
+      </div>
+      <div class="fr-offer__details">
+        <ul class="fr-offer__items">
+          <li>
+            <span class="fr-offer__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5"/></svg></span>
+            <div><h3>The complete ebook</h3><p>A 70-page PDF: preface, introduction and five chapters. Reads on any phone, tablet or computer.</p></div>
+          </li>
+          <li>
+            <span class="fr-offer__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z M4 10h16 M4 15h16 M10 4v16"/></svg></span>
+            <div><h3><b>Free</b> Clinic Referral Directory</h3><p>An Excel spreadsheet of clinics you can contact for HIV testing, treatment and support, so the next step is easier to take.</p></div>
+          </li>
+          <li>
+            <span class="fr-offer__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg></span>
+            <div><h3>Delivered to your inbox</h3><p>As soon as your payment is confirmed, the book and directory are emailed to you. A download button also appears on screen.</p></div>
+          </li>
+          <li>
+            <span class="fr-offer__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 11h12v10H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></span>
+            <div><h3>Secure payment by Paystack</h3><p>Your card or bank details are entered on Paystack's secure checkout, never on this website.</p></div>
+          </li>
+        </ul>
+        <button class="fr-button fr-button--gold fr-offer__cta" type="button" (click)="openCheckout()">
+          Get the book — {{ bookPrice }}
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="fr-offer__disclaimer">For education and information. The book does not replace advice from your own doctor or clinic.</p>
+      </div>
     </div>
   </section>
 
   <section class="fr-faq" id="faq-title" aria-labelledby="faq-heading">
-    <p class="fr-kicker" appReveal>Common questions</p>
-    <h2 id="faq-heading" appReveal [revealDelay]="60">Frequently asked questions</h2>
+    <p class="fr-kicker" appReveal>Before you buy</p>
+    <h2 id="faq-heading" appReveal [revealDelay]="60">Questions, answered</h2>
     <div class="fr-faq__list" appReveal [revealDelay]="100">
       @for (faq of faqs; track faq.question) {
         <div class="fr-faq__item" [class.active]="openFaq() === $index">
@@ -232,10 +351,23 @@
     </div>
   </section>
 
+  <!-- 5 · Purchase -->
+  <section class="fr-closing" aria-labelledby="closing-title">
+    <p appReveal>Beyond The Diagnosis</p>
+    <h2 id="closing-title" appReveal [revealDelay]="60">Hope begins with understanding.</h2>
+    <p class="fr-closing__lead" appReveal [revealDelay]="100">Seventy pages of clear, compassionate answers from a doctor who works in HIV care, in your inbox within minutes.</p>
+    <div appReveal [revealDelay]="140">
+      <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">Get the book — {{ bookPrice }}</button>
+      <p class="fr-closing__offer">PDF ebook + free Clinic Referral Directory · Secure payment by Paystack</p>
+    </div>
+  </section>
+
+  <!-- Secondary: audiobook / print updates, kept quiet below the sale. -->
   <section class="fr-founding" id="founding-readers" aria-labelledby="founding-title">
     <div appReveal>
       <p class="fr-kicker">Audiobook &amp; print updates</p>
-      <h2 id="founding-title">Join the community<br>Beyond The Diagnosis.</h2>
+      <h2 id="founding-title">Prefer to listen?</h2>
+      <p class="fr-founding__lead">The audiobook is in production. Leave your email to hear when it, or a print edition, is ready.</p>
     </div>
     <div appReveal [revealDelay]="80">
       @if (waitlistJoined()) {
@@ -270,18 +402,6 @@
     </div>
   </section>
 
-  <section class="fr-closing" aria-labelledby="closing-title">
-    <p appReveal>Beyond The Diagnosis</p>
-    <h2 id="closing-title" appReveal [revealDelay]="60">Hope begins with understanding.</h2>
-    <div appReveal [revealDelay]="120">
-      <button class="fr-button fr-button--gold" type="button" (click)="openCheckout()">Get your copy now — {{ bookPrice }}</button>
-      @if (isPrelaunch()) {
-        <p class="fr-closing__offer">Offer ends 14 December, then it goes back to {{ regularPrice }}</p>
-      }
-      <p class="fr-closing__offer">Includes a free Clinic Referral Directory</p>
-    </div>
-  </section>
-
   @if (!checkoutOpen() && pastHero()) {
     @if (offerMinimized()) {
       <button class="fr-float-pill" type="button" (click)="offerMinimized.set(false)" aria-label="Show the book offer">
@@ -292,7 +412,7 @@
       <aside class="fr-float" aria-label="Book offer">
         <button class="fr-float__min" type="button" (click)="offerMinimized.set(true)" aria-label="Minimise offer">–</button>
         <div class="fr-float__top">
-          <img src="/images/book-cover-mockup.png" alt="" aria-hidden="true">
+          <img src="/images/book-cover-mockup-200.webp" width="200" height="200" alt="" aria-hidden="true" decoding="async">
           <div>
             <p class="fr-float__kicker">{{ isPrelaunch() ? 'Pre-launch offer' : 'Get the ebook' }}</p>
             <p class="fr-float__title">Beyond The Diagnosis</p>
@@ -306,10 +426,10 @@
         <ul class="fr-float__list">
           <li><span aria-hidden="true">✓</span> The ebook: 5 chapters, 70 pages (PDF)</li>
           <li class="fr-float__bonus"><span aria-hidden="true">✓</span><div><b>FREE</b> Clinic Referral Directory (Excel)</div></li>
-          <li><span aria-hidden="true">✓</span> Emailed to you instantly</li>
+          <li><span aria-hidden="true">✓</span> Emailed to you after payment</li>
         </ul>
         <button class="fr-float__cta" type="button" (click)="openCheckout()">
-          Get my copy now <span aria-hidden="true">→</span>
+          Get the book — {{ bookPrice }}
         </button>
         @if (isPrelaunch()) {
           <p class="fr-float__timer">Back to {{ regularPrice }} in <strong>{{ countdown().days }}d {{ countdown().hours }}h {{ countdown().minutes }}m {{ countdown().seconds }}s</strong></p>
@@ -326,7 +446,7 @@
           @if (isPrelaunch()) { · ends in {{ countdown().days }}d {{ countdown().hours }}h }
         </span>
       </div>
-      <button type="button" (click)="openCheckout()">Buy now <span aria-hidden="true">→</span></button>
+      <button type="button" (click)="openCheckout()">Get the book</button>
     </div>
   }
 
@@ -377,7 +497,9 @@
             <label>Email address<input name="buyerEmail" type="email" [(ngModel)]="buyerEmail" autocomplete="email" placeholder="you@example.com" required><small class="book-checkout__hint">We'll email your book here, so please double-check it</small></label>
             <label>Phone number<input name="buyerPhone" type="tel" [(ngModel)]="buyerPhone" autocomplete="tel" placeholder="+234 800 000 0000" required></label>
             @if (checkoutError()) { <p class="book-checkout__error" role="alert">{{ checkoutError() }}</p> }
-            <button class="fr-button fr-button--gold" type="submit">Pay {{ bookPrice }} securely <span aria-hidden="true">→</span></button>
+            <button class="fr-button fr-button--gold" type="submit" [disabled]="startingPayment()">
+              @if (startingPayment()) { Opening secure checkout… } @else { Pay {{ bookPrice }} securely <span aria-hidden="true">→</span> }
+            </button>
           </form>
           @if (isPrelaunch()) {
             <p class="book-checkout__offer">Pre-launch price ends in {{ countdown().days }}d {{ countdown().hours }}h {{ countdown().minutes }}m</p>

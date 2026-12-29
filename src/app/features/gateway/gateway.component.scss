@@ -9,49 +9,40 @@
   --copy: #5e594f;
   --wine: #4a0809;
   --wine-dark: #310607;
-  --gold: #efbe24;
+  --gold: #e5b53a;
   --gold-soft: #c8a96a;
   --sand: #efe9dd;
-  /* Calm "health & safety" accent: reassurance, facts, ticks. Gold stays reserved for buy buttons. */
-  --teal: #0f3b3a;
-  --teal-ink: #1f6b5c;
-  --teal-soft: #e3f1ec;
-  --mint: #a8dcc9;
   --line: rgba(36, 31, 27, 0.12);
   overflow: hidden;
   background: var(--cream);
   color: var(--ink);
 }
 
+/* ── Type system ──
+   Headings: Fraunces (self-hosted, roman + italic accent). Body and interface: DM Sans.
+   Headings balance their lines so they never leave a single word on the last line. */
 .book-launch h1,
 .book-launch h2,
 .book-launch h3 {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.book-launch p {
+  text-wrap: pretty;
 }
 
 .fr-kicker {
   margin: 0 0 1rem;
   color: #7a5f38;
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.fr-pill {
-  display: inline-flex;
-  margin: 0 auto 1.35rem;
-  padding: 0.52rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--paper);
-  color: #554c43;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-}
 
 .fr-button {
   display: inline-flex;
@@ -61,16 +52,18 @@
   gap: 0.65rem;
   border: 0;
   border-radius: 6px;
-  padding: 0.85rem 1.35rem;
+  padding: 0.85rem 1.5rem;
+  font-family: var(--font-body);
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: 0;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.24s ease, background-color 0.24s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(49, 6, 7, 0.16);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(49, 6, 7, 0.12);
   }
 
   &:active {
@@ -88,198 +81,10 @@
   color: var(--ink);
 
   &:hover {
-    background: #f5c838;
+    background: #edc458;
   }
 }
 
-.fr-button--cream {
-  background: var(--cream);
-  color: var(--wine-dark);
-
-  &:hover {
-    background: #ffffff;
-  }
-}
-
-/* ── Hero ── */
-.fr-hero {
-  min-height: 760px;
-  padding: 9.2rem max(1.5rem, calc((100vw - 1120px) / 2)) 4rem;
-  text-align: center;
-  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #f7f5ef 60%, #eeebe1 100%);
-}
-
-.fr-hero h1 {
-  max-width: 960px;
-  margin: 0 auto 2.5rem;
-  color: var(--ink);
-  font-size: clamp(3.15rem, 6vw, 6.2rem);
-  line-height: 0.94;
-}
-
-.fr-hero__grid {
-  display: grid;
-  grid-template-columns: minmax(300px, 430px) minmax(320px, 380px);
-  justify-content: center;
-  align-items: center;
-  gap: clamp(2.5rem, 7vw, 6rem);
-  text-align: left;
-}
-
-.fr-hero__book {
-  display: grid;
-  place-items: center;
-}
-
-.fr-hero__cover {
-  position: relative;
-  width: 100%;
-}
-
-.fr-hero__book-frame {
-  width: 100%;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border: 1px solid rgba(36, 31, 27, 0.1);
-  border-radius: 20px;
-  background: #ede7dc;
-  box-shadow:
-    0 28px 65px rgba(49, 6, 7, 0.16),
-    0 8px 20px rgba(36, 31, 27, 0.08);
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow:
-      0 34px 75px rgba(49, 6, 7, 0.2),
-      0 10px 24px rgba(36, 31, 27, 0.1);
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
-
-/* MD badge pinned to the cover's corner */
-.fr-seal {
-  position: absolute;
-  z-index: 2;
-  top: -26px;
-  right: -26px;
-  display: grid;
-  width: 104px;
-  height: 104px;
-  place-items: center;
-  align-content: center;
-  gap: 0.15rem;
-  border: 3px solid var(--cream);
-  border-radius: 50%;
-  background: var(--paper);
-  box-shadow: 0 14px 30px rgba(49, 6, 7, 0.14);
-
-  strong {
-    color: var(--wine);
-    font: 400 2rem/1 'DM Serif Display', Georgia, serif;
-  }
-
-  span {
-    max-width: 80px;
-    color: #6d655b;
-    font-size: 0.6rem;
-    font-weight: 800;
-    line-height: 1.3;
-    letter-spacing: 0.06em;
-    text-align: center;
-    text-transform: uppercase;
-  }
-}
-
-/* Offer card */
-.fr-buy {
-  padding: 1.9rem 1.9rem 1.6rem;
-  border: 1px solid rgba(200, 169, 106, 0.45);
-  border-radius: 20px;
-  background: linear-gradient(180deg, #fffdf7 0%, #ffffff 55%);
-  box-shadow: 0 24px 55px rgba(49, 6, 7, 0.1), 0 2px 8px rgba(49, 6, 7, 0.04);
-}
-
-.fr-buy__label {
-  margin: 0;
-  color: var(--wine);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.fr-buy__price {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.75rem;
-  align-items: center;
-  margin: 0.6rem 0 1.35rem;
-
-  strong {
-    color: var(--ink);
-    font: 400 3.1rem/1 'DM Serif Display', Georgia, serif;
-  }
-
-  s {
-    color: #6f665b;
-    font-size: 1.1rem;
-  }
-}
-
-.fr-buy__save {
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  background: #f6ead0;
-  color: var(--wine);
-  font-size: 0.76rem;
-  font-weight: 800;
-}
-
-.fr-buy__cta {
-  width: 100%;
-  min-height: 58px;
-  margin-top: 1.4rem;
-  font-size: 1.05rem;
-}
-
-.fr-buy__includes {
-  margin: 0.85rem 0 0;
-  color: var(--copy);
-  font-size: 0.86rem;
-  text-align: center;
-}
-
-/* Hero initial entrance */
-.fr-hero > .fr-pill {
-  animation: heroRise 0.65s 0.04s both cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.fr-hero > h1 {
-  animation: heroRise 0.78s 0.1s both cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.fr-hero__buy {
-  animation: heroRise 0.72s 0.2s both cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.fr-hero__book {
-  animation: heroRise 0.82s 0.16s both cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-@keyframes heroRise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
 /* ── Recognition bar ── */
 .fr-recognition {
@@ -302,7 +107,7 @@
   }
 
   strong {
-    font: 400 clamp(1.25rem, 2.2vw, 1.5rem)/1.15 'DM Serif Display', Georgia, serif;
+    font: 400 clamp(1.25rem, 2.2vw, 1.5rem)/1.15 var(--font-display);
     transition: color 0.25s ease, transform 0.25s ease;
 
     &:hover {
@@ -463,7 +268,7 @@
     padding-left: 1.25rem;
     border-left: 3px solid var(--gold-soft);
     color: var(--wine);
-    font: 400 clamp(1.45rem, 2.3vw, 2.1rem)/1.35 'DM Serif Display', Georgia, serif;
+    font: 400 clamp(1.45rem, 2.3vw, 2.1rem)/1.35 var(--font-display);
   }
 }
 
@@ -573,9 +378,9 @@
   animation: pageIn 0.36s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 
   h3 {
-    margin: 2.75rem 0 1.25rem;
-    font-size: clamp(2.2rem, 4vw, 3.6rem);
-    line-height: 1.05;
+    margin: 2rem 0 1.25rem;
+    font-size: clamp(1.75rem, 1.1rem + 1.6vw, 2.55rem);
+    line-height: 1.1;
   }
 
   p {
@@ -587,7 +392,7 @@
   .fr-chapters__quote {
     margin-bottom: 1rem;
     color: var(--ink);
-    font-family: 'DM Serif Display', Georgia, serif;
+    font-family: var(--font-display);
   font-size: 1.4rem;
     line-height: 1.45;
   }
@@ -627,7 +432,7 @@
   display: grid;
   max-width: 1120px;
   min-height: 490px;
-  margin: 0 auto 6.5rem;
+  margin: 6.5rem auto;
   grid-template-columns: minmax(260px, 0.78fr) minmax(380px, 1.22fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
@@ -669,11 +474,62 @@
   }
 }
 
+/* Video poster shown until the visitor presses play (looks like the YouTube embed's own poster). */
+.fr-video-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #211d19;
+  cursor: pointer;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: -3px;
+  }
+}
+
+.fr-video-poster__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+
+  svg {
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+    opacity: 0.92;
+    transition: opacity 0.2s ease;
+  }
+}
+
+.fr-video-poster:hover .fr-video-poster__play svg,
+.fr-video-poster:focus-visible .fr-video-poster__play svg {
+  opacity: 1;
+}
+
+.fr-button:disabled {
+  cursor: progress;
+  opacity: 0.75;
+  transform: none;
+  box-shadow: none;
+}
+
 /* ── Proof band ── */
 .fr-proof {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   min-height: 420px;
+  /* Wine runs edge to edge; the text stays in the 1120px page column. */
+  padding: 0 max(0px, calc((100vw - 1120px) / 2));
   background: var(--wine-dark);
   color: #ffffff;
 
@@ -691,7 +547,7 @@
   }
 
   strong {
-    font: 400 clamp(3.6rem, 6.2vw, 6.2rem)/1 'DM Serif Display', Georgia, serif;
+    font: 400 clamp(3.6rem, 6.2vw, 6.2rem)/1 var(--font-display);
   }
 
   span {
@@ -708,64 +564,6 @@
     margin-top: 0.75rem;
     color: rgba(255, 255, 255, 0.86);
     font-size: 1.02rem;
-    line-height: 1.68;
-  }
-}
-
-/* ── Takeaways ── */
-.fr-endorsements {
-  max-width: 1120px;
-  margin: auto;
-  padding: 7rem 1.5rem;
-  text-align: center;
-
-  h2 {
-    margin: 0;
-    font-size: clamp(2.65rem, 4.4vw, 4.25rem);
-  }
-}
-
-.fr-endorsements__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 3.25rem;
-}
-
-.fr-pillar {
-  display: flex;
-  flex-direction: column;
-  min-height: 235px;
-  padding: 2rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--paper);
-  text-align: left;
-  transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.32s ease, border-color 0.32s ease;
-
-  &:hover {
-    transform: translateY(-5px);
-    border-color: rgba(74, 8, 9, 0.22);
-    box-shadow: 0 18px 38px rgba(49, 6, 7, 0.08);
-  }
-
-  span {
-    color: #7a5f38;
-    font-size: 0.76rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  h3 {
-    margin: 1.6rem 0 0.75rem;
-    font-size: 1.55rem;
-    line-height: 1.22;
-  }
-
-  p {
-    color: #645d54;
-    font-size: 1rem;
     line-height: 1.68;
   }
 }
@@ -892,14 +690,21 @@
   grid-template-columns: 1fr 1fr;
   align-items: end;
   gap: 4.5rem;
-  padding: 6rem max(1.5rem, calc((100vw - 1120px) / 2));
-  background: #efe5d2;
+  padding: 4rem max(1.5rem, calc((100vw - 1120px) / 2));
+  background: #efe9dd;
   scroll-margin-top: 6rem;
 
   h2 {
     margin: 0;
-    font-size: clamp(2.65rem, 4.5vw, 4.5rem);
-    line-height: 0.98;
+    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem);
+    line-height: 1.1;
+  }
+
+  .fr-founding__lead {
+    max-width: 30rem;
+    margin: 0.6rem 0 0;
+    color: var(--copy);
+    line-height: 1.6;
   }
 
   form {
@@ -1010,10 +815,21 @@
   }
 
   h2 {
-    max-width: 820px;
+    max-width: 860px;
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.3rem, 1.4rem + 3.2vw, 4.25rem);
+    line-height: 1.04;
+  }
+
+  > p.fr-closing__lead {
+    max-width: 34rem;
     margin: 0 0 2.2rem;
-    font-size: clamp(3rem, 5.8vw, 5.6rem);
-    line-height: 0.96;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.08rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.65;
+    text-transform: none;
   }
 }
 
@@ -1045,7 +861,7 @@
   h2 {
     margin: 0;
     color: var(--ink);
-    font: 400 2.35rem/1.05 'DM Serif Display', Georgia, serif;
+    font: 400 2.35rem/1.05 var(--font-display);
   }
 
   .fr-kicker {
@@ -1228,66 +1044,12 @@
 
 /* ── Responsive ── */
 @media (max-width: 960px) {
-  .fr-hero__grid {
-    grid-template-columns: minmax(260px, 340px) minmax(300px, 360px);
-    gap: 2.5rem;
-  }
-
   .fr-audience__cards {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 760px) {
-  .fr-hero {
-    min-height: auto;
-    padding: 7rem 1rem 3rem;
-  }
-
-  .fr-hero h1 {
-    font-size: 2.9rem;
-    margin-bottom: 1.75rem;
-  }
-
-  .fr-hero__grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-
-  .fr-hero__cover {
-    width: min(300px, 84%);
-  }
-
-  .fr-hero__buy {
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-
-  .fr-buy {
-    padding: 1.5rem 1.25rem 1.35rem;
-    text-align: center;
-  }
-
-  .fr-buy__price {
-    justify-content: center;
-  }
-
-  .fr-seal {
-    top: -18px;
-    right: -18px;
-    width: 84px;
-    height: 84px;
-
-    strong {
-      font-size: 1.6rem;
-    }
-
-    span {
-      font-size: 0.5rem;
-    }
-  }
-
   .fr-recognition {
     min-height: 96px;
     flex-wrap: wrap;
@@ -1334,7 +1096,7 @@
   .fr-audio {
     grid-template-columns: 1fr;
     min-height: 0;
-    margin: 0 1rem 4.5rem;
+    margin: 4.5rem 1rem;
     padding: 1.75rem 1.25rem;
   }
 
@@ -1346,14 +1108,6 @@
       border-right: 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
-  }
-
-  .fr-endorsements {
-    padding: 4.5rem 1rem;
-  }
-
-  .fr-endorsements__grid {
-    grid-template-columns: 1fr;
   }
 
   .fr-faq {
@@ -1396,30 +1150,21 @@
 }
 
 @media (max-width: 480px) {
-  .fr-hero h1 {
-    font-size: 2.55rem;
-  }
-
   .fr-audience__cards {
     grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fr-hero > .fr-pill,
-  .fr-hero > h1,
-  .fr-hero__buy,
-  .fr-hero__book,
   .fr-chapters__page-body {
     animation: none !important;
   }
 
-  .fr-hero__book-frame,
   .fr-author__portrait img,
   .fr-button,
   .fr-audience__cards article,
   .fr-chapters__list button,
-  .fr-pillar,
+  .fr-learn__list li,
   .fr-faq__icon,
   .fr-faq__panel,
   .fr-recognition strong {
@@ -1427,38 +1172,10 @@
   }
 
   .fr-button:hover,
-  .fr-hero__book-frame:hover,
   .fr-audience__cards article:hover,
-  .fr-pillar:hover,
+  .fr-learn__list li:hover,
   .fr-recognition strong:hover {
     transform: none !important;
-  }
-}
-
-/* Launch polish: hero line breaks + compact cards on phones */
-.fr-br-m {
-  display: none;
-}
-
-@media (max-width: 640px) {
-  .fr-br-m {
-    display: inline;
-  }
-
-  .fr-br-d {
-    display: none;
-  }
-
-  .fr-hero h1 {
-    line-height: 1.02;
-  }
-
-  .fr-audience__cards article {
-    min-height: 0;
-
-    h3 {
-      margin-top: 1.1rem;
-    }
   }
 }
 
@@ -1472,44 +1189,7 @@
   text-transform: none;
 }
 
-/* ── Pre-launch countdown ── */
-.fr-offer__clock {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
 
-  span {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0.6rem 0 0.5rem;
-    border-radius: 10px;
-    background: var(--wine-dark);
-    color: #ffffff;
-  }
-
-  strong {
-    font-family: 'DM Serif Display', Georgia, serif;
-    font-size: 1.55rem;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.1;
-  }
-
-  small {
-    color: #d8c28d;
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-}
-
-.fr-offer__note {
-  margin: 0.7rem 0 0;
-  color: #6f665b;
-  font-size: 0.8rem;
-  line-height: 1.4;
-}
 
 .book-checkout__book strong s {
   margin-right: 0.35rem;
@@ -1534,16 +1214,12 @@
 
 /* Calmer heading sizes on phones */
 @media (max-width: 640px) {
-  .fr-hero h1 {
-    font-size: 2.35rem;
-  }
-
   .fr-audience h2,
   .fr-chapters__head h2,
   .fr-audio__copy h2,
-  .fr-endorsements h2,
-  .fr-faq h2,
-  .fr-founding h2 {
+  .fr-learn h2,
+  .fr-offer h2,
+  .fr-faq h2 {
     font-size: 2.05rem;
     line-height: 1.08;
   }
@@ -1554,14 +1230,14 @@
   }
 
   .fr-chapters__page-body h3 {
-    margin-top: 1.75rem;
-    font-size: 1.75rem;
+    margin-top: 1.5rem;
+    font-size: 1.6rem;
   }
 
   .fr-closing h2 {
-    margin-bottom: 1.75rem;
-    font-size: 2.25rem;
-    line-height: 1.04;
+    margin-bottom: 1rem;
+    font-size: 2.1rem;
+    line-height: 1.08;
   }
 }
 
@@ -1614,6 +1290,7 @@
 
   img {
     width: 64px;
+    height: auto;
     flex: none;
     filter: drop-shadow(0 8px 14px rgba(49, 6, 7, 0.22));
   }
@@ -1688,8 +1365,8 @@
     margin-top: 0.1rem;
     place-items: center;
     border-radius: 50%;
-    background: var(--teal-soft);
-    color: var(--teal-ink);
+    background: #f3e7e2;
+    color: var(--wine);
     font-size: 0.66rem;
     font-weight: 800;
   }
@@ -1723,11 +1400,10 @@
   font: inherit;
   font-weight: 800;
   cursor: pointer;
-  animation: fr-cta-pulse 2.6s ease-in-out infinite;
   transition: transform 0.2s ease, background-color 0.2s ease;
 
   &:hover {
-    background: #f5c838;
+    background: #edc458;
     transform: translateY(-1px);
   }
 
@@ -1793,20 +1469,12 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes fr-cta-pulse {
-  0%, 100% { box-shadow: 0 6px 16px rgba(239, 190, 36, 0.28), 0 0 0 0 rgba(239, 190, 36, 0.4); }
-  50% { box-shadow: 0 6px 16px rgba(239, 190, 36, 0.28), 0 0 0 7px rgba(239, 190, 36, 0); }
-}
-
 @media (max-width: 760px) {
   .fr-float,
   .fr-float-pill {
     display: none;
   }
 
-  .book-launch {
-    padding-bottom: 76px;
-  }
 
   .fr-mobile-bar {
     position: fixed;
@@ -1862,5 +1530,1275 @@
   .fr-float__cta,
   .fr-mobile-bar button {
     animation: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Hero — a warm book-launch stage
+   Desktop: copy + offer card left, the 3D book on a sunrise halo right.
+   ≤860px: copy, then one card holding the book beside the price, then
+   the button. Motion is transform/opacity only and stops for
+   prefers-reduced-motion.
+   ═══════════════════════════════════════════════════════════════════ */
+.hero {
+  --hero-ease: cubic-bezier(0.22, 0.75, 0.2, 1);
+  --book-w: clamp(230px, 23vw, 340px);
+  --book-depth: calc(var(--book-w) * 0.1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(74px + clamp(1.5rem, 3.4vw, 3.25rem)) 1.5rem clamp(3.5rem, 7vw, 5.5rem);
+  background: linear-gradient(180deg, #f8f1e6 0%, #f4e9da 100%);
+}
+
+/* Warm light, a faint wine wash and a whisper of paper grain. */
+.hero__backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(48% 62% at 76% 46%, rgba(240, 192, 120, 0.42) 0%, rgba(240, 192, 120, 0) 70%),
+    radial-gradient(40% 50% at 8% 0%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(60% 40% at 50% 115%, rgba(74, 8, 9, 0.09) 0%, rgba(74, 8, 9, 0) 70%);
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: url('/images/paper-grain.webp') repeat;
+    background-size: 96px;
+    content: '';
+    opacity: 0.28;
+  }
+}
+
+.hero__inner {
+  position: relative;
+  display: grid;
+  max-width: 1160px;
+  margin: 0 auto;
+  grid-template-areas:
+    'copy     stage'
+    'offer    stage'
+    'includes stage'
+    'action   stage';
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+/* ── Copy ── */
+.hero__copy {
+  grid-area: copy;
+}
+
+.hero__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 1.35rem;
+  color: var(--wine);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  &::before {
+    width: 2.25rem;
+    height: 1px;
+    flex: none;
+    background: linear-gradient(90deg, #b8893a, rgba(184, 137, 58, 0.2));
+    content: '';
+  }
+}
+
+.hero h1 {
+  margin: 0 0 1.2rem;
+  color: #221c18;
+  font-size: clamp(2.6rem, 1.5rem + 2.55vw, 3.9rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+
+  em {
+    color: var(--wine);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+.hero__lede {
+  max-width: 33em;
+  margin: 0 0 1.3rem;
+  color: #4a433b;
+  font-size: 1.09rem;
+  line-height: 1.65;
+}
+
+.hero__byline {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  img {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: 2px solid #fffaf2;
+    border-radius: 50%;
+    box-shadow: 0 6px 16px -6px rgba(49, 6, 7, 0.45);
+  }
+
+  p {
+    margin: 0;
+    color: #6b6258;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  span {
+    display: block;
+    color: #7d7166;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ── Offer card (one card behind the offer + action areas) ── */
+.hero__card {
+  z-index: 0;
+  grid-column: 1;
+  grid-row: 2 / 5;
+  margin-top: 1.75rem;
+  border: 1px solid rgba(184, 137, 58, 0.32);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.96) 0%, rgba(255, 251, 243, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 34px 64px -36px rgba(49, 6, 7, 0.42),
+    0 14px 30px -18px rgba(36, 31, 27, 0.18);
+  backdrop-filter: blur(6px);
+  align-self: stretch;
+}
+
+.hero__offer {
+  position: relative;
+  z-index: 1;
+  grid-area: offer;
+  margin-top: 1.75rem;
+  padding: 1.5rem 1.85rem 0;
+}
+
+.hero__edition {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.85rem;
+  color: #8a6a35;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  &::after {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, rgba(184, 137, 58, 0.4), rgba(184, 137, 58, 0));
+    content: '';
+  }
+}
+
+.hero__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  margin: 0;
+}
+
+.hero__price-amount {
+  color: #221c18;
+  font-family: var(--font-display);
+  font-size: 3.15rem;
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.hero__price-note {
+  color: #7d7166;
+  font-size: 0.875rem;
+}
+
+.hero__includes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-area: includes;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 1.2rem 1.85rem 0;
+  color: #3f3932;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+
+  li::before {
+    position: absolute;
+    top: 0.15em;
+    left: 0;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.3 4.7-5' fill='none' stroke='%234a0809' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat,
+      #f5e7d9;
+    content: '';
+  }
+
+  strong {
+    color: var(--wine);
+    font-weight: 700;
+  }
+}
+
+.hero__action {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  grid-area: action;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding: 1.4rem 1.85rem 1.5rem;
+  align-self: start;
+}
+
+.hero__cta {
+  width: 100%;
+  min-height: 58px;
+  justify-content: center;
+  padding: 0 1.6rem;
+  font-size: 1.0625rem;
+}
+
+.hero__cta-arrow {
+  transition: transform 0.3s var(--hero-ease);
+}
+
+.hero__cta:hover .hero__cta-arrow {
+  transform: translateX(3px);
+}
+
+.hero__assure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: #6b6258;
+  font-size: 0.8125rem;
+}
+
+/* ── Stage: sunrise halo, gold ring, the book, seal and tag ── */
+.hero__stage {
+  position: relative;
+  display: grid;
+  grid-area: stage;
+  min-height: calc(var(--book-w) * 1.5625 + 10.5rem);
+  place-items: center;
+  align-self: center;
+}
+
+.hero__halo {
+  position: absolute;
+  width: calc(var(--book-w) * 1.72);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 24%, #f8dcab 0%, #e3a364 17%, #a8452e 42%, #6b1615 68%, #3d0607 100%);
+  box-shadow:
+    0 40px 80px -30px rgba(74, 8, 9, 0.55),
+    inset 0 -30px 60px rgba(49, 6, 7, 0.35);
+  transform: translateY(-2%);
+}
+
+.hero__ring {
+  position: absolute;
+  width: calc(var(--book-w) * 1.98);
+  aspect-ratio: 1;
+  border: 1px solid rgba(184, 137, 58, 0.45);
+  border-radius: 50%;
+  transform: translateY(-2%);
+
+  &::after {
+    position: absolute;
+    top: 8%;
+    right: 14%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c9a052;
+    content: '';
+  }
+}
+
+/* The 3D book: front cover + spine + page block + top edge + back, lit by a soft sheen. */
+.book3d {
+  --ry: 0deg;
+  --rx: 0deg;
+  --glare: 30%;
+  position: relative;
+  z-index: 1;
+  width: var(--book-w);
+  aspect-ratio: 800 / 1250;
+  perspective: 1100px;
+}
+
+.book3d__float {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.book3d__body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: rotateY(calc(27deg + var(--ry))) rotateX(calc(3deg + var(--rx)));
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--hero-ease);
+}
+
+.book3d__front,
+.book3d__back,
+.book3d__light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px 5px 5px 2px;
+}
+
+.book3d__front {
+  display: block;
+  object-fit: cover;
+  transform: translateZ(calc(var(--book-depth) / 2));
+  backface-visibility: hidden;
+}
+
+/* Hinge crease + moving sheen on the front cover. */
+.book3d__light {
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 2.5%, rgba(255, 255, 255, 0.28) 3.5%, rgba(255, 255, 255, 0) 7%),
+    linear-gradient(110deg, rgba(255, 255, 255, 0) calc(var(--glare) - 22%), rgba(255, 255, 255, 0.16) var(--glare), rgba(255, 255, 255, 0) calc(var(--glare) + 22%));
+  transform: translateZ(calc(var(--book-depth) / 2 + 0.5px));
+  transition: background-position 0.7s var(--hero-ease);
+}
+
+.book3d__back {
+  background: linear-gradient(90deg, #3a0607, #5a0d0e);
+  transform: translateZ(calc(var(--book-depth) / -2)) rotateY(180deg);
+}
+
+.book3d__spine {
+  position: absolute;
+  top: 0;
+  left: calc(var(--book-depth) / -2);
+  width: var(--book-depth);
+  height: 100%;
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, rgba(30, 6, 4, 0.55), rgba(30, 6, 4, 0.22) 35%, rgba(255, 255, 255, 0.1) 65%, rgba(30, 6, 4, 0.4)),
+    url('/images/book-spine.webp') center / 100% 100% no-repeat,
+    #e9dfcf;
+  transform: rotateY(-90deg);
+}
+
+.book3d__pages {
+  position: absolute;
+  top: 1.2%;
+  right: calc(var(--book-depth) / -2);
+  width: var(--book-depth);
+  height: 97.6%;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.12)),
+    repeating-linear-gradient(90deg, #fbf6ec 0 1px, #e7dccb 1px 2px);
+  transform: rotateY(90deg);
+}
+
+.book3d__top {
+  position: absolute;
+  top: calc(var(--book-depth) / -2);
+  left: 0;
+  width: 98.5%;
+  height: var(--book-depth);
+  background: repeating-linear-gradient(0deg, #fbf6ec 0 1px, #e5d9c6 1px 2px);
+  transform: rotateX(90deg);
+}
+
+.book3d__shadow {
+  position: absolute;
+  z-index: -1;
+  bottom: -7%;
+  left: 2%;
+  width: 104%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(36, 8, 6, 0.55), rgba(36, 8, 6, 0));
+  filter: blur(6px);
+}
+
+/* Circular seal — static; a slow half-turn only on hover. */
+.hero__seal {
+  position: absolute;
+  z-index: 2;
+  top: calc(50% - var(--book-w) * 0.86);
+  right: calc(50% - var(--book-w) * 0.98);
+  width: clamp(92px, 8.5vw, 116px);
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(49, 6, 7, 0.2));
+  transition: transform 1.2s var(--hero-ease);
+}
+
+.hero__stage:hover .hero__seal {
+  transform: rotate(-24deg);
+}
+
+.hero__seal-disc {
+  fill: #fffaf1;
+}
+
+.hero__seal-line {
+  fill: none;
+  stroke: rgba(184, 137, 58, 0.55);
+  stroke-width: 0.8;
+}
+
+.hero__seal-text {
+  fill: var(--wine);
+  font-family: var(--font-body);
+  font-size: 9.6px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hero__seal-ribbon {
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transform: translate(0, -4px);
+}
+
+/* Paper tag pinned at the book's lower left. */
+.hero__tag {
+  position: absolute;
+  z-index: 2;
+  bottom: 0.25rem;
+  left: 50%;
+  margin: 0;
+  padding: 0.6rem 1.1rem 0.6rem 2.2rem;
+  border: 1px solid rgba(184, 137, 58, 0.4);
+  border-radius: 999px;
+  white-space: nowrap;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 2.5h7l3 3v8H3z M10 2.5v3h3 M5.5 8h5 M5.5 10.5h5' fill='none' stroke='%234a0809' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 0.8rem center / 0.95rem no-repeat,
+    #fffaf1;
+  box-shadow: 0 16px 30px -16px rgba(49, 6, 7, 0.4);
+  color: #3f3932;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  transform: translateX(-50%);
+
+  strong {
+    color: var(--wine);
+  }
+}
+
+/* ── Gold button: soft gradient, sheen on hover, settle on press ── */
+.fr-button--gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #edc35a 0%, #e0aa34 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 22px -10px rgba(150, 95, 10, 0.55);
+  color: #241a10;
+
+  &::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 45%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+    content: '';
+    pointer-events: none;
+    transform: skewX(-18deg);
+    transition: left 0.7s var(--hero-ease, ease);
+  }
+
+  &:hover {
+    background: linear-gradient(180deg, #f1cb6a 0%, #e4b13f 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      0 16px 28px -12px rgba(150, 95, 10, 0.6);
+  }
+
+  &:hover::after {
+    left: 120%;
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.985);
+    box-shadow:
+      inset 0 2px 4px rgba(120, 70, 0, 0.25),
+      0 6px 14px -8px rgba(150, 95, 10, 0.5);
+  }
+}
+
+/* ── Motion ── */
+.hero-in {
+  animation: hero-in 0.9s var(--hero-ease) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Phones (most ad traffic): text is visible from the first frame and only
+   settles into place, so the headline paints immediately. */
+@media (max-width: 860px) {
+  .hero-in {
+    animation-name: hero-settle;
+    animation-duration: 0.7s;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: translateY(10px);
+  }
+}
+
+.hero__halo,
+.hero__ring {
+  animation: hero-halo 1.4s var(--hero-ease) 0.1s both;
+}
+
+@keyframes hero-halo {
+  from {
+    opacity: 0;
+    transform: translateY(-2%) scale(0.9);
+  }
+}
+
+.book3d {
+  animation: book-in 1.2s var(--hero-ease) 0.15s both;
+}
+
+@keyframes book-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) rotate(-2deg);
+  }
+}
+
+/* A slow, small float (transform only, composited). */
+.book3d__float {
+  animation: book-float 7s ease-in-out 1.4s infinite;
+}
+
+.book3d__shadow {
+  animation: book-shadow 7s ease-in-out 1.4s infinite;
+}
+
+@keyframes book-float {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes book-shadow {
+  50% {
+    opacity: 0.7;
+    transform: scaleX(0.92);
+  }
+}
+
+.hero__seal,
+/* One line: outranks the page-wide `text-wrap: pretty` paragraph rule. */
+.hero p.hero__tag {
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+
+.hero__tag {
+  animation: hero-pop 0.9s var(--hero-ease) 0.7s both;
+}
+
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero__halo,
+  .hero__ring,
+  .book3d,
+  .book3d__float,
+  .book3d__shadow,
+  .hero__seal,
+  .hero__tag {
+    animation: none !important;
+  }
+
+  .book3d__body,
+  .hero__seal,
+  .hero__cta-arrow,
+  .fr-button--gold::after {
+    transition: none !important;
+  }
+}
+
+/* ── Large tablets: smaller book, keep the two columns ── */
+@media (max-width: 1060px) {
+  .hero {
+    --book-w: clamp(200px, 24vw, 260px);
+  }
+
+}
+
+/* ── Tablets and phones: one card holding the book beside the price ── */
+@media (max-width: 860px) {
+  .hero {
+    --book-w: 104px;
+    padding: calc(74px + 1.5rem) 1.25rem 2.25rem;
+  }
+
+  .hero__inner {
+    grid-template-areas:
+      'copy     copy'
+      'stage    offer'
+      'includes includes'
+      'action   action';
+    grid-template-columns: 150px minmax(0, 1fr);
+    grid-template-rows: auto;
+    column-gap: 0.75rem;
+  }
+
+  .hero__kicker {
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.72rem;
+
+    &::before {
+      width: 1.5rem;
+    }
+  }
+
+  .hero h1 {
+    margin-bottom: 0.9rem;
+    font-size: clamp(2rem, 1.05rem + 4.3vw, 2.9rem);
+    line-height: 1.05;
+  }
+
+  .hero__lede {
+    margin-bottom: 0.85rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .hero__byline {
+    gap: 0.6rem;
+
+    img {
+      width: 34px;
+      height: 34px;
+    }
+
+    p {
+      display: block;
+      font-size: 0.875rem;
+    }
+
+    span {
+      display: inline;
+      font-size: 0.875rem;
+
+      &::before {
+        content: ', ';
+      }
+    }
+  }
+
+  .hero__card {
+    grid-column: 1 / -1;
+    grid-row: 2 / 5;
+    margin-top: 1.1rem;
+    border-radius: 16px;
+  }
+
+  .hero__stage {
+    min-height: 0;
+    margin-top: 1.1rem;
+    padding: 1.1rem 0 0.9rem 0.5rem;
+    align-self: stretch;
+  }
+
+  .hero__halo {
+    width: 138px;
+    transform: translate(10%, -4%);
+  }
+
+  .hero__ring,
+  .hero__seal,
+  .hero__tag {
+    display: none;
+  }
+
+  .book3d__float {
+    animation: none;
+  }
+
+  .book3d__shadow {
+    animation: none;
+  }
+
+  .hero__offer {
+    margin-top: 1.1rem;
+    padding: 1rem 1rem 0 0;
+    align-self: center;
+  }
+
+  .hero__edition {
+    margin-bottom: 0.5rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .hero__price {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .hero__price-note {
+    font-size: 0.8125rem;
+  }
+
+  .hero__price-amount {
+    font-size: 2.15rem;
+  }
+
+  .hero__includes {
+    gap: 0.45rem;
+    margin: 0 1rem;
+    padding: 0.95rem 0 0;
+    border-top: 1px solid rgba(184, 137, 58, 0.22);
+    font-size: 0.9rem;
+    line-height: 1.4;
+
+    li {
+      padding-left: 1.4rem;
+    }
+
+    li::before {
+      width: 0.95rem;
+      height: 0.95rem;
+    }
+  }
+
+  .hero__action {
+    gap: 0.6rem;
+    padding: 1rem 1rem 1.05rem;
+  }
+
+  .hero__cta {
+    width: 100%;
+    flex: none;
+    justify-content: center;
+  }
+
+  .hero__assure {
+    justify-content: center;
+  }
+}
+
+/* Tablets: the button at a comfortable width. */
+@media (min-width: 481px) and (max-width: 860px) {
+  .hero__inner {
+    grid-template-areas:
+      'copy  copy'
+      'stage offer'
+      'stage includes'
+      'action action';
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .hero__offer {
+    align-self: end;
+    padding-top: 1.75rem;
+  }
+
+  .hero__includes {
+    align-self: start;
+    margin: 0 1.5rem 0 0;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero__stage {
+    grid-row: 2 / 4;
+  }
+
+  .hero {
+    --book-w: 120px;
+  }
+
+  .hero__halo {
+    width: 150px;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-top: calc(64px + 1.25rem);
+  }
+}
+
+@media (max-width: 360px) {
+  .hero__cta {
+    gap: 0.45rem;
+    padding: 0 0.9rem;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .hero__cta-arrow {
+    display: none;
+  }
+
+  .hero {
+    --book-w: 88px;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .hero__inner {
+    grid-template-columns: 124px minmax(0, 1fr);
+  }
+
+  .hero__halo {
+    width: 108px;
+  }
+
+  .hero__kicker {
+    letter-spacing: 0.1em;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .hero__includes {
+    font-size: 0.84rem;
+  }
+
+  .hero__price-amount {
+    font-size: 1.9rem;
+  }
+}
+
+/* ── Section heading scale (Batch 2 type system) ──
+   One consistent, calmer size for every section heading; replaces the 4.6–5rem headings. */
+.fr-audience h2,
+.fr-author__heading h2,
+.fr-chapters__head h2,
+.fr-audio__copy h2,
+.fr-learn h2,
+.fr-offer h2,
+.fr-faq h2 {
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.25rem);
+  line-height: 1.08;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   Batch 3: page body sections
+   ═══════════════════════════════════════════════════════════════════ */
+
+.fr-audience__also {
+  max-width: 40rem;
+  margin: 2.5rem auto 0;
+  color: #6f685f;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* ── What you'll learn: an editorial index, intro pinned on the left ── */
+.fr-learn {
+  padding: 7rem max(1.5rem, calc((100vw - 1120px) / 2));
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.fr-learn__intro {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  margin-bottom: 3rem;
+
+  .fr-kicker {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  h2 {
+    margin: 0;
+  }
+
+  p:last-child {
+    max-width: 26rem;
+    margin: 0;
+    color: var(--copy);
+    line-height: 1.7;
+  }
+}
+
+.fr-learn__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: clamp(1.75rem, 3.5vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding: 1.6rem 0 1.75rem 3.1rem;
+    border-top: 1px solid var(--line);
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    &:hover {
+      transform: translateX(3px);
+    }
+
+    &:hover .fr-learn__num {
+      color: var(--wine);
+    }
+  }
+
+  h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.28rem;
+    line-height: 1.22;
+  }
+
+  p {
+    margin: 0;
+    color: #645d54;
+    font-size: 0.97rem;
+    line-height: 1.62;
+  }
+}
+
+.fr-learn__num {
+  position: absolute;
+  top: 1.62rem;
+  left: 0;
+  color: #b08a45;
+  font: 500 1.05rem/1.2 var(--font-display);
+  font-variant-numeric: lining-nums;
+  transition: color 0.25s ease;
+}
+
+.fr-chapters__extra {
+  margin: 1.1rem 0 0;
+  padding: 0 0.85rem;
+  color: #7d7469;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* ── Author facts ── */
+.fr-author__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.45rem 0.85rem;
+    border: 1px solid rgba(74, 8, 9, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--wine);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+}
+
+/* ── The offer ── */
+.fr-offer {
+  padding: 7rem max(1.5rem, calc((100vw - 1040px) / 2));
+  background:
+    radial-gradient(60% 70% at 15% 30%, rgba(229, 181, 58, 0.12), rgba(229, 181, 58, 0) 70%),
+    var(--cream);
+  scroll-margin-top: 6rem;
+}
+
+.fr-offer__head {
+  margin-bottom: 2.75rem;
+  text-align: center;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.fr-offer__card {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.72fr) 1.5fr;
+  overflow: hidden;
+  border: 1px solid rgba(200, 169, 106, 0.5);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 34px 80px rgba(49, 6, 7, 0.12), 0 4px 14px rgba(49, 6, 7, 0.05);
+}
+
+.fr-offer__product {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  background:
+    radial-gradient(80% 55% at 50% 30%, rgba(229, 163, 100, 0.35), rgba(229, 163, 100, 0) 70%),
+    linear-gradient(170deg, #5a0f10 0%, var(--wine-dark) 100%);
+  color: #fff;
+  text-align: center;
+
+  img {
+    width: min(220px, 70%);
+    height: auto;
+    border-radius: 3px 6px 6px 3px;
+    box-shadow: -6px 0 0 -2px rgba(0, 0, 0, 0.25), 0 24px 40px rgba(0, 0, 0, 0.4);
+    transform: rotate(-2deg);
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  &:hover img {
+    transform: rotate(0deg) translateY(-4px);
+  }
+}
+
+.fr-offer__price {
+  margin: 1.75rem 0 0.25rem;
+  font: 500 clamp(2.4rem, 1.8rem + 1.6vw, 3.1rem)/1 var(--font-display);
+  font-variant-numeric: lining-nums;
+}
+
+.fr-offer__terms {
+  margin: 0;
+  color: #e8d4a6;
+  font-size: 0.85rem;
+}
+
+.fr-offer__details {
+  padding: clamp(2rem, 4vw, 3rem);
+}
+
+.fr-offer__items {
+  display: grid;
+  gap: 1.35rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  h3 {
+    margin: 0.15rem 0 0.25rem;
+    font: 700 1.04rem/1.35 var(--font-body);
+
+    b {
+      color: var(--wine);
+    }
+  }
+
+  p {
+    margin: 0;
+    color: #645d54;
+    font-size: 0.96rem;
+    line-height: 1.58;
+  }
+}
+
+.fr-offer__icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f6efe0;
+
+  svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: var(--wine);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.fr-offer__cta {
+  width: 100%;
+  min-height: 58px;
+  font-size: 1.08rem;
+
+  svg {
+    transition: transform 0.25s ease;
+  }
+
+  &:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.fr-offer__disclaimer {
+  margin: 1rem 0 0;
+  color: #8a8174;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .fr-learn__intro {
+    grid-template-columns: 1fr;
+    margin-bottom: 2rem;
+  }
+
+  .fr-learn__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .fr-learn {
+    padding: 4.5rem 1rem;
+  }
+
+  .fr-learn__list {
+    grid-template-columns: 1fr;
+
+    li {
+      padding: 1.3rem 0 1.4rem 2.6rem;
+    }
+  }
+
+  .fr-learn__num {
+    top: 1.32rem;
+  }
+
+  .fr-offer {
+    padding: 4.5rem 1rem;
+  }
+
+  .fr-offer__head {
+    margin-bottom: 2rem;
+  }
+
+  .fr-offer__card {
+    grid-template-columns: 1fr;
+    border-radius: 16px;
+  }
+
+  /* Phone: cover beside the price, not stacked. */
+  .fr-offer__product {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    column-gap: 1.25rem;
+    align-items: center;
+    justify-items: start;
+    padding: 1.5rem 1.25rem;
+    text-align: left;
+
+    img {
+      grid-row: span 2;
+      width: 104px;
+    }
+  }
+
+  .fr-offer__price {
+    margin: 0 0 0.25rem;
+    align-self: end;
+  }
+
+  .fr-offer__terms {
+    align-self: start;
+  }
+
+  .fr-offer__details {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+
+  .fr-founding {
+    gap: 1.5rem;
+    padding: 3.5rem 1rem;
+  }
+}
+
+/* ── Floating offer: only where it fits in the side margin ──
+   The page content is up to 1120px wide; the 352px card sits beside it only on
+   very wide screens. Elsewhere the header button (desktop) or the sticky bar
+   (phones) keeps the purchase one tap away, so nothing covers the content. */
+@media (min-width: 761px) and (max-width: 1879px) {
+  .fr-float,
+  .fr-float-pill {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-offer__product img {
+    transition: none;
   }
 }

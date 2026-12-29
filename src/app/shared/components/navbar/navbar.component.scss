@@ -9,7 +9,7 @@ nav {
   --nav-muted: #5c544b;
   --nav-accent: #4a0809;
   --nav-wine: #310607;
-  --nav-gold: #efbe24;
+  --nav-gold: #e5b53a;
 }
 
 .nav-inner {
@@ -123,6 +123,80 @@ nav {
 
 .nav-links .nav-cta:active {
   transform: translateY(0);
+}
+
+/* ── Book sales page header: brand + two in-page links + one purchase button ── */
+.nav-book {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.nav-book__link {
+  position: relative;
+  color: var(--nav-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.4rem;
+    left: 0;
+    height: 1px;
+    background: var(--nav-accent);
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover,
+  &.active {
+    color: var(--nav-accent);
+  }
+
+  &:hover::after,
+  &.active::after {
+    transform: scaleX(1);
+  }
+}
+
+.nav-book__cta {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--nav-gold);
+  color: var(--nav-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: #edc458;
+  }
+}
+
+.nav-book__price {
+  font-weight: 600;
+}
+
+/* On phones the hero's button sits on the first screen and a sticky buy bar takes over after it,
+   so the header stays brand-only to avoid stacking three purchase buttons. */
+@media (max-width: 760px) {
+  .nav-book {
+    display: none;
+  }
 }
 
 .hamburger {

@@ -18,6 +18,22 @@
       </div>
     </a>
 
+    @if (isBookPage()) {
+      <!-- Book sales page: no off-page links, one clear purchase action. -->
+      <div class="nav-book">
+        @for (link of bookLinks; track link.label) {
+          <a
+            class="nav-book__link"
+            [routerLink]="link.route"
+            [fragment]="link.fragment"
+            [class.active]="isLinkActive(link)"
+          >{{ link.label }}</a>
+        }
+        <button class="nav-book__cta" type="button" (click)="buyBook()">
+          Get the book <span class="nav-book__price">— {{ bookPrice }}</span>
+        </button>
+      </div>
+    } @else {
     <div id="site-navigation" class="nav-links" [class.open]="menuOpen()">
       @for (link of links; track link.label) {
         <a
@@ -29,7 +45,9 @@
         >{{ link.label }}</a>
       }
     </div>
+    }
 
+    @if (!isBookPage()) {
     <button
       class="hamburger"
       type="button"
@@ -42,5 +60,6 @@
       <span [class.open]="menuOpen()"></span>
       <span [class.open]="menuOpen()"></span>
     </button>
+    }
   </div>
 </nav>
