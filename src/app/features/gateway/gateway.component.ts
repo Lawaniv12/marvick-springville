@@ -209,7 +209,7 @@ export class GatewayComponent {
     },
     {
       question: 'What exactly do I get?',
-      answer: 'The complete ebook: a 70-page PDF with a preface, an introduction and five chapters, which you can read on any phone, tablet or computer. You also get the Clinic Referral Directory as an Excel spreadsheet. It is a one-time payment, with no subscription.',
+      answer: 'The complete ebook: a 70-page PDF with a preface, an introduction and five chapters, which you can read on any phone, tablet or computer. You also get the Clinic Referral Directory, a mobile-friendly PDF. It is a one-time payment, with no subscription.',
     },
     {
       question: 'Is my purchase private?',
@@ -229,7 +229,7 @@ export class GatewayComponent {
     },
     {
       question: 'What is the Clinic Referral Directory?',
-      answer: 'A spreadsheet of clinics you can contact for HIV testing, treatment and support, included free with every copy. It is emailed with the book, and opens in Excel, Google Sheets or any spreadsheet app on your phone or computer.',
+      answer: 'A mobile-friendly PDF listing 829 clinics across 33 states and the FCT that you can contact for HIV testing, treatment and support, included free with every copy. It is emailed with the book and opens on any phone or computer: tap your state to jump to it, and tap a number to call.',
     },
     {
       question: 'What if my email doesn’t arrive?',

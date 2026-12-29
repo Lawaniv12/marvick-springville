@@ -9,7 +9,7 @@ import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supa
 //   RESEND_API_KEY        required  for the delivery email
 //   NEWSLETTER_FROM_NAME / NEWSLETTER_FROM_EMAIL  sender (shared with send-newsletter)
 //   BOOK_FILE_PATH        optional  default beyond-the-diagnosis.pdf (in the "books" bucket)
-//   GUIDE_FILE_PATH       optional  default Referrel_directory.xlsx (clinic referral guide, same bucket)
+//   GUIDE_FILE_PATH       optional  default Clinic-Referral-Directory.pdf (clinic referral directory, same bucket)
 //   SITE_URL              optional  default https://www.marvicspringville.com
 
 // Pricing: keep in sync with src/app/core/config/book-pricing.ts
@@ -22,7 +22,7 @@ const PRICE_GRACE_MS = 60 * 60 * 1000;
 export const BOOK_REFERENCE_PREFIX = 'BOOK-BTD';
 const BOOK_BUCKET = 'books';
 const BOOK_TITLE = 'Beyond The Diagnosis';
-const GUIDE_DOWNLOAD_NAME = 'Clinic-Referral-Directory.xlsx';
+const GUIDE_DOWNLOAD_NAME = 'Clinic-Referral-Directory.pdf';
 const LINK_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 const REFERENCE_PATTERN = /^[A-Za-z0-9._=-]{6,100}$/;
 
@@ -81,8 +81,8 @@ function buildEmailHtml(params: { name: string; downloadUrl: string; guideUrl: s
         </td></tr>
         <tr><td style="padding:32px;">
           <p style="margin:0 0 16px;font-size:16px;line-height:1.72;color:#3c3630;">${greeting}</p>
-          <p style="margin:0 0 16px;font-size:16px;line-height:1.72;color:#3c3630;">Thank you for your purchase. <strong>Your book is attached to this email as a PDF${params.guideUrl ? ', together with your free Clinic Referral Directory (Excel)' : ''}.</strong> Open the attachment to start reading, and save it to your phone or computer so it is always with you.</p>
-          ${params.guideUrl ? `<p style="margin:0 0 16px;font-size:16px;line-height:1.72;color:#3c3630;">The <strong>Clinic Referral Directory</strong> is a list of clinics you can contact for care and support. Open it with Excel, Google Sheets or any spreadsheet app.</p>` : ''}
+          <p style="margin:0 0 16px;font-size:16px;line-height:1.72;color:#3c3630;">Thank you for your purchase. <strong>Your book is attached to this email as a PDF${params.guideUrl ? ', together with your free Clinic Referral Directory (mobile-friendly PDF)' : ''}.</strong> Open the attachment to start reading, and save it to your phone or computer so it is always with you.</p>
+          ${params.guideUrl ? `<p style="margin:0 0 16px;font-size:16px;line-height:1.72;color:#3c3630;">The <strong>Clinic Referral Directory</strong> lists 829 clinics across 33 states and the FCT that you can contact for HIV testing, treatment and support. It opens on any phone: tap your state to jump to it, and tap a number to call.</p>` : ''}
           <p style="margin:0 0 8px;font-size:15px;line-height:1.7;color:#3c3630;">Can't open the attachments? Use these download buttons instead:</p>
           <p style="margin:16px 0 24px;">
             <a href="${escapeHtml(params.downloadUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:14px 24px;border-radius:999px;background:#4a0809;color:#ffffff;font-weight:700;text-decoration:none;">Download your book (PDF)</a>
@@ -142,7 +142,7 @@ function config() {
     fromEmail: Deno.env.get('NEWSLETTER_FROM_EMAIL') ?? 'onboarding@resend.dev',
     siteUrl: (Deno.env.get('SITE_URL') ?? 'https://www.marvicspringville.com').replace(/\/$/, ''),
     filePath: Deno.env.get('BOOK_FILE_PATH') ?? 'beyond-the-diagnosis.pdf',
-    guidePath: Deno.env.get('GUIDE_FILE_PATH') ?? 'Referrel_directory.xlsx',
+    guidePath: Deno.env.get('GUIDE_FILE_PATH') ?? 'Clinic-Referral-Directory.pdf',
   };
 }
 

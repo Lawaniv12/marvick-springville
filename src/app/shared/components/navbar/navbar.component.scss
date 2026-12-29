@@ -51,10 +51,24 @@ nav {
   transform: scale(1.04);
 }
 
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
 .logo-name {
   color: var(--nav-ink);
   font: 400 1.08rem/1.2 var(--font-display, Georgia, serif);
   letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.logo-byline {
+  color: var(--nav-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
