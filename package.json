@@ -27,6 +27,7 @@
     "@angular-devkit/build-angular": "^18.2.21",
     "@angular/cli": "^18.2.21",
     "@angular/compiler-cli": "^18.2.0",
+    "@electric-sql/pglite": "^0.6.4",
     "@types/jasmine": "~5.1.0",
     "autoprefixer": "^10.4.27",
     "daisyui": "^5.5.19",
