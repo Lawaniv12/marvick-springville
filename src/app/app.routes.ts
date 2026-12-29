@@ -1,5 +1,7 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 import { GatewayComponent } from './features/gateway/gateway.component';
+import { sampleChapterVisible } from './core/config/book-content';
 
 const healthHub = () => import('./features/health-hub/health-hub.component').then(m => m.HealthHubComponent);
 
@@ -23,7 +25,29 @@ export const routes: Routes = [
   { path: 'about/editorial-standards', redirectTo: 'about', pathMatch: 'full' },
   { path: 'about', loadComponent: healthHub, data: { hub: 'about' }, title: 'About | MarvicSpringville' },
   { path: 'contact', loadComponent: healthHub, data: { hub: 'contact' }, title: 'Contact | MarvicSpringville' },
-  { path: 'privacy', loadComponent: healthHub, data: { hub: 'privacy' }, title: 'Privacy | MarvicSpringville' },
+  {
+    path: 'privacy',
+    loadComponent: () => import('./features/privacy/privacy.component').then(m => m.PrivacyComponent),
+    title: 'Privacy | MarvicSpringville',
+  },
+  // Tab titles stay neutral on purpose: they show in browser history and shared links.
+  {
+    path: 'redeem',
+    loadComponent: () => import('./features/give-one/redeem.component').then(m => m.RedeemComponent),
+    title: 'Redeem a code | MarvicSpringville',
+  },
+  {
+    path: 'sponsor',
+    loadComponent: () => import('./features/give-one/sponsor.component').then(m => m.SponsorComponent),
+    title: 'Sponsor copies | MarvicSpringville',
+  },
+  {
+    path: 'sample',
+    // Hidden in production until Dr. Maryann approves the text (SAMPLE_CHAPTER_PUBLISHED).
+    canMatch: [() => sampleChapterVisible() || inject(Router).createUrlTree(['/'])],
+    loadComponent: () => import('./features/sample/sample-chapter.component').then(m => m.SampleChapterComponent),
+    title: 'Free sample chapter | MarvicSpringville',
+  },
   { path: 'medical-disclaimer', loadComponent: healthHub, data: { hub: 'disclaimer' }, title: 'Medical Disclaimer | MarvicSpringville' },
   {
     path: 'account',
