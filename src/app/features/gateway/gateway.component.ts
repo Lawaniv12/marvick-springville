@@ -1,16 +1,13 @@
-import { afterNextRender, Component, computed, DestroyRef, ElementRef, HostListener, inject, NgZone, signal } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, ElementRef, HostListener, inject, NgZone, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { NewsletterService } from '../../core/services/newsletter.service';
 import { PaystackService } from '../../core/services/paystack.service';
 import { BookCheckoutService } from '../../core/services/book-checkout.service';
+import { BookApiService } from '../../core/services/book-api.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { SUPABASE_CONFIG } from '../../core/config/supabase.config';
-import {
-  BOOK_LAUNCH_AT,
-  BOOK_PRICE_KOBO,
-  bookPriceKoboAt,
-  formatNaira,
-} from '../../core/config/book-pricing';
+import { BOOK_PRICE_KOBO, formatNaira, GIVE_ONE_MESSAGE } from '../../core/config/book-pricing';
+import { sampleChapterVisible } from '../../core/config/book-content';
 import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
 
 const AFFILIATE_STORAGE_KEY = 'ms_affiliate';
@@ -18,13 +15,6 @@ const AFFILIATE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // a referral counts for 30 d
 const AFFILIATE_CODE_PATTERN = /^[a-z0-9-]{2,40}$/;
 const CHECKOUT_UNAVAILABLE_MESSAGE =
   'Secure checkout could not load right now. Please check your connection or disable script blockers and try again.';
-
-interface Affiliate {
-  code: string;
-  name: string;
-  subaccount_code: string;
-  commission_percent: number;
-}
 
 interface ChapterPreview {
   number: string;
@@ -48,12 +38,13 @@ interface BookFaq {
 @Component({
   selector: 'app-gateway',
   standalone: true,
-  imports: [FormsModule, RevealOnScrollDirective],
+  imports: [FormsModule, RouterLink, RevealOnScrollDirective],
   templateUrl: './gateway.component.html',
   styleUrl: './gateway.component.scss',
 })
 export class GatewayComponent {
   private readonly paystack = inject(PaystackService);
+  private readonly api = inject(BookApiService);
   private readonly newsletter = inject(NewsletterService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly zone = inject(NgZone);
@@ -80,33 +71,19 @@ export class GatewayComponent {
   readonly showAuthorVideo = true;
   /** The YouTube player is only loaded once the visitor presses play (it weighs ~1 MB). */
   readonly videoPlaying = signal(false);
-  /** True while Paystack's script is still loading after "Pay" was pressed. */
+  /** True while the order is being created and Paystack's checkout is opening after "Pay" was pressed. */
   readonly startingPayment = signal(false);
+  /** True when the confirmed order funded a donated copy (all ₦5,000 orders). */
+  readonly deliveryGiveOne = signal(false);
+  /** Real ledger totals; null (hidden) until 25 copies have been redeemed. */
+  readonly giveOneStats = signal<{ funded: number; redeemed: number } | null>(null);
+  /** Affiliate code from a ?ref= link, remembered for 30 days. The server works out the split. */
+  readonly affiliateCode = signal<string | null>(null);
 
-  /** Ticks every second for the launch countdown and the automatic price change. */
-  readonly now = signal(Date.now());
-  readonly isPrelaunch = computed(() => this.now() < BOOK_LAUNCH_AT);
-  readonly priceKobo = computed(() => bookPriceKoboAt(this.now()));
-  readonly regularPrice = formatNaira(BOOK_PRICE_KOBO);
-  readonly countdown = computed(() => {
-    const ms = Math.max(0, BOOK_LAUNCH_AT - this.now());
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return {
-      days: pad(Math.floor(ms / 86_400_000)),
-      hours: pad(Math.floor(ms / 3_600_000) % 24),
-      minutes: pad(Math.floor(ms / 60_000) % 60),
-      seconds: pad(Math.floor(ms / 1000) % 60),
-    };
-  });
-  readonly affiliate = signal<Affiliate | null>(null);
-
-  get bookPrice(): string {
-    return formatNaira(this.priceKobo());
-  }
-
-  get savings(): string {
-    return formatNaira(BOOK_PRICE_KOBO - this.priceKobo());
-  }
+  readonly bookPrice = formatNaira(BOOK_PRICE_KOBO);
+  readonly giveOneMessage = GIVE_ONE_MESSAGE;
+  /** The free Chapter Four page stays hidden in production until Dr. Maryann approves its text. */
+  readonly showSampleLink = sampleChapterVisible();
 
   get buyerFirstName(): string {
     return this.buyerName.trim().split(/\s+/)[0] ?? '';
@@ -216,6 +193,14 @@ export class GatewayComponent {
       answer: 'Yes. You pay on Paystack’s secure checkout, so your card or bank details are never entered on this website. The book arrives in your own inbox as a PDF, so you can read it privately on your own device.',
     },
     {
+      question: 'How does buy one, give one work?',
+      answer: 'Every ₦5,000 copy you buy funds one free copy for a patient. We record each funded copy, and clinics and support groups taking part receive single-use codes, one for each funded copy, to give to patients who would like the book. A patient enters the code at marvicspringville.com/redeem and receives the same ebook and Clinic Referral Directory by email. If a purchase is refunded before its copy has been given out, that copy is withdrawn.',
+    },
+    {
+      question: 'I can’t afford the book. Can I still get it?',
+      answer: 'You may be able to. Clinics and support groups taking part give out free codes, paid for by other readers and by sponsors. Ask your clinic or support group whether they have a code for this ebook. If they do, enter it at marvicspringville.com/redeem with your email address, and the ebook will be emailed to you. Codes depend on how many copies have been funded, so we can’t promise one will always be available.',
+    },
+    {
       question: 'Who is this book for?',
       answer: 'Anyone touched by HIV: people who have just been diagnosed, partners, parents and other family members, young people, health workers, teachers, employers, and faith and community leaders. You don’t need any medical background to understand it.',
     },
@@ -252,13 +237,16 @@ export class GatewayComponent {
       this.setUpBookTilt();
     });
     if (typeof window === 'undefined') return;
-    const timer = window.setInterval(() => this.now.set(Date.now()), 1000);
-    this.destroyRef.onDestroy(() => window.clearInterval(timer));
-    void this.loadAffiliate();
+    this.loadAffiliate();
+    // The public give-one total is fetched once the page has settled, so it never delays the hero.
+    afterNextRender(() => {
+      const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500));
+      idle(() => void this.api.publicStats().then(stats => this.giveOneStats.set(stats)));
+    });
   }
 
-  /** Remembers an affiliate link (?ref=code) for 30 days and looks up their payout account. */
-  private async loadAffiliate(): Promise<void> {
+  /** Remembers an affiliate link (?ref=code) for 30 days. The server checks it and works out the split. */
+  private loadAffiliate(): void {
     let code = '';
     try {
       const fromUrl = new URLSearchParams(window.location.search).get('ref')?.trim().toLowerCase() ?? '';
@@ -272,25 +260,7 @@ export class GatewayComponent {
         }
       }
     } catch {}
-    if (!code) return;
-
-    try {
-      const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/rpc/get_affiliate`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: SUPABASE_CONFIG.anonKey,
-          Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
-        },
-        body: JSON.stringify({ p_code: code }),
-      });
-      const rows = (await res.json().catch(() => [])) as Affiliate[];
-      if (res.ok && Array.isArray(rows) && rows[0]?.subaccount_code) {
-        this.affiliate.set({ ...rows[0], commission_percent: Number(rows[0].commission_percent) });
-      }
-    } catch {
-      // A failed lookup must never block a sale: the purchase simply goes ahead without a split.
-    }
+    if (code) this.affiliateCode.set(code);
   }
 
   /**
@@ -379,6 +349,7 @@ export class GatewayComponent {
     this.downloadUrl.set('');
     this.guideUrl.set('');
     this.deliveryEmailed.set(false);
+    this.deliveryGiveOne.set(false);
     this.deliveryError.set('');
     this.checkoutOpen.set(true);
     // Fetch Paystack's script while the buyer fills in the form, so "Pay" opens instantly.
@@ -393,22 +364,11 @@ export class GatewayComponent {
     this.delivering.set(true);
     this.deliveryError.set('');
     try {
-      const res = await fetch(`${SUPABASE_CONFIG.url}/functions/v1/deliver-book`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: SUPABASE_CONFIG.anonKey,
-          Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
-        },
-        body: JSON.stringify({ reference }),
-      });
-      const body = (await res.json().catch(() => ({}))) as { downloadUrl?: string; guideUrl?: string; emailed?: boolean; error?: string };
-      if (!res.ok || !body.downloadUrl) {
-        throw new Error(body.error || 'We could not prepare your download yet.');
-      }
-      this.downloadUrl.set(body.downloadUrl);
-      this.guideUrl.set(body.guideUrl ?? '');
-      this.deliveryEmailed.set(Boolean(body.emailed));
+      const result = await this.api.deliver(reference);
+      this.downloadUrl.set(result.downloadUrl);
+      this.guideUrl.set(result.guideUrl);
+      this.deliveryEmailed.set(result.emailed);
+      this.deliveryGiveOne.set(result.giveOne);
     } catch (err) {
       this.deliveryError.set(err instanceof Error ? err.message : 'We could not prepare your download yet.');
     } finally {
@@ -458,64 +418,32 @@ export class GatewayComponent {
     }
 
     this.checkoutError.set('');
-    // Paystack's script loads on demand; wait for it so a double tap can't open two checkouts.
+    // One tap at a time: the order is created on the server, then Paystack's checkout opens for it.
     this.startingPayment.set(true);
-    const ready = await this.paystack.load();
-    this.startingPayment.set(false);
-    if (!ready) {
-      this.checkoutError.set(CHECKOUT_UNAVAILABLE_MESSAGE);
-      return;
-    }
-
-    const ref = this.paystack.generateRef('BOOK-BTD');
-    const amount = this.priceKobo();
-    const affiliate = this.affiliate();
-    const commission = affiliate ? Math.round(amount * affiliate.commission_percent / 100) : 0;
-    const launched = this.paystack.pay({
-      email,
-      amount,
-      ...(affiliate
-        ? { subaccount: affiliate.subaccount_code, transactionCharge: amount - commission }
-        : {}),
-      name,
-      phone,
-      ref,
-      metadata: {
-        Book: 'Beyond The Diagnosis',
-        Format: 'Digital Ebook (PDF)',
-        Author: 'Dr. Maryann Lawani',
-        'Payment Type': 'Book Purchase',
-        ...(affiliate ? { Affiliate: affiliate.code } : {}),
-      },
-      onSuccess: (response) => {
-        try {
-          localStorage.setItem(
-            'ms_last_book_purchase',
-            JSON.stringify({
-              reference: response.reference,
-              name,
-              email,
-              phone,
-              amount,
-              paidAt: new Date().toISOString(),
-            }),
-          );
-        } catch {}
-        this.paymentReference.set(response.reference || ref);
-        this.paymentComplete.set(true);
-        this.checkoutOpen.set(true);
-        void this.deliverBook();
-      },
-      onCancel: () => {
-        this.checkoutError.set('Payment was cancelled. You can try again whenever you’re ready.');
-      },
-      onUnavailable: () => {
+    try {
+      const [ready, order] = await Promise.all([
+        this.paystack.load(),
+        this.api.createOrder({ name, email, phone, affiliate: this.affiliateCode() }),
+      ]);
+      if (!ready) {
         this.checkoutError.set(CHECKOUT_UNAVAILABLE_MESSAGE);
-      },
-    });
-
-    if (!launched && !this.checkoutError()) {
-      this.checkoutError.set('Unable to open payment window. Please try again.');
+        return;
+      }
+      // Nothing about the buyer is kept in this browser: the reference is all the success screen needs.
+      await this.paystack.resume(order.accessCode, {
+        onSuccess: reference => {
+          this.paymentReference.set(reference || order.reference);
+          this.paymentComplete.set(true);
+          this.checkoutOpen.set(true);
+          void this.deliverBook();
+        },
+        onCancel: () => this.checkoutError.set('Payment was cancelled. You can try again whenever you’re ready.'),
+        onUnavailable: () => this.checkoutError.set(CHECKOUT_UNAVAILABLE_MESSAGE),
+      });
+    } catch (err) {
+      this.checkoutError.set(err instanceof Error ? err.message : CHECKOUT_UNAVAILABLE_MESSAGE);
+    } finally {
+      this.startingPayment.set(false);
     }
   }
 }

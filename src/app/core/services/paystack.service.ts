@@ -1,8 +1,23 @@
 import { Injectable } from '@angular/core';
 
-declare const PaystackPop: {
+/** Paystack InlineJS v2 (used by the book checkout). */
+interface PaystackPopV2 {
+  resumeTransaction(
+    accessCode: string,
+    callbacks: {
+      onSuccess?: (transaction: { reference?: string }) => void;
+      onCancel?: () => void;
+      onError?: (error: unknown) => void;
+    },
+  ): void;
+}
+
+/** Paystack InlineJS v1 (only the older pipeline checkout uses it). */
+interface PaystackPopV1 {
   setup: (options: Record<string, unknown>) => { openIframe: () => void };
-} | undefined;
+}
+
+declare const PaystackPop: (PaystackPopV1 & (new () => PaystackPopV2)) | undefined;
 
 export interface PaystackConfig {
   email: string;
@@ -20,75 +35,113 @@ export interface PaystackConfig {
   onUnavailable?: () => void;
 }
 
-const PAYSTACK_SCRIPT_URL = 'https://js.paystack.co/v1/inline.js';
-const PAYSTACK_LOAD_TIMEOUT_MS = 20_000;
-
-function paystackReady(): boolean {
-  return typeof PaystackPop !== 'undefined' && !!PaystackPop?.setup;
+export interface ResumeCallbacks {
+  onSuccess: (reference: string) => void;
+  onCancel: () => void;
+  onUnavailable: () => void;
 }
+
+const PAYSTACK_V2_URL = 'https://js.paystack.co/v2/inline.js';
+const PAYSTACK_V1_URL = 'https://js.paystack.co/v1/inline.js';
+const PAYSTACK_LOAD_TIMEOUT_MS = 20_000;
 
 @Injectable({ providedIn: 'root' })
 export class PaystackService {
-  // Replace with your live Paystack PUBLIC key when deploying
+  /**
+   * Public key for the older v1 checkout only (pipeline). The book checkout needs no key in the browser:
+   * the server initialises the transaction (and decides the amount) and hands back an access code.
+   */
   private readonly PUBLIC_KEY = 'pk_live_3a9b0cab4490107de6b54719ddd59d480f5134fb';
 
-  private loading?: Promise<boolean>;
+  private readonly loading = new Map<string, Promise<boolean>>();
 
   /**
-   * Loads Paystack's checkout script on demand (it is no longer in index.html, so it doesn't slow down
-   * every page view). Safe to call many times. Resolves false if the script can't load, e.g. offline
-   * or blocked; a later call tries again.
+   * Loads Paystack's checkout script on demand, so it doesn't slow down every page view. Safe to call many
+   * times. Resolves false if the script can't load (offline or blocked); a later call tries again.
    */
-  load(): Promise<boolean> {
-    if (paystackReady()) return Promise.resolve(true);
+  load(url: string = PAYSTACK_V2_URL): Promise<boolean> {
+    const ready = () => (url === PAYSTACK_V2_URL ? this.v2Ready() : this.v1Ready());
+    if (ready()) return Promise.resolve(true);
     if (typeof document === 'undefined') return Promise.resolve(false);
-    if (this.loading) return this.loading;
+    const existing = this.loading.get(url);
+    if (existing) return existing;
 
-    this.loading = new Promise<boolean>(resolve => {
+    const promise = new Promise<boolean>(resolve => {
       const script = document.createElement('script');
-      script.src = PAYSTACK_SCRIPT_URL;
+      script.src = url;
       script.async = true;
       const finish = (ok: boolean) => {
         window.clearTimeout(timer);
         script.onload = script.onerror = null;
         if (!ok) {
           script.remove();
-          this.loading = undefined; // allow a retry
+          this.loading.delete(url); // allow a retry
         }
         resolve(ok);
       };
-      const timer = window.setTimeout(() => finish(paystackReady()), PAYSTACK_LOAD_TIMEOUT_MS);
-      script.onload = () => finish(paystackReady());
+      const timer = window.setTimeout(() => finish(ready()), PAYSTACK_LOAD_TIMEOUT_MS);
+      script.onload = () => finish(ready());
       script.onerror = () => finish(false);
       document.head.appendChild(script);
     });
-    return this.loading;
+    this.loading.set(url, promise);
+    return promise;
+  }
+
+  /** Opens Paystack's checkout for a transaction the server has already initialised. */
+  async resume(accessCode: string, callbacks: ResumeCallbacks): Promise<void> {
+    if (!(await this.load(PAYSTACK_V2_URL)) || typeof PaystackPop === 'undefined') {
+      callbacks.onUnavailable();
+      return;
+    }
+    let settled = false;
+    const once = (fn: () => void) => () => {
+      if (settled) return;
+      settled = true;
+      fn();
+    };
+    try {
+      new PaystackPop().resumeTransaction(accessCode, {
+        onSuccess: transaction => once(() => callbacks.onSuccess(transaction?.reference ?? ''))(),
+        onCancel: once(callbacks.onCancel),
+        onError: once(callbacks.onUnavailable),
+      });
+    } catch {
+      once(callbacks.onUnavailable)();
+    }
   }
 
   /**
-   * Opens the Paystack checkout. If the script isn't loaded yet it is loaded first, and onUnavailable
-   * runs if that fails. Returns false only when checkout can't be attempted at all (no browser).
+   * Older v1 checkout where the browser sets the amount. Not used by the book: kept for the pipeline
+   * page only. Do not use it for new payments.
    */
   pay(config: PaystackConfig): boolean {
-    if (paystackReady()) {
-      this.open(config);
-      return true;
-    }
     if (typeof document === 'undefined') {
       config.onUnavailable?.();
       return false;
     }
-    void this.load().then(ok => (ok ? this.open(config) : config.onUnavailable?.()));
+    void this.load(PAYSTACK_V1_URL).then(ok => (ok ? this.openV1(config) : config.onUnavailable?.()));
     return true;
   }
 
-  private open(config: PaystackConfig): void {
-    if (!PaystackPop?.setup) {
+  generateRef(prefix = 'MS'): string {
+    return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+  }
+
+  private v2Ready(): boolean {
+    return typeof PaystackPop === 'function' && typeof (PaystackPop as unknown as { prototype?: PaystackPopV2 }).prototype?.resumeTransaction === 'function';
+  }
+
+  private v1Ready(): boolean {
+    return typeof PaystackPop !== 'undefined' && !!PaystackPop?.setup;
+  }
+
+  private openV1(config: PaystackConfig): void {
+    if (!this.v1Ready()) {
       config.onUnavailable?.();
       return;
     }
-
-    const handler = PaystackPop.setup({
+    const handler = PaystackPop!.setup({
       key: this.PUBLIC_KEY,
       email: config.email || `${config.phone}@marvicspringville.com`,
       amount: config.amount,
@@ -114,17 +167,9 @@ export class PaystackService {
             : []),
         ],
       },
-      callback: (response: { reference: string }) => {
-        config.onSuccess(response);
-      },
-      onClose: () => {
-        config.onCancel();
-      },
+      callback: (response: { reference: string }) => config.onSuccess(response),
+      onClose: () => config.onCancel(),
     });
     handler.openIframe();
-  }
-
-  generateRef(prefix = 'MS'): string {
-    return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
   }
 }
