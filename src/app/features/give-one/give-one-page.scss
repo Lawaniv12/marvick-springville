@@ -1,0 +1,185 @@
+// Shared by /redeem and /sponsor: one calm card, large touch targets, no extra assets.
+:host {
+  display: block;
+  background: #f7f5ef;
+  color: #241f1b;
+}
+
+.g1 {
+  padding: 7rem 1.25rem 5rem;
+}
+
+.g1__card {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  border: 1px solid #e5ded1;
+  border-radius: 14px;
+  background: #fffdf8;
+
+  > p {
+    margin: 0 0 1rem;
+    line-height: 1.65;
+  }
+}
+
+.g1__card--wide {
+  max-width: 44rem;
+
+  h2 {
+    margin: 2rem 0 0.6rem;
+    color: #310607;
+    font: 600 1.2rem / 1.3 var(--font-display, Georgia, serif);
+  }
+
+  ul {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    line-height: 1.65;
+  }
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+
+  a {
+    color: #4a0809;
+    font-weight: 600;
+  }
+}
+
+.g1__kicker {
+  margin: 0 0 0.6rem !important;
+  color: #7a5f38;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font: 500 clamp(1.7rem, 1.3rem + 1.6vw, 2.2rem) / 1.15 var(--font-display, Georgia, serif);
+  letter-spacing: -0.01em;
+}
+
+.g1__form {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 1.25rem;
+
+  label {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #cfc5b4;
+    border-radius: 8px;
+    background: #ffffff;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem; // 16px stops mobile browsers zooming in
+    font-weight: 400;
+
+    &:focus-visible {
+      outline: 3px solid #e3b341;
+      outline-offset: 1px;
+      border-color: #310607;
+    }
+  }
+
+  small {
+    color: #6b6258;
+    font-size: 0.82rem;
+    font-weight: 400;
+  }
+}
+
+.g1__optional {
+  color: #6b6258;
+  font-weight: 400;
+}
+
+.g1__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 10px;
+  background: #e3b341;
+  color: #241f1b;
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #310607;
+    outline-offset: 3px;
+  }
+}
+
+.g1__secondary {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  color: #4a0809;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.g1__downloads {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.g1__link {
+  color: #4a0809;
+  font-weight: 700;
+  text-align: center;
+}
+
+.g1__error {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  background: #fbeaea;
+  color: #7a1416;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.g1__note,
+.g1__privacy {
+  color: #5e574e;
+  font-size: 0.88rem;
+}
+
+.g1__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

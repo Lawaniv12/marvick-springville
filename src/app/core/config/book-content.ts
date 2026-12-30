@@ -28,6 +28,15 @@ export function canShow(...values: (string | null | undefined)[]): boolean {
   return isDevMode() || values.every(v => !isPlaceholder(v));
 }
 
+// The free sample (Chapter Four) at /sample. Its text is copied word for word from the PDF buyers
+// receive. Keep this false until Dr. Maryann has approved the final text: until then the page and the
+// links to it exist only in development (`ng serve`), and /sample redirects to the home page in production.
+export const SAMPLE_CHAPTER_PUBLISHED = false;
+
+export function sampleChapterVisible(): boolean {
+  return SAMPLE_CHAPTER_PUBLISHED || isDevMode();
+}
+
 // "From the pages": real lines from Beyond The Diagnosis, copied word for word from the manuscript
 // (private/beyond-the-diagnosis.pdf). Keep them exact. When real reader feedback arrives (with permission,
 // attributed by initials and city only, e.g. "A.O., Lagos"), it can replace or join these.

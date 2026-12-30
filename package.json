@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:db": "node --test supabase/tests/give-one.db.test.mjs",
+    "test:functions": "cd supabase/functions && deno test --no-prompt _shared && deno check */index.ts"
   },
   "private": true,
   "dependencies": {
@@ -27,6 +29,7 @@
     "@angular-devkit/build-angular": "^18.2.21",
     "@angular/cli": "^18.2.21",
     "@angular/compiler-cli": "^18.2.0",
+    "@electric-sql/pglite": "^0.6.4",
     "@types/jasmine": "~5.1.0",
     "autoprefixer": "^10.4.27",
     "daisyui": "^5.5.19",

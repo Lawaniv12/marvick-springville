@@ -1,0 +1,39 @@
+<main class="sample">
+  <article class="sample__article" aria-labelledby="sample-title">
+    <header class="sample__head">
+      <p class="sample__kicker">Free sample · {{ label }}</p>
+      <h1 id="sample-title">{{ title }}</h1>
+      <p class="sample__byline">From <em>Beyond The Diagnosis</em> by Dr. Maryann Lawani</p>
+    </header>
+
+    <div class="sample__body">
+      @for (block of blocks; track $index) {
+        @switch (block.kind) {
+          @case ('h') {
+            <h2>{{ block.text }}</h2>
+          }
+          @case ('p') {
+            <p>@for (part of block.parts; track $index) {@if (part.strong) {<strong>{{ part.text }}</strong>} @else {<span>{{ part.text }}</span>}}</p>
+          }
+          @case ('ul') {
+            <ul>
+              @for (item of block.items; track $index) {
+                <li>@for (part of item; track $index) {@if (part.strong) {<strong>{{ part.text }}</strong>} @else {<span>{{ part.text }}</span>}}</li>
+              }
+            </ul>
+          }
+        }
+      }
+    </div>
+
+    <aside class="sample__disclaimer" aria-label="Medical disclaimer">
+      <p>This chapter is for education and information. It does not replace advice from your own doctor or clinic. Please don’t start, stop or change any treatment without speaking to a qualified health professional.</p>
+    </aside>
+
+    <footer class="sample__next">
+      <p class="sample__next-lead">This is one of five chapters. If it helped, the full ebook covers the rest, from how HIV spreads to prevention, stigma, and how families and communities can help.</p>
+      <a class="sample__buy" routerLink="/" fragment="get-the-book">Get the full ebook — {{ bookPrice }}</a>
+      <p class="sample__give">{{ giveOneMessage }}</p>
+    </footer>
+  </article>
+</main>

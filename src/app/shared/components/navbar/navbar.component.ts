@@ -3,7 +3,7 @@ import { ViewportScroller } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
-import { bookPriceKoboAt, formatNaira } from '../../../core/config/book-pricing';
+import { BOOK_PRICE_KOBO, formatNaira } from '../../../core/config/book-pricing';
 import { BookCheckoutService } from '../../../core/services/book-checkout.service';
 
 interface NavigationItem {
@@ -38,7 +38,7 @@ export class NavbarComponent implements OnInit {
 
   /** The book sales page gets a focused header: brand, two in-page links and the buy button. */
   readonly isBookPage = computed(() => this.activePath() === '/');
-  readonly bookPrice = formatNaira(bookPriceKoboAt(Date.now()));
+  readonly bookPrice = formatNaira(BOOK_PRICE_KOBO);
   readonly bookLinks: NavigationItem[] = [
     { label: 'Inside the book', route: '/', fragment: 'chapters-title' },
     { label: 'The author', route: '/', fragment: 'author-title' },

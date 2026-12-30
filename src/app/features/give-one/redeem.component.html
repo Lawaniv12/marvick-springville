@@ -1,0 +1,57 @@
+<main class="g1">
+  <section class="g1__card" aria-labelledby="redeem-title">
+    @if (result(); as r) {
+      <p class="g1__kicker">Your free ebook</p>
+      <h1 id="redeem-title">Your ebook is ready</h1>
+      @if (r.emailed) {
+        <p role="status">We’ve emailed the ebook and the Clinic Referral Directory to you as PDF attachments. If you can’t find the email, check your Spam or Promotions folder.</p>
+      } @else {
+        <p class="g1__error" role="alert">We couldn’t send the email just now. You can download the ebook below, or try again later with the same code and the same email address. It won’t use up another copy.</p>
+      }
+      <div class="g1__downloads">
+        <a class="g1__button" [href]="r.downloadUrl" target="_blank" rel="noopener">Download the ebook (PDF) <span aria-hidden="true">↓</span></a>
+        @if (r.guideUrl) {
+          <a class="g1__link" [href]="r.guideUrl" target="_blank" rel="noopener">Download the Clinic Referral Directory (PDF)</a>
+        }
+      </div>
+      <p class="g1__note">These download buttons work for 1 hour. Save the files to your phone so you always have them.</p>
+      @if (!r.emailed) {
+        <button class="g1__secondary" type="button" (click)="tryAgain()">Try sending the email again</button>
+      }
+    } @else {
+      <p class="g1__kicker">Free ebook</p>
+      <h1 id="redeem-title">Redeem your code</h1>
+      <p>If a clinic or support group gave you a code, enter it here with your email address. We’ll email you the ebook and the Clinic Referral Directory, free.</p>
+
+      <form class="g1__form" (ngSubmit)="submit()" novalidate>
+        <label>
+          Your code
+          <input
+            name="code"
+            [(ngModel)]="code"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            inputmode="text"
+            maxlength="20"
+            placeholder="e.g. 7KQ4-M9TX"
+            required
+          >
+        </label>
+        <label>
+          Email address
+          <input name="email" type="email" [(ngModel)]="email" autocomplete="email" placeholder="you@example.com" required>
+          <small>We’ll send the ebook here.</small>
+        </label>
+        @if (error()) {
+          <p class="g1__error" role="alert">{{ error() }}</p>
+        }
+        <button class="g1__button" type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Checking…' : 'Get my free ebook' }}
+        </button>
+      </form>
+
+      <p class="g1__privacy">We only ask for your code and an email address. We delete your email address once the ebook has been sent, we never add you to a mailing list, and the person who gave you the code can’t see that you used it.</p>
+    }
+  </section>
+</main>

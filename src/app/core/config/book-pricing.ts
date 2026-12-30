@@ -1,30 +1,13 @@
-// Beyond The Diagnosis pricing: the single source of truth for every price, saving and countdown on the site.
-// Keep these values in sync with supabase/functions/_shared/book.ts (the server checks every payment).
+// Beyond The Diagnosis price, for DISPLAY only.
+// The amount actually charged is set on the server (supabase/functions/_shared/pricing.ts): the
+// create-book-order function stores it on a pending order and Paystack is initialised for that amount.
+// Keep the two in step when the price changes.
 
-export const BOOK_OFFER = {
-  /** Pre-launch price in kobo (₦7,500). */
-  launchPriceKobo: 750_000,
-  /** Regular price in kobo (₦12,500). */
-  regularPriceKobo: 1_250_000,
-  /** The pre-launch offer ends at 14 December 2026, 00:00 Lagos time (WAT, UTC+1). Same moment for every visitor. */
-  endsAt: Date.parse('2026-12-14T00:00:00+01:00'),
-  /** How the end date is written in copy ("Back to ₦12,500 on 14 December"). */
-  endsLabel: '14 December',
-  currency: 'NGN',
-} as const;
+/** ₦5,000, in kobo. */
+export const BOOK_PRICE_KOBO = 500_000;
 
-/** Kept for existing imports. */
-export const BOOK_LAUNCH_AT = BOOK_OFFER.endsAt;
-export const BOOK_PRELAUNCH_PRICE_KOBO = BOOK_OFFER.launchPriceKobo;
-export const BOOK_PRICE_KOBO = BOOK_OFFER.regularPriceKobo;
-
-export function isOfferActiveAt(timeMs: number): boolean {
-  return timeMs < BOOK_OFFER.endsAt;
-}
-
-export function bookPriceKoboAt(timeMs: number): number {
-  return isOfferActiveAt(timeMs) ? BOOK_OFFER.launchPriceKobo : BOOK_OFFER.regularPriceKobo;
-}
+/** Shown near the buy buttons, in checkout, on the success screen and in the buyer's email. */
+export const GIVE_ONE_MESSAGE = 'Buy one, give one. Your ₦5,000 also funds a free copy for a patient.';
 
 export function formatNaira(kobo: number): string {
   return `₦${Math.round(kobo / 100).toLocaleString('en-NG')}`;

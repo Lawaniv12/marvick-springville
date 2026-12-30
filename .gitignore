@@ -43,3 +43,10 @@ Thumbs.db
 
 # Paid book files: upload to the private Supabase "books" bucket, never serve from public/
 /private/
+
+# Local secrets (Supabase test project, Paystack test keys). Never commit these.
+.env
+.env.*
+!.env.example
+supabase/.env*
+supabase/functions/.env*
